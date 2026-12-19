@@ -1,0 +1,223 @@
+import 'package:farmfleet/core/theme/app_tokens.dart';
+import 'package:farmfleet/core/theme/app_typography.dart';
+import 'package:flutter/material.dart';
+
+abstract final class AppTheme {
+  static ThemeData light(Locale locale) {
+    return _buildTheme(
+      brightness: Brightness.light,
+      locale: locale,
+      colors: AppColorTokens.light,
+    );
+  }
+
+  static ThemeData dark(Locale locale) {
+    return _buildTheme(
+      brightness: Brightness.dark,
+      locale: locale,
+      colors: AppColorTokens.dark,
+    );
+  }
+
+  static ThemeData _buildTheme({
+    required Brightness brightness,
+    required Locale locale,
+    required AppColorTokens colors,
+  }) {
+    const spacing = AppSpacingTokens.standard;
+    const sizes = AppSizeTokens.standard;
+    final fontFamily = AppTypography.fontFamilyForLocale(locale);
+    final textTheme = AppTypography.buildTextTheme(
+      locale: locale,
+      colors: colors,
+    );
+
+    final colorScheme = ColorScheme(
+      brightness: brightness,
+      primary: colors.primary,
+      onPrimary: colors.onPrimary,
+      primaryContainer: colors.primaryContainer,
+      onPrimaryContainer: colors.onPrimaryContainer,
+      secondary: colors.accent,
+      onSecondary: colors.onAccent,
+      secondaryContainer: colors.accentContainer,
+      onSecondaryContainer: colors.onAccentContainer,
+      tertiary: colors.info,
+      onTertiary: colors.onInfo,
+      tertiaryContainer: colors.infoContainer,
+      onTertiaryContainer: colors.info,
+      error: colors.error,
+      onError: colors.onError,
+      errorContainer: colors.errorContainer,
+      onErrorContainer: colors.error,
+      surface: colors.surface,
+      onSurface: colors.textPrimary,
+      surfaceContainerHighest: colors.surfaceSubtle,
+      onSurfaceVariant: colors.textMuted,
+      outline: colors.border,
+      outlineVariant: colors.borderSubtle,
+      shadow: colors.transparent,
+      scrim: colors.textPrimary,
+      surfaceTint: colors.transparent,
+    );
+
+    final borderShape = RoundedRectangleBorder(
+      borderRadius: sizes.cardBorderRadius,
+      side: BorderSide(color: colors.border, width: sizes.borderWidth),
+    );
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: brightness,
+      fontFamily: fontFamily,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: colors.background,
+      canvasColor: colors.background,
+      dividerColor: colors.borderSubtle,
+      textTheme: textTheme,
+      extensions: <ThemeExtension<dynamic>>[
+        colors,
+        spacing,
+        sizes,
+      ],
+      appBarTheme: AppBarTheme(
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        backgroundColor: colors.surface,
+        foregroundColor: colors.textPrimary,
+        surfaceTintColor: colors.transparent,
+        centerTitle: false,
+        titleTextStyle: textTheme.titleLarge,
+        shape: Border(
+          bottom: BorderSide(
+            color: colors.border,
+            width: sizes.borderWidth,
+          ),
+        ),
+      ),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        color: colors.surface,
+        surfaceTintColor: colors.transparent,
+        shadowColor: colors.transparent,
+        shape: borderShape,
+      ),
+      dividerTheme: DividerThemeData(
+        color: colors.borderSubtle,
+        thickness: sizes.borderWidth,
+        space: sizes.borderWidth,
+      ),
+      iconTheme: IconThemeData(
+        color: colors.textPrimary,
+        size: sizes.iconLg,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          elevation: 0,
+          backgroundColor: colors.primary,
+          foregroundColor: colors.onPrimary,
+          disabledBackgroundColor: colors.disabledBackground,
+          disabledForegroundColor: colors.disabledForeground,
+          minimumSize: Size(sizes.minTapTarget, sizes.primaryButtonHeight),
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: spacing.xl,
+            vertical: spacing.md,
+          ),
+          textStyle: textTheme.labelLarge,
+          shape: RoundedRectangleBorder(
+            borderRadius: sizes.cardBorderRadius,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          elevation: 0,
+          backgroundColor: colors.surface,
+          foregroundColor: colors.textPrimary,
+          disabledForegroundColor: colors.disabledForeground,
+          minimumSize: Size(sizes.minTapTarget, sizes.primaryButtonHeight),
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: spacing.xl,
+            vertical: spacing.md,
+          ),
+          textStyle: textTheme.labelLarge,
+          side: BorderSide(
+            color: colors.border,
+            width: sizes.borderWidth,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: sizes.cardBorderRadius,
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: colors.primary,
+          disabledForegroundColor: colors.disabledForeground,
+          minimumSize: Size(sizes.minTapTarget, sizes.minTapTarget),
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: spacing.md,
+            vertical: spacing.sm,
+          ),
+          textStyle: textTheme.labelLarge,
+          shape: RoundedRectangleBorder(
+            borderRadius: sizes.cardBorderRadius,
+          ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colors.surface,
+        hintStyle: textTheme.bodyMedium?.copyWith(color: colors.textMuted),
+        errorStyle: textTheme.bodySmall?.copyWith(color: colors.error),
+        contentPadding: EdgeInsetsDirectional.symmetric(
+          horizontal: spacing.lg,
+          vertical: spacing.md,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: sizes.cardBorderRadius,
+          borderSide: BorderSide(
+            color: colors.border,
+            width: sizes.borderWidth,
+          ),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: sizes.cardBorderRadius,
+          borderSide: BorderSide(
+            color: colors.borderSubtle,
+            width: sizes.borderWidth,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: sizes.cardBorderRadius,
+          borderSide: BorderSide(
+            color: colors.borderFocused,
+            width: sizes.focusedBorderWidth,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: sizes.cardBorderRadius,
+          borderSide: BorderSide(
+            color: colors.error,
+            width: sizes.borderWidth,
+          ),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: sizes.cardBorderRadius,
+          borderSide: BorderSide(
+            color: colors.error,
+            width: sizes.focusedBorderWidth,
+          ),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        elevation: 0,
+        backgroundColor: colors.surface,
+        contentTextStyle: textTheme.bodyMedium,
+        shape: borderShape,
+      ),
+    );
+  }
+}

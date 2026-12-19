@@ -1,0 +1,273 @@
+{
+  "@@locale": "en",
+  "appName": "FarmFleet",
+  "@appName": {
+    "description": "Application display name"
+  },
+  "welcome": "Welcome to FarmFleet",
+  "@welcome": {
+    "description": "Welcome heading text"
+  },
+  "login": "Log in",
+  "@login": {
+    "description": "Log in button or screen title"
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Retry action button label"
+  },
+  "offline": "You are offline",
+  "@offline": {
+    "description": "Banner or status message when there is no internet connection"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Language label"
+  },
+  "english": "English",
+  "@english": {
+    "description": "English language name"
+  },
+  "urdu": "Urdu",
+  "@urdu": {
+    "description": "Urdu language name"
+  },
+  "splashTitle": "Loading",
+  "@splashTitle": {
+    "description": "Placeholder title for the splash screen"
+  },
+  "languagePickTitle": "Choose language",
+  "@languagePickTitle": {
+    "description": "Title for the language selection screen"
+  },
+  "renterHomeTitle": "Renter home",
+  "@renterHomeTitle": {
+    "description": "Placeholder title for the renter home screen"
+  },
+  "ownerHomeTitle": "Owner home",
+  "@ownerHomeTitle": {
+    "description": "Placeholder title for the owner home screen"
+  },
+  "adminHomeTitle": "Admin home",
+  "@adminHomeTitle": {
+    "description": "Placeholder title for the admin home screen"
+  },
+  "loading": "Loading",
+  "@loading": {
+    "description": "Accessibility label for loading indicators"
+  },
+  "badgeVerified": "Verified",
+  "@badgeVerified": {
+    "description": "Verified badge label"
+  },
+  "badgeTopLender": "Top Lender",
+  "@badgeTopLender": {
+    "description": "Top Lender badge label"
+  },
+  "badgeFeatured": "Featured",
+  "@badgeFeatured": {
+    "description": "Featured listing badge label"
+  },
+  "badgePro": "Pro",
+  "@badgePro": {
+    "description": "Pro plan badge label"
+  },
+  "badgePlus": "Plus",
+  "@badgePlus": {
+    "description": "Plus plan badge label"
+  },
+  "ratingStarSemantic": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@ratingStarSemantic": {
+    "description": "Accessibility label for star rating buttons",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unreadNotificationsCount": "{count} unread",
+  "@unreadNotificationsCount": {
+    "description": "Accessibility label for navigation item badge count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "devComponentsTitle": "Design System",
+  "@devComponentsTitle": {
+    "description": "Title for the /dev/components catalog screen"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Light theme toggle label"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Dark theme toggle label"
+  },
+  "devSectionTypography": "Typography & Prices",
+  "@devSectionTypography": {
+    "description": "Section title for typography and price text previews"
+  },
+  "devHeadlineSample": "Rent reliable farm machinery",
+  "@devHeadlineSample": {
+    "description": "Sample headline in design system preview"
+  },
+  "devBodySample": "Tractors, harvesters, and laser levelers available across Punjab and Sindh.",
+  "@devBodySample": {
+    "description": "Sample 16sp body copy in design system preview"
+  },
+  "devSectionButtons": "Buttons",
+  "@devSectionButtons": {
+    "description": "Section title for button previews"
+  },
+  "addMachine": "Add machine",
+  "@addMachine": {
+    "description": "Primary action label to add farm machinery"
+  },
+  "viewDetails": "View details",
+  "@viewDetails": {
+    "description": "Secondary action label to view item details"
+  },
+  "cancelAction": "Cancel",
+  "@cancelAction": {
+    "description": "Cancel text action label"
+  },
+  "toggleLoading": "Toggle loading",
+  "@toggleLoading": {
+    "description": "Control label to preview loading button states"
+  },
+  "devSectionInputs": "Text Fields",
+  "@devSectionInputs": {
+    "description": "Section title for text input previews"
+  },
+  "searchMachinesLabel": "Machine or district",
+  "@searchMachinesLabel": {
+    "description": "Label above machine search text field"
+  },
+  "searchMachinesHint": "Massey Ferguson 385, Sahiwal",
+  "@searchMachinesHint": {
+    "description": "Hint text inside machine search text field"
+  },
+  "phoneLabel": "Mobile number",
+  "@phoneLabel": {
+    "description": "Label above mobile number text field"
+  },
+  "phoneHint": "0300 1234567",
+  "@phoneHint": {
+    "description": "Hint text for Pakistan mobile number"
+  },
+  "phoneError": "Enter a valid 11-digit mobile number",
+  "@phoneError": {
+    "description": "Validation error message for mobile number field"
+  },
+  "devSectionPills": "Status & Badge Pills",
+  "@devSectionPills": {
+    "description": "Section title for status and badge pill previews"
+  },
+  "statusConfirmed": "Confirmed",
+  "@statusConfirmed": {
+    "description": "Confirmed booking status label"
+  },
+  "statusPending": "Pending",
+  "@statusPending": {
+    "description": "Pending booking status label"
+  },
+  "statusInField": "In field",
+  "@statusInField": {
+    "description": "Active booking status label"
+  },
+  "statusPaused": "Paused",
+  "@statusPaused": {
+    "description": "Neutral/paused machine status label"
+  },
+  "statusPeakSeason": "Peak season",
+  "@statusPeakSeason": {
+    "description": "Ochre highlight status label"
+  },
+  "devSectionCardsAvatars": "Cards, Avatars & Ratings",
+  "@devSectionCardsAvatars": {
+    "description": "Section title for cards, avatars and rating stars previews"
+  },
+  "seeAll": "See all",
+  "@seeAll": {
+    "description": "Section header action button label"
+  },
+  "sampleOwnerName": "Tariq Mahmood",
+  "@sampleOwnerName": {
+    "description": "Sample machine owner name for avatar and card preview"
+  },
+  "sampleFarmerName": "Bilal Ahmed",
+  "@sampleFarmerName": {
+    "description": "Second sample name for initials fallback preview"
+  },
+  "sampleMachineTitle": "Massey Ferguson 385 (85 HP)",
+  "@sampleMachineTitle": {
+    "description": "Sample tractor listing title"
+  },
+  "sampleDistrict": "Sahiwal, Punjab",
+  "@sampleDistrict": {
+    "description": "Sample district subtitle"
+  },
+  "perHour": "/ hour",
+  "@perHour": {
+    "description": "Hourly rate unit suffix"
+  },
+  "perAcre": "/ acre",
+  "@perAcre": {
+    "description": "Per-acre rate unit suffix"
+  },
+  "rateExperienceLabel": "Tap stars to rate",
+  "@rateExperienceLabel": {
+    "description": "Prompt above interactive rating stars"
+  },
+  "devSectionStates": "Empty, Error & Offline States",
+  "@devSectionStates": {
+    "description": "Section title for state feedback components"
+  },
+  "simulateOffline": "Preview offline banner",
+  "@simulateOffline": {
+    "description": "Toggle label to preview offline connectivity banner"
+  },
+  "emptyMachinesTitle": "No machines added yet",
+  "@emptyMachinesTitle": {
+    "description": "Empty state heading when list has no machines"
+  },
+  "emptyMachinesMessage": "Add your tractor or harvester so nearby farmers can book it.",
+  "@emptyMachinesMessage": {
+    "description": "Empty state description message"
+  },
+  "errorLoadMachines": "Could not load machines. Check your connection and try again.",
+  "@errorLoadMachines": {
+    "description": "Error state message when loading fails"
+  },
+  "devSectionSkeletons": "Skeleton Loaders",
+  "@devSectionSkeletons": {
+    "description": "Section title for skeleton loader cards"
+  },
+  "devSectionBottomNav": "Bottom Navigation",
+  "@devSectionBottomNav": {
+    "description": "Section title for bottom navigation preview"
+  },
+  "navExplore": "Explore",
+  "@navExplore": {
+    "description": "Bottom navigation label for explore tab"
+  },
+  "navBookings": "Bookings",
+  "@navBookings": {
+    "description": "Bottom navigation label for bookings tab"
+  },
+  "navMachines": "Machines",
+  "@navMachines": {
+    "description": "Bottom navigation label for machines tab"
+  },
+  "navAlerts": "Alerts",
+  "@navAlerts": {
+    "description": "Bottom navigation label for notifications tab"
+  },
+  "navProfile": "Profile",
+  "@navProfile": {
+    "description": "Bottom navigation label for profile tab"
+  }
+}
