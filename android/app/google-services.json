@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "92235551364",
+    "project_id": "farmfleet-72c90",
+    "storage_bucket": "farmfleet-72c90.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:92235551364:android:a8e63a572f554830eba8d1",
+        "android_client_info": {
+          "package_name": "com.farmfleet.farmfleet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKpTWTT8cRpbf44ZqH-Wvv1EumD_xhzBg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
