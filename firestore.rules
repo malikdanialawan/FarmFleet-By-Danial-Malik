@@ -1,0 +1,109 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users/{uid}
+// Public user profile (NEVER stores phone number).
+// Fields:
+//   - uid: string (required, immutable, matches uid)
+//   - name: string (required, <= 120 chars)
+//   - email: string (required, <= 254 chars; empty for phone accounts)
+//   - city: string (required, <= 80 chars)
+//   - photoUrl: string (required, <= 1000 chars)
+//   - accountType: string ('renter' | 'owner' | 'both')
+//   - role: string ('renter' on create, immutable by client)
+//   - plan: string ('free' on create, immutable by client)
+//   - planExpiry: timestamp | null (null on create, immutable by client)
+//   - isActive: bool (true on create, immutable by client)
+//   - rating: number (0 on create, immutable by client)
+//   - ratingCount: number (0 on create, immutable by client)
+//   - completedRentals: number (0 on create, immutable by client)
+//   - verified: bool (false on create, immutable by client)
+//   - authMethod: string ('phone' | 'email', immutable by client)
+//   - createdAt: timestamp (required, immutable by client)
+//   - suspensionNote: string | null (admin-only, immutable by client)
+//
+// Subcollection: users/{uid}/private/contact
+// Owner-only contact PII.
+// Fields:
+//   - phone: string (required, <= 20 chars, normalised 923XXXXXXXXX)
+//   - updatedAt: timestamp (required)
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isValidUserEditableFields(data) {
+      return data.name is string && data.name.size() <= 120
+        && data.email is string && data.email.size() <= 254
+        && data.city is string && data.city.size() <= 80
+        && data.photoUrl is string && data.photoUrl.size() <= 1000
+        && data.accountType in ['renter', 'owner', 'both'];
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+
+      allow create: if isSelf(uid)
+        && !('phone' in request.resource.data)
+        && !('commissionRate' in request.resource.data)
+        && !('suspensionNote' in request.resource.data)
+        && request.resource.data.keys().hasOnly([
+          'uid', 'name', 'email', 'city', 'photoUrl', 'accountType',
+          'role', 'plan', 'planExpiry', 'isActive', 'rating',
+          'ratingCount', 'completedRentals', 'verified',
+          'authMethod', 'createdAt'
+        ])
+        && request.resource.data.uid == uid
+        && isValidUserEditableFields(request.resource.data)
+        && request.resource.data.role == 'renter'
+        && request.resource.data.plan == 'free'
+        && request.resource.data.planExpiry == null
+        && request.resource.data.isActive == true
+        && request.resource.data.rating == 0
+        && request.resource.data.ratingCount == 0
+        && request.resource.data.completedRentals == 0
+        && request.resource.data.verified == false
+        && request.resource.data.authMethod in ['phone', 'email']
+        && request.resource.data.createdAt is timestamp;
+
+      allow update: if isSelf(uid)
+        && !('phone' in request.resource.data)
+        && !('commissionRate' in request.resource.data)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'role', 'plan', 'planExpiry', 'isActive', 'rating',
+          'ratingCount', 'completedRentals', 'suspensionNote', 'verified',
+          'commissionRate', 'phone', 'uid', 'createdAt', 'authMethod'
+        ])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'city', 'photoUrl', 'accountType', 'email'
+        ])
+        && isValidUserEditableFields(request.resource.data);
+
+      allow delete: if isSelf(uid);
+
+      // Phone number lives here, not on the public user document.
+      match /private/{docId} {
+        allow read: if isSelf(uid);
+        allow create, update: if isSelf(uid)
+          && docId == 'contact'
+          && request.resource.data.keys().hasOnly(['phone', 'updatedAt'])
+          && request.resource.data.phone is string
+          && request.resource.data.phone.size() >= 10
+          && request.resource.data.phone.size() <= 20
+          && request.resource.data.updatedAt is timestamp;
+        allow delete: if isSelf(uid);
+      }
+    }
+  }
+}

@@ -269,5 +269,341 @@
   "navProfile": "Profile",
   "@navProfile": {
     "description": "Bottom navigation label for profile tab"
+  },
+  "splashTagline": "Farm machinery rental across Pakistan",
+  "@splashTagline": {
+    "description": "Brand subtitle shown on the splash screen"
+  },
+  "splashErrorTitle": "Could not load your account",
+  "@splashErrorTitle": {
+    "description": "Error heading when initial account loading fails on splash"
+  },
+  "splashErrorMessage": "Check your internet connection and try again.",
+  "@splashErrorMessage": {
+    "description": "Error description when initial account loading fails on splash"
+  },
+  "languagePickSubtitle": "Select your preferred language. You can change this later in settings.",
+  "@languagePickSubtitle": {
+    "description": "Subtitle on the first-launch language picker screen"
+  },
+  "languageCardEnglish": "English",
+  "@languageCardEnglish": {
+    "description": "Native script title on the English language card"
+  },
+  "languageCardEnglishSubtitle": "Continue in English",
+  "@languageCardEnglishSubtitle": {
+    "description": "Subtitle on the English language card"
+  },
+  "languageCardUrdu": "اردو",
+  "@languageCardUrdu": {
+    "description": "Native script title on the Urdu language card"
+  },
+  "languageCardUrduSubtitle": "اردو میں جاری رکھیں",
+  "@languageCardUrduSubtitle": {
+    "description": "Subtitle on the Urdu language card"
+  },
+  "continueAction": "Continue",
+  "@continueAction": {
+    "description": "Primary continue button label"
+  },
+  "skipAction": "Skip",
+  "@skipAction": {
+    "description": "Skip action label on onboarding carousel"
+  },
+  "nextAction": "Next",
+  "@nextAction": {
+    "description": "Next slide button label on onboarding carousel"
+  },
+  "getStartedAction": "Get started",
+  "@getStartedAction": {
+    "description": "Final slide action button label on onboarding carousel"
+  },
+  "welcomeSlide1Title": "Find machines nearby",
+  "@welcomeSlide1Title": {
+    "description": "Welcome carousel slide 1 title"
+  },
+  "welcomeSlide1Body": "Browse tractors, harvesters, and implements available in your district.",
+  "@welcomeSlide1Body": {
+    "description": "Welcome carousel slide 1 body copy"
+  },
+  "welcomeSlide2Title": "Rent with trust: ratings and history",
+  "@welcomeSlide2Title": {
+    "description": "Welcome carousel slide 2 title"
+  },
+  "welcomeSlide2Body": "Check verified owner ratings and past rental history before you book.",
+  "@welcomeSlide2Body": {
+    "description": "Welcome carousel slide 2 body copy"
+  },
+  "welcomeSlide3Title": "Earn from your idle machines",
+  "@welcomeSlide3Title": {
+    "description": "Welcome carousel slide 3 title"
+  },
+  "welcomeSlide3Body": "List your machinery when not in use and receive booking requests from nearby farmers.",
+  "@welcomeSlide3Body": {
+    "description": "Welcome carousel slide 3 body copy"
+  },
+  "register": "Register",
+  "@register": {
+    "description": "Register action or mode toggle label"
+  },
+  "createAccountTitle": "Create account",
+  "@createAccountTitle": {
+    "description": "Screen title and button label when registering a new account"
+  },
+  "loginSubtitle": "Sign in to book or manage farm machinery.",
+  "@loginSubtitle": {
+    "description": "Subtitle on login mode of auth screen"
+  },
+  "registerSubtitle": "Create an account with your mobile number or email.",
+  "@registerSubtitle": {
+    "description": "Subtitle on register mode of auth screen"
+  },
+  "authTabPhone": "Phone",
+  "@authTabPhone": {
+    "description": "Phone tab in Phone/Email segmented control"
+  },
+  "authTabEmail": "Email",
+  "@authTabEmail": {
+    "description": "Email tab in Phone/Email segmented control"
+  },
+  "emailLabel": "Email address",
+  "@emailLabel": {
+    "description": "Label above email input field"
+  },
+  "emailHint": "name@example.com",
+  "@emailHint": {
+    "description": "Hint text inside email input field"
+  },
+  "emailError": "Enter a valid email address",
+  "@emailError": {
+    "description": "Validation error for email input field"
+  },
+  "passwordLabel": "Password",
+  "@passwordLabel": {
+    "description": "Label above password input field"
+  },
+  "passwordHint": "Enter your password",
+  "@passwordHint": {
+    "description": "Hint text inside password input field"
+  },
+  "passwordRequiredError": "Enter your password",
+  "@passwordRequiredError": {
+    "description": "Validation error when password is empty on login"
+  },
+  "passwordRuleHelper": "At least 8 characters with 1 letter and 1 number",
+  "@passwordRuleHelper": {
+    "description": "Helper copy describing password requirements"
+  },
+  "passwordRuleError": "Use at least 8 characters with at least one letter and one number",
+  "@passwordRuleError": {
+    "description": "Validation error when password fails complexity rule"
+  },
+  "confirmPasswordLabel": "Confirm password",
+  "@confirmPasswordLabel": {
+    "description": "Label above confirm password input field"
+  },
+  "confirmPasswordHint": "Re-enter your password",
+  "@confirmPasswordHint": {
+    "description": "Hint text inside confirm password input field"
+  },
+  "confirmPasswordMismatchError": "Passwords do not match",
+  "@confirmPasswordMismatchError": {
+    "description": "Validation error when confirm password differs from password"
+  },
+  "showPasswordSemantic": "Show password",
+  "@showPasswordSemantic": {
+    "description": "Accessibility label for show password icon button"
+  },
+  "hidePasswordSemantic": "Hide password",
+  "@hidePasswordSemantic": {
+    "description": "Accessibility label for hide password icon button"
+  },
+  "forgotPasswordLink": "Forgot password?",
+  "@forgotPasswordLink": {
+    "description": "Link button to forgot password screen"
+  },
+  "noAccountPrompt": "New to FarmFleet?",
+  "@noAccountPrompt": {
+    "description": "Prompt leading to register toggle"
+  },
+  "haveAccountPrompt": "Already have an account?",
+  "@haveAccountPrompt": {
+    "description": "Prompt leading to login toggle"
+  },
+  "authErrorWrongPassword": "Incorrect password. Try again.",
+  "@authErrorWrongPassword": {
+    "description": "Friendly error for wrong-password"
+  },
+  "authErrorPhoneUserNotFound": "No account found with this mobile number.",
+  "@authErrorPhoneUserNotFound": {
+    "description": "Friendly error for user-not-found on phone login"
+  },
+  "authErrorEmailUserNotFound": "No account found with this email address.",
+  "@authErrorEmailUserNotFound": {
+    "description": "Friendly error for user-not-found on email login"
+  },
+  "authErrorInvalidPhoneCredentials": "Incorrect mobile number or password.",
+  "@authErrorInvalidPhoneCredentials": {
+    "description": "Friendly error for invalid-credential on phone login"
+  },
+  "authErrorInvalidEmailCredentials": "Incorrect email or password.",
+  "@authErrorInvalidEmailCredentials": {
+    "description": "Friendly error for invalid-credential on email login"
+  },
+  "authErrorPhoneInUse": "This mobile number is already registered. Log in instead.",
+  "@authErrorPhoneInUse": {
+    "description": "Friendly error when registering with an already registered phone number"
+  },
+  "authErrorEmailInUse": "This email address is already registered. Log in instead.",
+  "@authErrorEmailInUse": {
+    "description": "Friendly error for email-already-in-use"
+  },
+  "authErrorWeakPassword": "Password is too weak. Use at least 8 characters with a letter and a number.",
+  "@authErrorWeakPassword": {
+    "description": "Friendly error for weak-password"
+  },
+  "authErrorTooManyRequests": "Too many attempts. Wait a few minutes and try again.",
+  "@authErrorTooManyRequests": {
+    "description": "Friendly error for too-many-requests"
+  },
+  "authErrorNetwork": "Network error. Check your internet connection and try again.",
+  "@authErrorNetwork": {
+    "description": "Friendly error for network-request-failed"
+  },
+  "authErrorUserDisabled": "This account has been disabled. Contact support for help.",
+  "@authErrorUserDisabled": {
+    "description": "Friendly error for user-disabled"
+  },
+  "authErrorGeneric": "Something went wrong. Please try again.",
+  "@authErrorGeneric": {
+    "description": "Fallback friendly authentication error"
+  },
+  "forgotPasswordTitle": "Reset password",
+  "@forgotPasswordTitle": {
+    "description": "Title of forgot password screen"
+  },
+  "forgotPasswordEmailSubtitle": "Enter your email address to receive a password reset link.",
+  "@forgotPasswordEmailSubtitle": {
+    "description": "Instructions for email password reset"
+  },
+  "sendResetLinkAction": "Send reset link",
+  "@sendResetLinkAction": {
+    "description": "Primary button to send password reset email"
+  },
+  "resetEmailConfirmationTitle": "Check your inbox",
+  "@resetEmailConfirmationTitle": {
+    "description": "Neutral confirmation heading after requesting password reset email"
+  },
+  "resetEmailConfirmationMessage": "If an account is registered with this email address, we have sent instructions to reset your password.",
+  "@resetEmailConfirmationMessage": {
+    "description": "Neutral confirmation body that does not reveal account existence"
+  },
+  "backToLoginAction": "Back to log in",
+  "@backToLoginAction": {
+    "description": "Button to return to login screen"
+  },
+  "forgotPasswordPhoneTitle": "Reset mobile account password",
+  "@forgotPasswordPhoneTitle": {
+    "description": "Heading for phone password reset support box"
+  },
+  "forgotPasswordPhoneMessage": "Mobile number accounts do not use SMS reset. Message our support team on WhatsApp from your registered number and we will help you regain access.",
+  "@forgotPasswordPhoneMessage": {
+    "description": "Explanation for resetting phone account password via WhatsApp support"
+  },
+  "contactWhatsAppSupport": "Contact support on WhatsApp",
+  "@contactWhatsAppSupport": {
+    "description": "Button label to launch WhatsApp support chat"
+  },
+  "whatsappLaunchError": "Could not open WhatsApp on this device.",
+  "@whatsappLaunchError": {
+    "description": "Error message when WhatsApp URL cannot be launched"
+  },
+  "profileSetupTitle": "Complete your profile",
+  "@profileSetupTitle": {
+    "description": "Title of profile setup screen"
+  },
+  "profileSetupSubtitle": "Tell farmers and machine owners your name and city.",
+  "@profileSetupSubtitle": {
+    "description": "Subtitle on profile setup screen"
+  },
+  "fullNameLabel": "Full name",
+  "@fullNameLabel": {
+    "description": "Label above full name text field"
+  },
+  "fullNameHint": "Muhammad Akram",
+  "@fullNameHint": {
+    "description": "Hint text inside full name text field"
+  },
+  "fullNameError": "Enter your name",
+  "@fullNameError": {
+    "description": "Validation error when full name is empty"
+  },
+  "cityLabel": "City",
+  "@cityLabel": {
+    "description": "Label above city dropdown"
+  },
+  "cityHint": "Select your city",
+  "@cityHint": {
+    "description": "Placeholder text inside city dropdown"
+  },
+  "cityError": "Select your city",
+  "@cityError": {
+    "description": "Validation error when no city is chosen"
+  },
+  "profilePhotoOptional": "Profile photo (optional)",
+  "@profilePhotoOptional": {
+    "description": "Label next to optional profile photo picker"
+  },
+  "addPhotoAction": "Add photo",
+  "@addPhotoAction": {
+    "description": "Button label to pick a profile photo"
+  },
+  "changePhotoAction": "Change photo",
+  "@changePhotoAction": {
+    "description": "Button label to replace a picked profile photo"
+  },
+  "photoUploadLaterNote": "Photo preview selected. Cloud upload will be enabled in a future update.",
+  "@photoUploadLaterNote": {
+    "description": "Helper note after picking local photo preview"
+  },
+  "photoPickError": "Could not pick image. Please try again.",
+  "@photoPickError": {
+    "description": "Error shown when image picker fails"
+  },
+  "profileSaveError": "Could not save profile. Check your connection and try again.",
+  "@profileSaveError": {
+    "description": "Error shown when saving profile setup to Firestore fails"
+  },
+  "suspendedTitle": "Account suspended",
+  "@suspendedTitle": {
+    "description": "Heading on suspended account screen"
+  },
+  "suspendedSubtitle": "Your FarmFleet account is currently inactive and cannot access the marketplace.",
+  "@suspendedSubtitle": {
+    "description": "Subtitle explaining suspended account lock"
+  },
+  "suspendedReasonLabel": "Reason",
+  "@suspendedReasonLabel": {
+    "description": "Label above suspensionNote text"
+  },
+  "suspendedDefaultReason": "Policy review or administrative hold. Contact support for details.",
+  "@suspendedDefaultReason": {
+    "description": "Fallback reason when suspensionNote is empty"
+  },
+  "logoutAction": "Log out",
+  "@logoutAction": {
+    "description": "Log out button label"
+  },
+  "signedInAsSummary": "{name} · {city}",
+  "@signedInAsSummary": {
+    "description": "Summary of signed-in user name and city on placeholder home",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
   }
 }

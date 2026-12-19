@@ -215,4 +215,277 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navProfile => 'Profile';
+
+  @override
+  String get splashTagline => 'Farm machinery rental across Pakistan';
+
+  @override
+  String get splashErrorTitle => 'Could not load your account';
+
+  @override
+  String get splashErrorMessage =>
+      'Check your internet connection and try again.';
+
+  @override
+  String get languagePickSubtitle =>
+      'Select your preferred language. You can change this later in settings.';
+
+  @override
+  String get languageCardEnglish => 'English';
+
+  @override
+  String get languageCardEnglishSubtitle => 'Continue in English';
+
+  @override
+  String get languageCardUrdu => 'اردو';
+
+  @override
+  String get languageCardUrduSubtitle => 'اردو میں جاری رکھیں';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get skipAction => 'Skip';
+
+  @override
+  String get nextAction => 'Next';
+
+  @override
+  String get getStartedAction => 'Get started';
+
+  @override
+  String get welcomeSlide1Title => 'Find machines nearby';
+
+  @override
+  String get welcomeSlide1Body =>
+      'Browse tractors, harvesters, and implements available in your district.';
+
+  @override
+  String get welcomeSlide2Title => 'Rent with trust: ratings and history';
+
+  @override
+  String get welcomeSlide2Body =>
+      'Check verified owner ratings and past rental history before you book.';
+
+  @override
+  String get welcomeSlide3Title => 'Earn from your idle machines';
+
+  @override
+  String get welcomeSlide3Body =>
+      'List your machinery when not in use and receive booking requests from nearby farmers.';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get createAccountTitle => 'Create account';
+
+  @override
+  String get loginSubtitle => 'Sign in to book or manage farm machinery.';
+
+  @override
+  String get registerSubtitle =>
+      'Create an account with your mobile number or email.';
+
+  @override
+  String get authTabPhone => 'Phone';
+
+  @override
+  String get authTabEmail => 'Email';
+
+  @override
+  String get emailLabel => 'Email address';
+
+  @override
+  String get emailHint => 'name@example.com';
+
+  @override
+  String get emailError => 'Enter a valid email address';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get passwordHint => 'Enter your password';
+
+  @override
+  String get passwordRequiredError => 'Enter your password';
+
+  @override
+  String get passwordRuleHelper =>
+      'At least 8 characters with 1 letter and 1 number';
+
+  @override
+  String get passwordRuleError =>
+      'Use at least 8 characters with at least one letter and one number';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get confirmPasswordHint => 'Re-enter your password';
+
+  @override
+  String get confirmPasswordMismatchError => 'Passwords do not match';
+
+  @override
+  String get showPasswordSemantic => 'Show password';
+
+  @override
+  String get hidePasswordSemantic => 'Hide password';
+
+  @override
+  String get forgotPasswordLink => 'Forgot password?';
+
+  @override
+  String get noAccountPrompt => 'New to FarmFleet?';
+
+  @override
+  String get haveAccountPrompt => 'Already have an account?';
+
+  @override
+  String get authErrorWrongPassword => 'Incorrect password. Try again.';
+
+  @override
+  String get authErrorPhoneUserNotFound =>
+      'No account found with this mobile number.';
+
+  @override
+  String get authErrorEmailUserNotFound =>
+      'No account found with this email address.';
+
+  @override
+  String get authErrorInvalidPhoneCredentials =>
+      'Incorrect mobile number or password.';
+
+  @override
+  String get authErrorInvalidEmailCredentials => 'Incorrect email or password.';
+
+  @override
+  String get authErrorPhoneInUse =>
+      'This mobile number is already registered. Log in instead.';
+
+  @override
+  String get authErrorEmailInUse =>
+      'This email address is already registered. Log in instead.';
+
+  @override
+  String get authErrorWeakPassword =>
+      'Password is too weak. Use at least 8 characters with a letter and a number.';
+
+  @override
+  String get authErrorTooManyRequests =>
+      'Too many attempts. Wait a few minutes and try again.';
+
+  @override
+  String get authErrorNetwork =>
+      'Network error. Check your internet connection and try again.';
+
+  @override
+  String get authErrorUserDisabled =>
+      'This account has been disabled. Contact support for help.';
+
+  @override
+  String get authErrorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get forgotPasswordTitle => 'Reset password';
+
+  @override
+  String get forgotPasswordEmailSubtitle =>
+      'Enter your email address to receive a password reset link.';
+
+  @override
+  String get sendResetLinkAction => 'Send reset link';
+
+  @override
+  String get resetEmailConfirmationTitle => 'Check your inbox';
+
+  @override
+  String get resetEmailConfirmationMessage =>
+      'If an account is registered with this email address, we have sent instructions to reset your password.';
+
+  @override
+  String get backToLoginAction => 'Back to log in';
+
+  @override
+  String get forgotPasswordPhoneTitle => 'Reset mobile account password';
+
+  @override
+  String get forgotPasswordPhoneMessage =>
+      'Mobile number accounts do not use SMS reset. Message our support team on WhatsApp from your registered number and we will help you regain access.';
+
+  @override
+  String get contactWhatsAppSupport => 'Contact support on WhatsApp';
+
+  @override
+  String get whatsappLaunchError => 'Could not open WhatsApp on this device.';
+
+  @override
+  String get profileSetupTitle => 'Complete your profile';
+
+  @override
+  String get profileSetupSubtitle =>
+      'Tell farmers and machine owners your name and city.';
+
+  @override
+  String get fullNameLabel => 'Full name';
+
+  @override
+  String get fullNameHint => 'Muhammad Akram';
+
+  @override
+  String get fullNameError => 'Enter your name';
+
+  @override
+  String get cityLabel => 'City';
+
+  @override
+  String get cityHint => 'Select your city';
+
+  @override
+  String get cityError => 'Select your city';
+
+  @override
+  String get profilePhotoOptional => 'Profile photo (optional)';
+
+  @override
+  String get addPhotoAction => 'Add photo';
+
+  @override
+  String get changePhotoAction => 'Change photo';
+
+  @override
+  String get photoUploadLaterNote =>
+      'Photo preview selected. Cloud upload will be enabled in a future update.';
+
+  @override
+  String get photoPickError => 'Could not pick image. Please try again.';
+
+  @override
+  String get profileSaveError =>
+      'Could not save profile. Check your connection and try again.';
+
+  @override
+  String get suspendedTitle => 'Account suspended';
+
+  @override
+  String get suspendedSubtitle =>
+      'Your FarmFleet account is currently inactive and cannot access the marketplace.';
+
+  @override
+  String get suspendedReasonLabel => 'Reason';
+
+  @override
+  String get suspendedDefaultReason =>
+      'Policy review or administrative hold. Contact support for details.';
+
+  @override
+  String get logoutAction => 'Log out';
+
+  @override
+  String signedInAsSummary(String name, String city) {
+    return '$name · $city';
+  }
 }

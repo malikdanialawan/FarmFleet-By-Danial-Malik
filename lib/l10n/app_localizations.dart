@@ -487,6 +487,498 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get navProfile;
+
+  /// Brand subtitle shown on the splash screen
+  ///
+  /// In en, this message translates to:
+  /// **'Farm machinery rental across Pakistan'**
+  String get splashTagline;
+
+  /// Error heading when initial account loading fails on splash
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your account'**
+  String get splashErrorTitle;
+
+  /// Error description when initial account loading fails on splash
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get splashErrorMessage;
+
+  /// Subtitle on the first-launch language picker screen
+  ///
+  /// In en, this message translates to:
+  /// **'Select your preferred language. You can change this later in settings.'**
+  String get languagePickSubtitle;
+
+  /// Native script title on the English language card
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageCardEnglish;
+
+  /// Subtitle on the English language card
+  ///
+  /// In en, this message translates to:
+  /// **'Continue in English'**
+  String get languageCardEnglishSubtitle;
+
+  /// Native script title on the Urdu language card
+  ///
+  /// In en, this message translates to:
+  /// **'اردو'**
+  String get languageCardUrdu;
+
+  /// Subtitle on the Urdu language card
+  ///
+  /// In en, this message translates to:
+  /// **'اردو میں جاری رکھیں'**
+  String get languageCardUrduSubtitle;
+
+  /// Primary continue button label
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// Skip action label on onboarding carousel
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipAction;
+
+  /// Next slide button label on onboarding carousel
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextAction;
+
+  /// Final slide action button label on onboarding carousel
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStartedAction;
+
+  /// Welcome carousel slide 1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Find machines nearby'**
+  String get welcomeSlide1Title;
+
+  /// Welcome carousel slide 1 body copy
+  ///
+  /// In en, this message translates to:
+  /// **'Browse tractors, harvesters, and implements available in your district.'**
+  String get welcomeSlide1Body;
+
+  /// Welcome carousel slide 2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Rent with trust: ratings and history'**
+  String get welcomeSlide2Title;
+
+  /// Welcome carousel slide 2 body copy
+  ///
+  /// In en, this message translates to:
+  /// **'Check verified owner ratings and past rental history before you book.'**
+  String get welcomeSlide2Body;
+
+  /// Welcome carousel slide 3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Earn from your idle machines'**
+  String get welcomeSlide3Title;
+
+  /// Welcome carousel slide 3 body copy
+  ///
+  /// In en, this message translates to:
+  /// **'List your machinery when not in use and receive booking requests from nearby farmers.'**
+  String get welcomeSlide3Body;
+
+  /// Register action or mode toggle label
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// Screen title and button label when registering a new account
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccountTitle;
+
+  /// Subtitle on login mode of auth screen
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to book or manage farm machinery.'**
+  String get loginSubtitle;
+
+  /// Subtitle on register mode of auth screen
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account with your mobile number or email.'**
+  String get registerSubtitle;
+
+  /// Phone tab in Phone/Email segmented control
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get authTabPhone;
+
+  /// Email tab in Phone/Email segmented control
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authTabEmail;
+
+  /// Label above email input field
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get emailLabel;
+
+  /// Hint text inside email input field
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get emailHint;
+
+  /// Validation error for email input field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get emailError;
+
+  /// Label above password input field
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// Hint text inside password input field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get passwordHint;
+
+  /// Validation error when password is empty on login
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get passwordRequiredError;
+
+  /// Helper copy describing password requirements
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters with 1 letter and 1 number'**
+  String get passwordRuleHelper;
+
+  /// Validation error when password fails complexity rule
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters with at least one letter and one number'**
+  String get passwordRuleError;
+
+  /// Label above confirm password input field
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPasswordLabel;
+
+  /// Hint text inside confirm password input field
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get confirmPasswordHint;
+
+  /// Validation error when confirm password differs from password
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get confirmPasswordMismatchError;
+
+  /// Accessibility label for show password icon button
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPasswordSemantic;
+
+  /// Accessibility label for hide password icon button
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePasswordSemantic;
+
+  /// Link button to forgot password screen
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPasswordLink;
+
+  /// Prompt leading to register toggle
+  ///
+  /// In en, this message translates to:
+  /// **'New to FarmFleet?'**
+  String get noAccountPrompt;
+
+  /// Prompt leading to login toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get haveAccountPrompt;
+
+  /// Friendly error for wrong-password
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password. Try again.'**
+  String get authErrorWrongPassword;
+
+  /// Friendly error for user-not-found on phone login
+  ///
+  /// In en, this message translates to:
+  /// **'No account found with this mobile number.'**
+  String get authErrorPhoneUserNotFound;
+
+  /// Friendly error for user-not-found on email login
+  ///
+  /// In en, this message translates to:
+  /// **'No account found with this email address.'**
+  String get authErrorEmailUserNotFound;
+
+  /// Friendly error for invalid-credential on phone login
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect mobile number or password.'**
+  String get authErrorInvalidPhoneCredentials;
+
+  /// Friendly error for invalid-credential on email login
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password.'**
+  String get authErrorInvalidEmailCredentials;
+
+  /// Friendly error when registering with an already registered phone number
+  ///
+  /// In en, this message translates to:
+  /// **'This mobile number is already registered. Log in instead.'**
+  String get authErrorPhoneInUse;
+
+  /// Friendly error for email-already-in-use
+  ///
+  /// In en, this message translates to:
+  /// **'This email address is already registered. Log in instead.'**
+  String get authErrorEmailInUse;
+
+  /// Friendly error for weak-password
+  ///
+  /// In en, this message translates to:
+  /// **'Password is too weak. Use at least 8 characters with a letter and a number.'**
+  String get authErrorWeakPassword;
+
+  /// Friendly error for too-many-requests
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a few minutes and try again.'**
+  String get authErrorTooManyRequests;
+
+  /// Friendly error for network-request-failed
+  ///
+  /// In en, this message translates to:
+  /// **'Network error. Check your internet connection and try again.'**
+  String get authErrorNetwork;
+
+  /// Friendly error for user-disabled
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled. Contact support for help.'**
+  String get authErrorUserDisabled;
+
+  /// Fallback friendly authentication error
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get authErrorGeneric;
+
+  /// Title of forgot password screen
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get forgotPasswordTitle;
+
+  /// Instructions for email password reset
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address to receive a password reset link.'**
+  String get forgotPasswordEmailSubtitle;
+
+  /// Primary button to send password reset email
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get sendResetLinkAction;
+
+  /// Neutral confirmation heading after requesting password reset email
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox'**
+  String get resetEmailConfirmationTitle;
+
+  /// Neutral confirmation body that does not reveal account existence
+  ///
+  /// In en, this message translates to:
+  /// **'If an account is registered with this email address, we have sent instructions to reset your password.'**
+  String get resetEmailConfirmationMessage;
+
+  /// Button to return to login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get backToLoginAction;
+
+  /// Heading for phone password reset support box
+  ///
+  /// In en, this message translates to:
+  /// **'Reset mobile account password'**
+  String get forgotPasswordPhoneTitle;
+
+  /// Explanation for resetting phone account password via WhatsApp support
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number accounts do not use SMS reset. Message our support team on WhatsApp from your registered number and we will help you regain access.'**
+  String get forgotPasswordPhoneMessage;
+
+  /// Button label to launch WhatsApp support chat
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support on WhatsApp'**
+  String get contactWhatsAppSupport;
+
+  /// Error message when WhatsApp URL cannot be launched
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open WhatsApp on this device.'**
+  String get whatsappLaunchError;
+
+  /// Title of profile setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get profileSetupTitle;
+
+  /// Subtitle on profile setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Tell farmers and machine owners your name and city.'**
+  String get profileSetupSubtitle;
+
+  /// Label above full name text field
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullNameLabel;
+
+  /// Hint text inside full name text field
+  ///
+  /// In en, this message translates to:
+  /// **'Muhammad Akram'**
+  String get fullNameHint;
+
+  /// Validation error when full name is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get fullNameError;
+
+  /// Label above city dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get cityLabel;
+
+  /// Placeholder text inside city dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Select your city'**
+  String get cityHint;
+
+  /// Validation error when no city is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Select your city'**
+  String get cityError;
+
+  /// Label next to optional profile photo picker
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo (optional)'**
+  String get profilePhotoOptional;
+
+  /// Button label to pick a profile photo
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get addPhotoAction;
+
+  /// Button label to replace a picked profile photo
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhotoAction;
+
+  /// Helper note after picking local photo preview
+  ///
+  /// In en, this message translates to:
+  /// **'Photo preview selected. Cloud upload will be enabled in a future update.'**
+  String get photoUploadLaterNote;
+
+  /// Error shown when image picker fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not pick image. Please try again.'**
+  String get photoPickError;
+
+  /// Error shown when saving profile setup to Firestore fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save profile. Check your connection and try again.'**
+  String get profileSaveError;
+
+  /// Heading on suspended account screen
+  ///
+  /// In en, this message translates to:
+  /// **'Account suspended'**
+  String get suspendedTitle;
+
+  /// Subtitle explaining suspended account lock
+  ///
+  /// In en, this message translates to:
+  /// **'Your FarmFleet account is currently inactive and cannot access the marketplace.'**
+  String get suspendedSubtitle;
+
+  /// Label above suspensionNote text
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get suspendedReasonLabel;
+
+  /// Fallback reason when suspensionNote is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Policy review or administrative hold. Contact support for details.'**
+  String get suspendedDefaultReason;
+
+  /// Log out button label
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logoutAction;
+
+  /// Summary of signed-in user name and city on placeholder home
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {city}'**
+  String signedInAsSummary(String name, String city);
 }
 
 class _AppLocalizationsDelegate
