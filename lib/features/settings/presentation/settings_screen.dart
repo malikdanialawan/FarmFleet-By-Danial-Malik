@@ -373,6 +373,7 @@ class _SettingsTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final spacing = context.spacing;
+    final sizes = context.sizes;
     final textStyles = context.textStyles;
 
     return AppCard(
