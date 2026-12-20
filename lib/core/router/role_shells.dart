@@ -1,8 +1,8 @@
+import 'package:farmfleet/features/dashboard/presentation/owner_dashboard_screen.dart';
 import 'dart:async';
 
 import 'package:farmfleet/core/router/app_mode_provider.dart';
 import 'package:farmfleet/core/services/local_notification_service.dart';
-import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:farmfleet/core/widgets/widgets.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
 import 'package:farmfleet/features/bookings/presentation/owner_requests_screen.dart';
@@ -92,17 +92,7 @@ class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
     final Widget activePage = switch (_currentIndex) {
       0 => const OwnerRequestsScreen(),
       1 => const MyMachinesScreen(),
-      2 => _ShellPlaceholderTab(
-        title: l10n.navDashboard,
-        icon: Icons.dashboard_outlined,
-        body: l10n.ownerDashboardPlaceholderBody,
-        actionLabel: l10n.navMyMachines,
-        onAction: () {
-          setState(() {
-            _currentIndex = 1;
-          });
-        },
-      ),
+      2 => const OwnerDashboardScreen(),
       3 => const NotificationsScreen(),
       _ => const ProfileScreen(shellMode: ActiveAppMode.owner),
     };
@@ -270,51 +260,6 @@ class _RenterShellScreenState extends ConsumerState<RenterShellScreen> {
             label: l10n.navProfile,
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ShellPlaceholderTab extends StatelessWidget {
-  const _ShellPlaceholderTab({
-    required this.title,
-    required this.icon,
-    required this.body,
-    this.actionLabel,
-    this.onAction,
-  });
-
-  final String title;
-  final IconData icon;
-  final String body;
-  final String? actionLabel;
-  final VoidCallback? onAction;
-
-  @override
-  Widget build(BuildContext context) {
-    final spacing = context.spacing;
-
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsetsDirectional.all(spacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              const OfflineBanner(),
-              Expanded(
-                child: EmptyState(
-                  icon: icon,
-                  title: title,
-                  message: body,
-                  actionLabel: actionLabel,
-                  onAction: onAction,
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

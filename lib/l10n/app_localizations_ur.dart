@@ -1659,4 +1659,344 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get emptyNotificationsMessage =>
       'بکنگ کی اپ ڈیٹس اور یاد دہانیاں یہاں نظر آئیں گی۔';
+
+  @override
+  String get payInstructionsTitle => 'ادائیگی کی ہدایات';
+
+  @override
+  String get payInstructionsHint =>
+      'نیچے دیے گئے اکاؤنٹ میں رقم بھیجیں، پھر \"میں نے ادا کر دیا\" دبائیں۔';
+
+  @override
+  String get payAccountPlaceholder =>
+      'اکاؤنٹ کی تفصیل ابھی درج نہیں۔ سپورٹ سے رابطہ کریں۔';
+
+  @override
+  String get payTapToCopy => 'کاپی کرنے کے لیے دبائیں';
+
+  @override
+  String get payCopied => 'کاپی ہو گیا';
+
+  @override
+  String get payIPaidAction => 'میں نے ادا کر دیا';
+
+  @override
+  String get payConfirmReceivedAction => 'وصولی کی تصدیق کریں';
+
+  @override
+  String get payReferenceLabel => 'ادائیگی کا حوالہ (زیادہ سے زیادہ 40)';
+
+  @override
+  String get payReferenceError => 'زیادہ سے زیادہ 40 حروف کا حوالہ درج کریں';
+
+  @override
+  String get payAmountOptionalLabel => 'ادا شدہ رقم، روپے (اختیاری)';
+
+  @override
+  String get payReceiptAdd => 'رسید کی تصویر شامل کریں (اختیاری)';
+
+  @override
+  String get payReceiptChange => 'رسید کی تصویر بدلیں';
+
+  @override
+  String get paySubmitAction => 'جمع کریں';
+
+  @override
+  String get payStatusUnpaid => 'غیر ادا شدہ';
+
+  @override
+  String get payStatusPending => 'ادائیگی زیر تصدیق';
+
+  @override
+  String get payStatusReceived => 'ادا شدہ';
+
+  @override
+  String payRefValue(String ref) {
+    return 'حوالہ: $ref';
+  }
+
+  @override
+  String get payNotifMarkedTitle => 'ادائیگی درج ہوئی';
+
+  @override
+  String payNotifMarkedBody(String ref) {
+    return 'کرایہ دار نے $ref کی ادائیگی درج کی۔ براہ کرم تصدیق کریں۔';
+  }
+
+  @override
+  String get payNotifReceivedTitle => 'ادائیگی موصول ہوئی';
+
+  @override
+  String payNotifReceivedBody(String ref) {
+    return 'مالک نے $ref کی ادائیگی کی تصدیق کی۔';
+  }
+
+  @override
+  String reviewRateTitle(String name) {
+    return '$name کو ریٹ کریں';
+  }
+
+  @override
+  String get reviewCommentLabel => 'تبصرہ (اختیاری، زیادہ سے زیادہ 300)';
+
+  @override
+  String get reviewSubmitAction => 'جائزہ جمع کریں';
+
+  @override
+  String get reviewNagTitle => 'یہ بکنگ کیسی رہی؟';
+
+  @override
+  String get reviewNagBody => 'دوسری طرف کو ریٹ کریں۔ اس سے سب کو مدد ملتی ہے۔';
+
+  @override
+  String get reviewNagAction => 'جائزہ دیں';
+
+  @override
+  String get reviewSelectRating => 'ریٹنگ منتخب کریں';
+
+  @override
+  String get reviewDone => 'جائزہ بھیج دیا گیا۔ شکریہ۔';
+
+  @override
+  String get reviewNotifTitle => 'نیا جائزہ';
+
+  @override
+  String reviewNotifBody(String name, int rating) {
+    return '$name نے آپ کو 5 میں سے $rating ریٹنگ دی۔';
+  }
+
+  @override
+  String get reviewReceivedHeading => 'آپ کے بارے میں جائزہ';
+
+  @override
+  String get reviewReportAction => 'جائزے کی رپورٹ کریں';
+
+  @override
+  String get reviewReportDone => 'رپورٹ بھیج دی گئی';
+
+  @override
+  String get plansHeroSubtitle => 'اپنے بیڑے کے مطابق پلان چنیں۔';
+
+  @override
+  String planMachines(int n) {
+    return '$n مشینیں';
+  }
+
+  @override
+  String planPhotos(int n) {
+    return 'ہر مشین پر $n تصاویر';
+  }
+
+  @override
+  String planCommission(int pct) {
+    return '$pct% کمیشن';
+  }
+
+  @override
+  String get planBasicAnalytics => 'بنیادی اینالیٹکس';
+
+  @override
+  String get planFullAnalytics => 'مکمل اینالیٹکس';
+
+  @override
+  String get planFeaturedPlacement => 'نمایاں جگہ';
+
+  @override
+  String planPerMonth(String price) {
+    return '$price / ماہ';
+  }
+
+  @override
+  String get planCurrent => 'موجودہ پلان';
+
+  @override
+  String planChooseAction(String plan) {
+    return '$plan منتخب کریں';
+  }
+
+  @override
+  String get planCompareHeading => 'پلانز کا موازنہ';
+
+  @override
+  String get cmpMachines => 'مشینیں';
+
+  @override
+  String get cmpPhotos => 'تصاویر';
+
+  @override
+  String get cmpCommission => 'کمیشن';
+
+  @override
+  String get cmpAnalytics => 'اینالیٹکس';
+
+  @override
+  String get cmpFeatured => 'نمایاں جگہ';
+
+  @override
+  String get cmpNone => 'کوئی نہیں';
+
+  @override
+  String get cmpBasic => 'بنیادی';
+
+  @override
+  String get cmpFull => 'مکمل';
+
+  @override
+  String get cmpYes => 'ہاں';
+
+  @override
+  String get cmpNo => 'نہیں';
+
+  @override
+  String get planFeaturedHeading => 'نمایاں بوسٹ';
+
+  @override
+  String planFeaturedBody(String price, int days) {
+    return 'ایک مشین کے لیے $days دن کے $price۔ صرف پرو مالکان کے لیے۔';
+  }
+
+  @override
+  String get planFeaturedProOnly => 'نمایاں بوسٹ صرف پرو پلان میں دستیاب ہے۔';
+
+  @override
+  String get planPickMachine => 'بوسٹ کے لیے مشین چنیں';
+
+  @override
+  String get planNoMachines => 'بوسٹ کے لیے پہلے مشین شامل کریں۔';
+
+  @override
+  String get planMyRequestsAction => 'میری درخواستیں';
+
+  @override
+  String planActiveUntil(String date) {
+    return '$date تک فعال';
+  }
+
+  @override
+  String get planExpiredNote => 'آپ کا پلان ختم ہو گیا ہے۔ آپ فری پلان پر ہیں۔';
+
+  @override
+  String get planProofTitle => 'ادائیگی کا ثبوت جمع کریں';
+
+  @override
+  String planProofIntro(String amount) {
+    return '$amount کسی ایک اکاؤنٹ میں ادا کریں، پھر ٹرانزیکشن آئی ڈی درج کریں۔';
+  }
+
+  @override
+  String get planMethodLabel => 'ادائیگی کا طریقہ';
+
+  @override
+  String get planTxnLabel => 'ٹرانزیکشن آئی ڈی (4 سے 40 حروف)';
+
+  @override
+  String get planTxnError => 'ٹرانزیکشن آئی ڈی 4 سے 40 حروف کی ہونی چاہیے';
+
+  @override
+  String get planAmountLabel => 'رقم، روپے';
+
+  @override
+  String get planAmountError => 'درست رقم درج کریں';
+
+  @override
+  String get planPendingExists => 'آپ کی ایک درخواست پہلے سے زیر جائزہ ہے۔';
+
+  @override
+  String get planProofSent => 'درخواست بھیج دی گئی۔ ہم جلد جائزہ لیں گے۔';
+
+  @override
+  String get planRequestsTitle => 'میری درخواستیں';
+
+  @override
+  String get planRequestsEmpty => 'ابھی کوئی درخواست نہیں۔';
+
+  @override
+  String get reqStatusPending => 'زیر جائزہ';
+
+  @override
+  String get reqStatusApproved => 'منظور';
+
+  @override
+  String get reqStatusRejected => 'مسترد';
+
+  @override
+  String get planExpiryNotifTitle => 'پلان جلد ختم ہو رہا ہے';
+
+  @override
+  String planExpiryNotifBody(String date) {
+    return 'آپ کا پلان $date کو ختم ہو گا۔ فوائد جاری رکھنے کے لیے تجدید کریں۔';
+  }
+
+  @override
+  String get dashTabOverview => 'جائزہ';
+
+  @override
+  String get dashTabEarnings => 'آمدنی';
+
+  @override
+  String get dashTotalViews => 'کل مشاہدات';
+
+  @override
+  String get dashViewsPerMachine => 'فی مشین مشاہدات';
+
+  @override
+  String get dashTotalRequests => 'کل درخواستیں';
+
+  @override
+  String get dashAcceptRate => 'قبولیت کی شرح';
+
+  @override
+  String get dashCompleted => 'مکمل';
+
+  @override
+  String get dashEarningsMonth => 'اس ماہ کی آمدنی';
+
+  @override
+  String get dashFunnel => 'بکنگ کا سلسلہ';
+
+  @override
+  String get funnelRequested => 'درخواست شدہ';
+
+  @override
+  String get funnelAccepted => 'قبول شدہ';
+
+  @override
+  String get funnelCompleted => 'مکمل شدہ';
+
+  @override
+  String get dashSixMonth => 'پچھلے 6 ماہ';
+
+  @override
+  String get dashTopMachine => 'آمدنی میں سرفہرست مشین';
+
+  @override
+  String get dashLockedPlus => 'پلس اور پرو میں دستیاب';
+
+  @override
+  String get dashLockedPro => 'پرو میں دستیاب';
+
+  @override
+  String get dashUpgradeAction => 'اپگریڈ کریں';
+
+  @override
+  String get dashLoadedNote => 'اب تک لوڈ شدہ بکنگز کی بنیاد پر۔';
+
+  @override
+  String get dashNoData => 'ابھی کوئی ڈیٹا نہیں';
+
+  @override
+  String earnNet(String amount) {
+    return 'خالص: $amount';
+  }
+
+  @override
+  String earnCommissionOwed(String amount) {
+    return 'واجب الادا کمیشن: $amount';
+  }
+
+  @override
+  String get earnEmpty => 'ابھی کوئی مکمل بکنگ نہیں۔';
+
+  @override
+  String get earnTotalOwed => 'کل واجب الادا کمیشن';
 }

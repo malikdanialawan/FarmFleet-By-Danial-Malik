@@ -258,8 +258,8 @@ class PlansConfig {
     this.free = defaultFree,
     this.plus = defaultPlus,
     this.pro = defaultPro,
-    this.featuredPrice = 500,
-    this.featuredDays = 7,
+    this.featuredPrice = 199,
+    this.featuredDays = 30,
   });
 
   static const PlanDisplayTier defaultFree = PlanDisplayTier(
@@ -269,13 +269,13 @@ class PlansConfig {
     commissionRate: 0.05,
   );
   static const PlanDisplayTier defaultPlus = PlanDisplayTier(
-    monthlyPrice: 1500,
+    monthlyPrice: 999,
     slotLimit: 15,
     photoLimit: 5,
     commissionRate: 0.03,
   );
   static const PlanDisplayTier defaultPro = PlanDisplayTier(
-    monthlyPrice: 4000,
+    monthlyPrice: 2499,
     slotLimit: 200,
     photoLimit: 8,
     commissionRate: 0.01,
@@ -295,8 +295,8 @@ class PlansConfig {
       free: PlanDisplayTier.fromMap(data['free'], fallback: defaultFree),
       plus: PlanDisplayTier.fromMap(data['plus'], fallback: defaultPlus),
       pro: PlanDisplayTier.fromMap(data['pro'], fallback: defaultPro),
-      featuredPrice: (data['featuredPrice'] as num?)?.toInt() ?? 500,
-      featuredDays: (data['featuredDays'] as num?)?.toInt() ?? 7,
+      featuredPrice: (data['featuredPrice'] as num?)?.toInt() ?? 199,
+      featuredDays: (data['featuredDays'] as num?)?.toInt() ?? 30,
     );
   }
 

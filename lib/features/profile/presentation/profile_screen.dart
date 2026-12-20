@@ -1,3 +1,5 @@
+import 'package:farmfleet/core/utils/app_formatters.dart';
+import 'package:farmfleet/features/plans/presentation/plans_screen.dart';
 import 'package:farmfleet/core/config/cities.dart';
 import 'package:farmfleet/core/l10n/locale_provider.dart';
 import 'package:farmfleet/core/router/app_mode_provider.dart';
@@ -244,6 +246,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     label: l10n.planFree,
                                     variant: StatusPillVariant.neutral,
                                   ),
+                                if (effectivePlan != UserPlan.free && userAsync.value?.planExpiry != null) ...<Widget>[SizedBox(height: spacing.xs), StatusPill(label: l10n.planActiveUntil(AppFormatters.formatDate(userAsync.value!.planExpiry!)), variant: planExpiresSoon(userAsync.value!.planExpiry) ? StatusPillVariant.warning : StatusPillVariant.success)],
                               ],
                             ),
                             AppButton.secondary(

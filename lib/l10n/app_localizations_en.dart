@@ -1659,4 +1659,346 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get emptyNotificationsMessage =>
       'Booking updates and reminders will appear here.';
+
+  @override
+  String get payInstructionsTitle => 'Payment instructions';
+
+  @override
+  String get payInstructionsHint =>
+      'Send the amount to an account below, then tap I’ve paid.';
+
+  @override
+  String get payAccountPlaceholder =>
+      'Account details are not set yet. Contact support.';
+
+  @override
+  String get payTapToCopy => 'Tap to copy';
+
+  @override
+  String get payCopied => 'Copied';
+
+  @override
+  String get payIPaidAction => 'I’ve paid';
+
+  @override
+  String get payConfirmReceivedAction => 'Confirm received';
+
+  @override
+  String get payReferenceLabel => 'Payment reference (max 40)';
+
+  @override
+  String get payReferenceError => 'Enter a reference of up to 40 characters';
+
+  @override
+  String get payAmountOptionalLabel => 'Amount paid, Rs. (optional)';
+
+  @override
+  String get payReceiptAdd => 'Add receipt photo (optional)';
+
+  @override
+  String get payReceiptChange => 'Change receipt photo';
+
+  @override
+  String get paySubmitAction => 'Submit';
+
+  @override
+  String get payStatusUnpaid => 'Unpaid';
+
+  @override
+  String get payStatusPending => 'Payment pending';
+
+  @override
+  String get payStatusReceived => 'Paid';
+
+  @override
+  String payRefValue(String ref) {
+    return 'Reference: $ref';
+  }
+
+  @override
+  String get payNotifMarkedTitle => 'Payment marked';
+
+  @override
+  String payNotifMarkedBody(String ref) {
+    return 'Renter marked payment for $ref. Please confirm.';
+  }
+
+  @override
+  String get payNotifReceivedTitle => 'Payment received';
+
+  @override
+  String payNotifReceivedBody(String ref) {
+    return 'Owner confirmed payment for $ref.';
+  }
+
+  @override
+  String reviewRateTitle(String name) {
+    return 'Rate $name';
+  }
+
+  @override
+  String get reviewCommentLabel => 'Comment (optional, max 300)';
+
+  @override
+  String get reviewSubmitAction => 'Submit review';
+
+  @override
+  String get reviewNagTitle => 'How was this booking?';
+
+  @override
+  String get reviewNagBody => 'Rate the other side. It helps everyone.';
+
+  @override
+  String get reviewNagAction => 'Leave a review';
+
+  @override
+  String get reviewSelectRating => 'Select a rating';
+
+  @override
+  String get reviewDone => 'Review sent. Thank you.';
+
+  @override
+  String get reviewNotifTitle => 'New review';
+
+  @override
+  String reviewNotifBody(String name, int rating) {
+    return '$name rated you $rating of 5.';
+  }
+
+  @override
+  String get reviewReceivedHeading => 'Review about you';
+
+  @override
+  String get reviewReportAction => 'Report review';
+
+  @override
+  String get reviewReportDone => 'Report sent';
+
+  @override
+  String get plansHeroSubtitle => 'Pick the plan that fits your fleet.';
+
+  @override
+  String planMachines(int n) {
+    return '$n machines';
+  }
+
+  @override
+  String planPhotos(int n) {
+    return '$n photos per machine';
+  }
+
+  @override
+  String planCommission(int pct) {
+    return '$pct% commission';
+  }
+
+  @override
+  String get planBasicAnalytics => 'Basic analytics';
+
+  @override
+  String get planFullAnalytics => 'Full analytics';
+
+  @override
+  String get planFeaturedPlacement => 'Featured placement';
+
+  @override
+  String planPerMonth(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String get planCurrent => 'Current plan';
+
+  @override
+  String planChooseAction(String plan) {
+    return 'Choose $plan';
+  }
+
+  @override
+  String get planCompareHeading => 'Compare plans';
+
+  @override
+  String get cmpMachines => 'Machines';
+
+  @override
+  String get cmpPhotos => 'Photos';
+
+  @override
+  String get cmpCommission => 'Commission';
+
+  @override
+  String get cmpAnalytics => 'Analytics';
+
+  @override
+  String get cmpFeatured => 'Featured placement';
+
+  @override
+  String get cmpNone => 'None';
+
+  @override
+  String get cmpBasic => 'Basic';
+
+  @override
+  String get cmpFull => 'Full';
+
+  @override
+  String get cmpYes => 'Yes';
+
+  @override
+  String get cmpNo => 'No';
+
+  @override
+  String get planFeaturedHeading => 'Featured boost';
+
+  @override
+  String planFeaturedBody(String price, int days) {
+    return '$price for $days days on one machine. Pro owners only.';
+  }
+
+  @override
+  String get planFeaturedProOnly => 'Featured boost is available on Pro.';
+
+  @override
+  String get planPickMachine => 'Pick a machine to boost';
+
+  @override
+  String get planNoMachines => 'Add a machine first to boost it.';
+
+  @override
+  String get planMyRequestsAction => 'My requests';
+
+  @override
+  String planActiveUntil(String date) {
+    return 'Active until $date';
+  }
+
+  @override
+  String get planExpiredNote =>
+      'Your plan has expired. You are on the Free plan.';
+
+  @override
+  String get planProofTitle => 'Submit payment proof';
+
+  @override
+  String planProofIntro(String amount) {
+    return 'Pay $amount to one account, then enter the transaction ID.';
+  }
+
+  @override
+  String get planMethodLabel => 'Payment method';
+
+  @override
+  String get planTxnLabel => 'Transaction ID (4 to 40 characters)';
+
+  @override
+  String get planTxnError => 'Transaction ID must be 4 to 40 characters';
+
+  @override
+  String get planAmountLabel => 'Amount, Rs.';
+
+  @override
+  String get planAmountError => 'Enter a valid amount';
+
+  @override
+  String get planPendingExists =>
+      'You already have a request waiting for review.';
+
+  @override
+  String get planProofSent => 'Request sent. We will review it soon.';
+
+  @override
+  String get planRequestsTitle => 'My requests';
+
+  @override
+  String get planRequestsEmpty => 'No requests yet.';
+
+  @override
+  String get reqStatusPending => 'Pending';
+
+  @override
+  String get reqStatusApproved => 'Approved';
+
+  @override
+  String get reqStatusRejected => 'Rejected';
+
+  @override
+  String get planExpiryNotifTitle => 'Plan ending soon';
+
+  @override
+  String planExpiryNotifBody(String date) {
+    return 'Your plan ends on $date. Renew to keep your benefits.';
+  }
+
+  @override
+  String get dashTabOverview => 'Overview';
+
+  @override
+  String get dashTabEarnings => 'Earnings';
+
+  @override
+  String get dashTotalViews => 'Total views';
+
+  @override
+  String get dashViewsPerMachine => 'Views per machine';
+
+  @override
+  String get dashTotalRequests => 'Total requests';
+
+  @override
+  String get dashAcceptRate => 'Accept rate';
+
+  @override
+  String get dashCompleted => 'Completed';
+
+  @override
+  String get dashEarningsMonth => 'Earnings this month';
+
+  @override
+  String get dashFunnel => 'Booking funnel';
+
+  @override
+  String get funnelRequested => 'Requested';
+
+  @override
+  String get funnelAccepted => 'Accepted';
+
+  @override
+  String get funnelCompleted => 'Completed';
+
+  @override
+  String get dashSixMonth => 'Last 6 months';
+
+  @override
+  String get dashTopMachine => 'Top machine by earnings';
+
+  @override
+  String get dashLockedPlus => 'Available on Plus and Pro';
+
+  @override
+  String get dashLockedPro => 'Available on Pro';
+
+  @override
+  String get dashUpgradeAction => 'Upgrade';
+
+  @override
+  String get dashLoadedNote => 'Based on the bookings loaded so far.';
+
+  @override
+  String get dashNoData => 'No data yet';
+
+  @override
+  String earnNet(String amount) {
+    return 'Net: $amount';
+  }
+
+  @override
+  String earnCommissionOwed(String amount) {
+    return 'Commission owed: $amount';
+  }
+
+  @override
+  String get earnEmpty => 'No completed bookings yet.';
+
+  @override
+  String get earnTotalOwed => 'Total commission owed';
 }

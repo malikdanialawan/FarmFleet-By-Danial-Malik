@@ -1,3 +1,4 @@
+import 'package:farmfleet/features/plans/presentation/plans_screen.dart';
 import 'dart:ui';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -53,6 +54,7 @@ class FarmFleetApp extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeModeProvider);
     final router = ref.watch(appRouterProvider);
+    ref.watch(planExpiryReminderProvider);
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,

@@ -1,3 +1,4 @@
+import 'package:farmfleet/features/bookings/presentation/booking_payment_section.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:farmfleet/core/utils/app_formatters.dart';
@@ -356,6 +357,12 @@ class BookingListCard extends StatelessWidget {
                             booking.status,
                           ),
                         ),
+                        if (booking.paymentStatus != PaymentStatus.unpaid ||
+                            booking.status == BookingStatus.accepted ||
+                            booking.status == BookingStatus.ongoing ||
+                            booking.status == BookingStatus.returnedPending ||
+                            booking.status == BookingStatus.completed)
+                          PaymentStatusPill(status: booking.paymentStatus),
                         if (late)
                           StatusPill(
                             label: l10n.bookingLatePill,

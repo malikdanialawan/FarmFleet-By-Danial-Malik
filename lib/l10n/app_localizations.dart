@@ -3025,6 +3025,618 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking updates and reminders will appear here.'**
   String get emptyNotificationsMessage;
+
+  /// No description provided for @payInstructionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment instructions'**
+  String get payInstructionsTitle;
+
+  /// No description provided for @payInstructionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the amount to an account below, then tap I’ve paid.'**
+  String get payInstructionsHint;
+
+  /// No description provided for @payAccountPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Account details are not set yet. Contact support.'**
+  String get payAccountPlaceholder;
+
+  /// No description provided for @payTapToCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to copy'**
+  String get payTapToCopy;
+
+  /// No description provided for @payCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get payCopied;
+
+  /// No description provided for @payIPaidAction.
+  ///
+  /// In en, this message translates to:
+  /// **'I’ve paid'**
+  String get payIPaidAction;
+
+  /// No description provided for @payConfirmReceivedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm received'**
+  String get payConfirmReceivedAction;
+
+  /// No description provided for @payReferenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reference (max 40)'**
+  String get payReferenceLabel;
+
+  /// No description provided for @payReferenceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a reference of up to 40 characters'**
+  String get payReferenceError;
+
+  /// No description provided for @payAmountOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid, Rs. (optional)'**
+  String get payAmountOptionalLabel;
+
+  /// No description provided for @payReceiptAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add receipt photo (optional)'**
+  String get payReceiptAdd;
+
+  /// No description provided for @payReceiptChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change receipt photo'**
+  String get payReceiptChange;
+
+  /// No description provided for @paySubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get paySubmitAction;
+
+  /// No description provided for @payStatusUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get payStatusUnpaid;
+
+  /// No description provided for @payStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment pending'**
+  String get payStatusPending;
+
+  /// No description provided for @payStatusReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get payStatusReceived;
+
+  /// No description provided for @payRefValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference: {ref}'**
+  String payRefValue(String ref);
+
+  /// No description provided for @payNotifMarkedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment marked'**
+  String get payNotifMarkedTitle;
+
+  /// No description provided for @payNotifMarkedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Renter marked payment for {ref}. Please confirm.'**
+  String payNotifMarkedBody(String ref);
+
+  /// No description provided for @payNotifReceivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received'**
+  String get payNotifReceivedTitle;
+
+  /// No description provided for @payNotifReceivedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner confirmed payment for {ref}.'**
+  String payNotifReceivedBody(String ref);
+
+  /// No description provided for @reviewRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {name}'**
+  String reviewRateTitle(String name);
+
+  /// No description provided for @reviewCommentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional, max 300)'**
+  String get reviewCommentLabel;
+
+  /// No description provided for @reviewSubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit review'**
+  String get reviewSubmitAction;
+
+  /// No description provided for @reviewNagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was this booking?'**
+  String get reviewNagTitle;
+
+  /// No description provided for @reviewNagBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the other side. It helps everyone.'**
+  String get reviewNagBody;
+
+  /// No description provided for @reviewNagAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a review'**
+  String get reviewNagAction;
+
+  /// No description provided for @reviewSelectRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a rating'**
+  String get reviewSelectRating;
+
+  /// No description provided for @reviewDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Review sent. Thank you.'**
+  String get reviewDone;
+
+  /// No description provided for @reviewNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New review'**
+  String get reviewNotifTitle;
+
+  /// No description provided for @reviewNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} rated you {rating} of 5.'**
+  String reviewNotifBody(String name, int rating);
+
+  /// No description provided for @reviewReceivedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Review about you'**
+  String get reviewReceivedHeading;
+
+  /// No description provided for @reviewReportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Report review'**
+  String get reviewReportAction;
+
+  /// No description provided for @reviewReportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent'**
+  String get reviewReportDone;
+
+  /// No description provided for @plansHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the plan that fits your fleet.'**
+  String get plansHeroSubtitle;
+
+  /// No description provided for @planMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} machines'**
+  String planMachines(int n);
+
+  /// No description provided for @planPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} photos per machine'**
+  String planPhotos(int n);
+
+  /// No description provided for @planCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% commission'**
+  String planCommission(int pct);
+
+  /// No description provided for @planBasicAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic analytics'**
+  String get planBasicAnalytics;
+
+  /// No description provided for @planFullAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Full analytics'**
+  String get planFullAnalytics;
+
+  /// No description provided for @planFeaturedPlacement.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured placement'**
+  String get planFeaturedPlacement;
+
+  /// No description provided for @planPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / month'**
+  String planPerMonth(String price);
+
+  /// No description provided for @planCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get planCurrent;
+
+  /// No description provided for @planChooseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {plan}'**
+  String planChooseAction(String plan);
+
+  /// No description provided for @planCompareHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare plans'**
+  String get planCompareHeading;
+
+  /// No description provided for @cmpMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'Machines'**
+  String get cmpMachines;
+
+  /// No description provided for @cmpPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get cmpPhotos;
+
+  /// No description provided for @cmpCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get cmpCommission;
+
+  /// No description provided for @cmpAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get cmpAnalytics;
+
+  /// No description provided for @cmpFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured placement'**
+  String get cmpFeatured;
+
+  /// No description provided for @cmpNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get cmpNone;
+
+  /// No description provided for @cmpBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic'**
+  String get cmpBasic;
+
+  /// No description provided for @cmpFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get cmpFull;
+
+  /// No description provided for @cmpYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get cmpYes;
+
+  /// No description provided for @cmpNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get cmpNo;
+
+  /// No description provided for @planFeaturedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured boost'**
+  String get planFeaturedHeading;
+
+  /// No description provided for @planFeaturedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} for {days} days on one machine. Pro owners only.'**
+  String planFeaturedBody(String price, int days);
+
+  /// No description provided for @planFeaturedProOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured boost is available on Pro.'**
+  String get planFeaturedProOnly;
+
+  /// No description provided for @planPickMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a machine to boost'**
+  String get planPickMachine;
+
+  /// No description provided for @planNoMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a machine first to boost it.'**
+  String get planNoMachines;
+
+  /// No description provided for @planMyRequestsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get planMyRequestsAction;
+
+  /// No description provided for @planActiveUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Active until {date}'**
+  String planActiveUntil(String date);
+
+  /// No description provided for @planExpiredNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan has expired. You are on the Free plan.'**
+  String get planExpiredNote;
+
+  /// No description provided for @planProofTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit payment proof'**
+  String get planProofTitle;
+
+  /// No description provided for @planProofIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} to one account, then enter the transaction ID.'**
+  String planProofIntro(String amount);
+
+  /// No description provided for @planMethodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get planMethodLabel;
+
+  /// No description provided for @planTxnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction ID (4 to 40 characters)'**
+  String get planTxnLabel;
+
+  /// No description provided for @planTxnError.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction ID must be 4 to 40 characters'**
+  String get planTxnError;
+
+  /// No description provided for @planAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount, Rs.'**
+  String get planAmountLabel;
+
+  /// No description provided for @planAmountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get planAmountError;
+
+  /// No description provided for @planPendingExists.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a request waiting for review.'**
+  String get planPendingExists;
+
+  /// No description provided for @planProofSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. We will review it soon.'**
+  String get planProofSent;
+
+  /// No description provided for @planRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get planRequestsTitle;
+
+  /// No description provided for @planRequestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet.'**
+  String get planRequestsEmpty;
+
+  /// No description provided for @reqStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get reqStatusPending;
+
+  /// No description provided for @reqStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get reqStatusApproved;
+
+  /// No description provided for @reqStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get reqStatusRejected;
+
+  /// No description provided for @planExpiryNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan ending soon'**
+  String get planExpiryNotifTitle;
+
+  /// No description provided for @planExpiryNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan ends on {date}. Renew to keep your benefits.'**
+  String planExpiryNotifBody(String date);
+
+  /// No description provided for @dashTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get dashTabOverview;
+
+  /// No description provided for @dashTabEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get dashTabEarnings;
+
+  /// No description provided for @dashTotalViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Total views'**
+  String get dashTotalViews;
+
+  /// No description provided for @dashViewsPerMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Views per machine'**
+  String get dashViewsPerMachine;
+
+  /// No description provided for @dashTotalRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Total requests'**
+  String get dashTotalRequests;
+
+  /// No description provided for @dashAcceptRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept rate'**
+  String get dashAcceptRate;
+
+  /// No description provided for @dashCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get dashCompleted;
+
+  /// No description provided for @dashEarningsMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings this month'**
+  String get dashEarningsMonth;
+
+  /// No description provided for @dashFunnel.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking funnel'**
+  String get dashFunnel;
+
+  /// No description provided for @funnelRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get funnelRequested;
+
+  /// No description provided for @funnelAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get funnelAccepted;
+
+  /// No description provided for @funnelCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get funnelCompleted;
+
+  /// No description provided for @dashSixMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months'**
+  String get dashSixMonth;
+
+  /// No description provided for @dashTopMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Top machine by earnings'**
+  String get dashTopMachine;
+
+  /// No description provided for @dashLockedPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Available on Plus and Pro'**
+  String get dashLockedPlus;
+
+  /// No description provided for @dashLockedPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Available on Pro'**
+  String get dashLockedPro;
+
+  /// No description provided for @dashUpgradeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get dashUpgradeAction;
+
+  /// No description provided for @dashLoadedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on the bookings loaded so far.'**
+  String get dashLoadedNote;
+
+  /// No description provided for @dashNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get dashNoData;
+
+  /// No description provided for @earnNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net: {amount}'**
+  String earnNet(String amount);
+
+  /// No description provided for @earnCommissionOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission owed: {amount}'**
+  String earnCommissionOwed(String amount);
+
+  /// No description provided for @earnEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed bookings yet.'**
+  String get earnEmpty;
+
+  /// No description provided for @earnTotalOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Total commission owed'**
+  String get earnTotalOwed;
 }
 
 class _AppLocalizationsDelegate

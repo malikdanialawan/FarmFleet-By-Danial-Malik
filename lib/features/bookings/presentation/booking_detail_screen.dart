@@ -8,7 +8,9 @@ import 'package:farmfleet/core/widgets/widgets.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
 import 'package:farmfleet/features/auth/presentation/widgets/inline_alert_banner.dart';
 import 'package:farmfleet/features/bookings/domain/booking.dart';
+import 'package:farmfleet/features/bookings/presentation/booking_payment_section.dart';
 import 'package:farmfleet/features/bookings/presentation/booking_ui_helpers.dart';
+import 'package:farmfleet/features/reviews/presentation/booking_review_section.dart';
 import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -378,6 +380,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                                           booking.status,
                                         ),
                                       ),
+                                      PaymentStatusPill(
+                                        status: booking.paymentStatus,
+                                      ),
                                       if (late)
                                         StatusPill(
                                           label: l10n.bookingLatePill,
@@ -478,6 +483,18 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                         ),
                         SizedBox(height: spacing.lg),
                       ],
+
+                      BookingPaymentSection(
+                        booking: booking,
+                        isOwner: isOwner,
+                        isRenter: isRenter,
+                      ),
+                      if (currentUid != null && (isOwner || isRenter))
+                        BookingReviewSection(
+                          key: ValueKey<String>('rv_${booking.status.name}'),
+                          booking: booking,
+                          uid: currentUid,
+                        ),
 
                       // Details & pricing summary card
                       AppCard(

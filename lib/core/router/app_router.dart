@@ -17,7 +17,8 @@ import 'package:farmfleet/features/bookings/presentation/booking_form_screen.dar
 import 'package:farmfleet/features/discovery/presentation/equipment_detail_screen.dart';
 import 'package:farmfleet/features/listings/domain/equipment.dart';
 import 'package:farmfleet/features/listings/presentation/machine_wizard_screen.dart';
-import 'package:farmfleet/features/plans/presentation/plans_placeholder_screen.dart';
+import 'package:farmfleet/features/plans/domain/payment_request.dart';
+import 'package:farmfleet/features/plans/presentation/plans_screen.dart';
 import 'package:farmfleet/features/profile/presentation/owner_public_profile_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
@@ -312,7 +313,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.plans,
-        builder: (context, state) => const PlansPlaceholderScreen(),
+        builder: (context, state) => const PlansScreen(),
+      ),
+      GoRoute(
+        path: '/plans/proof',
+        builder: (context, state) => PlanProofScreen(
+          plan: RequestedPlan.values.firstWhere(
+            (p) => p.name == state.uri.queryParameters['plan'],
+            orElse: () => RequestedPlan.plus,
+          ),
+          equipmentId: state.uri.queryParameters['equipmentId'],
+        ),
+      ),
+      GoRoute(
+        path: '/plans/requests',
+        builder: (context, state) => const PlanRequestsScreen(),
       ),
       GoRoute(
         path: AppRoutes.adminHome,
