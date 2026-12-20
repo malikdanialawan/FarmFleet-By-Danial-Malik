@@ -288,7 +288,9 @@ class _MyMachinesScreenState extends ConsumerState<MyMachinesScreen> {
         children: <Widget>[
           HeroHeader(
             compact: true,
+            height: 180,
             title: l10n.navMyMachines,
+            backgroundAssetPath: 'assets/images/cat_harvester.jpg',
             trailing: AccentButton(
               label: l10n.addMachine,
               icon: Icons.add_rounded,

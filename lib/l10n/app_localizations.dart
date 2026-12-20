@@ -443,7 +443,7 @@ abstract class AppLocalizations {
   /// Error state message when loading fails
   ///
   /// In en, this message translates to:
-  /// **'Could not load machines. Check your connection and try again.'**
+  /// **'Could not load machines right now. Please check your connection and try again.'**
   String get errorLoadMachines;
 
   /// Section title for skeleton loader cards
@@ -4514,19 +4514,163 @@ abstract class AppLocalizations {
   /// **'The page you opened does not exist or has moved.'**
   String get notFoundSubtitle;
 
+  /// No description provided for @homeHeroHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you need this *{season}*?'**
   String homeHeroHeadline(String season);
+
+  /// No description provided for @homeHeroSeasonFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'season'**
   String get homeHeroSeasonFallback;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
   String greetingMorning(String name);
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
   String greetingAfternoon(String name);
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
   String greetingEvening(String name);
+
+  /// No description provided for @greetingMorningDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
   String get greetingMorningDefault;
+
+  /// No description provided for @greetingAfternoonDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
   String get greetingAfternoonDefault;
+
+  /// No description provided for @greetingEveningDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
   String get greetingEveningDefault;
+
+  /// No description provided for @seasonBannerLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} is on. Book early.'**
   String seasonBannerLine(String season);
+
+  /// No description provided for @emptyBookingsFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings yet. Find a tractor or harvester nearby when you need one.'**
   String get emptyBookingsFriendly;
+
+  /// No description provided for @emptyRequestsFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet. Farmers nearby will see your machines once listed.'**
   String get emptyRequestsFriendly;
+
+  /// No description provided for @emptyNotificationsFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up. Booking updates and alerts will appear here.'**
   String get emptyNotificationsFriendly;
+
+  /// No description provided for @emptyMyMachinesFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'No machines listed yet. Add your tractor or harvester to start earning.'**
   String get emptyMyMachinesFriendly;
+
+  /// No description provided for @catSeedDrillEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed Drill'**
+  String get catSeedDrillEn;
+
+  /// No description provided for @catSeedDrillUr.
+  ///
+  /// In en, this message translates to:
+  /// **'سیڈ ڈرل'**
+  String get catSeedDrillUr;
+
+  /// No description provided for @catCultivatorEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cultivator'**
+  String get catCultivatorEn;
+
+  /// No description provided for @catCultivatorUr.
+  ///
+  /// In en, this message translates to:
+  /// **'کلٹیویٹر'**
+  String get catCultivatorUr;
+
+  /// No description provided for @catPloughEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Plough'**
+  String get catPloughEn;
+
+  /// No description provided for @catPloughUr.
+  ///
+  /// In en, this message translates to:
+  /// **'ہل'**
+  String get catPloughUr;
+
+  /// No description provided for @catBalerEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Baler'**
+  String get catBalerEn;
+
+  /// No description provided for @catBalerUr.
+  ///
+  /// In en, this message translates to:
+  /// **'بیلر'**
+  String get catBalerUr;
+
+  /// No description provided for @catLaserLevelerEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Laser Leveler'**
+  String get catLaserLevelerEn;
+
+  /// No description provided for @catLaserLevelerUr.
+  ///
+  /// In en, this message translates to:
+  /// **'لیزر لیولر'**
+  String get catLaserLevelerUr;
+
+  /// No description provided for @catTrailerEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Trailer'**
+  String get catTrailerEn;
+
+  /// No description provided for @catTrailerUr.
+  ///
+  /// In en, this message translates to:
+  /// **'ٹریلر'**
+  String get catTrailerUr;
+  String get seasonLandLeveling;
+  String get seasonFodderCutting;
+  String get seasonSoilPrep;
+  String get browseByCategoryTitle;
+  String get nearYouTitle;
+  String get seasonNowDotLabel;
+  String get requestMachineBannerTitle;
+  String get requestMachineBannerSubtitle;
 }
 
 class _AppLocalizationsDelegate

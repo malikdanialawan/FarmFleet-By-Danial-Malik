@@ -1,15 +1,26 @@
 import 'package:farmfleet/core/theme/app_tokens.dart';
+import 'package:farmfleet/core/theme/app_typography.dart';
+import 'package:farmfleet/core/widgets/asset_photo.dart';
 import 'package:farmfleet/core/widgets/furrow_pattern.dart';
+import 'package:farmfleet/core/widgets/highlighted_headline.dart';
+import 'package:farmfleet/features/settings/presentation/settings_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Wide Harvest Ochre card for seasonal machinery collections.
-class SeasonCard extends StatelessWidget {
+/// Photo-backed seasonal card (160dp tall, 16px radius) with Field Green
+/// gradient overlay, top-start ochre eyebrow pill, bottom-start 20sp headline
+/// with ochre highlight, and bottom-end 40dp circular arrow button.
+class SeasonCard extends ConsumerWidget {
   const SeasonCard({
     required this.title,
     required this.subtitle,
     required this.icon,
     required this.onTap,
-    this.width = 272,
+    this.width = 280,
+    this.height = 160,
+    this.backgroundAssetPath,
+    this.isActive = false,
+    this.nowLabel,
     super.key,
   });
 
@@ -18,105 +29,179 @@ class SeasonCard extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
   final double width;
+  final double height;
+  final String? backgroundAssetPath;
+  final bool isActive;
+  final String? nowLabel;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     final spacing = context.spacing;
     final sizes = context.sizes;
     final textStyles = context.textStyles;
+    final lowData = ref.watch(lowDataModeProvider);
 
     final shape = RoundedRectangleBorder(
-      borderRadius: sizes.cardBorderRadius,
-      side: BorderSide(color: colors.accentBorder, width: sizes.borderWidth),
+      borderRadius: BorderRadius.circular(16),
+      side: BorderSide(
+        color: isActive ? colors.accent : colors.border,
+        width: isActive ? 1.5 : sizes.borderWidth,
+      ),
     );
+
+    final asset = backgroundAssetPath ?? 'assets/images/hero_harvest.jpg';
 
     return SizedBox(
       width: width,
+      height: height,
       child: Material(
-        color: colors.accent,
+        color: colors.brandGreen,
         shape: shape,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           customBorder: shape,
           child: Stack(
+            fit: StackFit.expand,
             children: <Widget>[
-              Positioned.fill(
-                child: FurrowPattern(
+              if (!lowData)
+                RepaintBoundary(
+                  child: AssetPhoto(
+                    assetPath: asset,
+                    cacheWidth: 640,
+                  ),
+                ),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: AlignmentDirectional.topCenter,
+                    end: AlignmentDirectional.bottomCenter,
+                    colors: <Color>[
+                      colors.brandGreen.withValues(alpha: lowData ? 0.88 : 0.60),
+                      colors.heroGradientEnd
+                          .withValues(alpha: lowData ? 0.96 : 0.85),
+                    ],
+                  ),
+                ),
+              ),
+              if (lowData)
+                const FurrowPattern(
                   tone: FurrowTone.green,
                   lineCount: 5,
                   opacity: 0.14,
                 ),
-              ),
               Padding(
                 padding: EdgeInsetsDirectional.all(spacing.lg),
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: colors.brandGreen,
-                        borderRadius: BorderRadius.circular(sizes.buttonRadius),
-                      ),
-                      child: SizedBox(
-                        width: sizes.avatarMd,
-                        height: sizes.avatarMd,
-                        child: Align(
-                          alignment: AlignmentDirectional.center,
-                          child: Icon(
-                            icon,
-                            size: sizes.iconLg,
-                            color: colors.accent,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: spacing.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Text(
-                            title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textStyles.titleLarge?.copyWith(
-                              color: colors.onAccent,
-                              fontWeight: FontWeight.w800,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Flexible(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: colors.accent,
+                              borderRadius: sizes.pillBorderRadius,
+                            ),
+                            child: Padding(
+                              padding: EdgeInsetsDirectional.symmetric(
+                                horizontal: spacing.sm + 2,
+                                vertical: spacing.xs,
+                              ),
+                              child: Text(
+                                AppTypography.formatEyebrow(context, title),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textStyles.labelSmall?.copyWith(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: colors.onAccent,
+                                ),
+                              ),
                             ),
                           ),
-                          SizedBox(height: spacing.xs / 2),
-                          Text(
-                            subtitle,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textStyles.labelMedium?.copyWith(
-                              color: colors.onAccent.withValues(alpha: 0.85),
-                              fontWeight: FontWeight.w600,
+                        ),
+                        if (isActive &&
+                            nowLabel != null &&
+                            nowLabel!.trim().isNotEmpty) ...<Widget>[
+                          SizedBox(width: spacing.sm),
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: colors.brandGreen.withValues(alpha: 0.85),
+                              borderRadius: sizes.pillBorderRadius,
+                              border: Border.all(
+                                color: colors.accent,
+                                width: sizes.borderWidth,
+                              ),
+                            ),
+                            child: Padding(
+                              padding: EdgeInsetsDirectional.symmetric(
+                                horizontal: spacing.sm,
+                                vertical: spacing.xs / 2,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: colors.accent,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const SizedBox(width: 6, height: 6),
+                                  ),
+                                  SizedBox(width: spacing.xs),
+                                  Text(
+                                    nowLabel!,
+                                    style: textStyles.labelSmall?.copyWith(
+                                      color: colors.onBrandGreen,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
-                      ),
+                      ],
                     ),
-                    SizedBox(width: spacing.sm),
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: colors.onAccent.withValues(alpha: 0.12),
-                        shape: BoxShape.circle,
-                      ),
-                      child: SizedBox(
-                        width: sizes.avatarSm,
-                        height: sizes.avatarSm,
-                        child: Align(
-                          alignment: AlignmentDirectional.center,
-                          child: Icon(
-                            Icons.arrow_forward_rounded,
-                            size: sizes.iconMd,
-                            color: colors.onAccent,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: <Widget>[
+                        Expanded(
+                          child: HighlightedHeadline(
+                            text: subtitle,
+                            maxLines: 2,
+                            style: textStyles.headlineSmall?.copyWith(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: colors.onBrandGreen,
+                              height: 1.25,
+                            ),
                           ),
                         ),
-                      ),
+                        SizedBox(width: spacing.md),
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: colors.onBrandGreen,
+                            shape: BoxShape.circle,
+                          ),
+                          child: SizedBox(
+                            width: 40,
+                            height: 40,
+                            child: Align(
+                              alignment: AlignmentDirectional.center,
+                              child: Icon(
+                                Icons.arrow_forward_rounded,
+                                size: sizes.iconMd,
+                                color: colors.onAccent,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),

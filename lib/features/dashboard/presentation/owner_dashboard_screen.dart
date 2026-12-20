@@ -7,8 +7,10 @@ import 'package:farmfleet/features/auth/domain/app_user.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
 import 'package:farmfleet/features/bookings/domain/booking.dart';
 import 'package:farmfleet/features/listings/domain/equipment.dart';
+import 'package:farmfleet/features/settings/presentation/settings_providers.dart';
 import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -94,85 +96,194 @@ class _OwnerDashboardScreenState extends ConsumerState<OwnerDashboardScreen> {
     final completedCount =
         bookings.where((b) => b.status == BookingStatus.completed).length;
     final totalViews = machines.fold<int>(0, (s, e) => s + e.viewCount);
+    final colors = context.colors;
+    final sizes = context.sizes;
+    final textStyles = context.textStyles;
+    final lowData = ref.watch(lowDataModeProvider);
+    final userName =
+        (ref.watch(currentUserDocProvider).value?.name.trim() ?? '')
+            .split(RegExp(r'\s+'))
+            .first;
+    final planLabel = switch (plan) {
+      UserPlan.pro => l10n.badgePro,
+      UserPlan.plus => l10n.badgePlus,
+      UserPlan.free => l10n.planFree,
+    };
 
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            HeroHeader(
-              compact: true,
-              title: l10n.navDashboard,
-              child: Row(
-                children: <Widget>[
-                  Expanded(
-                    child: StatTile(
-                      onHero: true,
-                      value: '$totalViews',
-                      label: l10n.dashTotalViews,
-                      icon: Icons.visibility_outlined,
-                    ),
-                  ),
-                  SizedBox(width: spacing.sm),
-                  Expanded(
-                    child: StatTile(
-                      onHero: true,
-                      value: '$completedCount',
-                      label: l10n.dashCompleted,
-                      icon: Icons.check_circle_outline_rounded,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: context.colors.surface,
-                border: BorderDirectional(
-                  bottom: BorderSide(
-                    color: context.colors.border,
-                    width: context.sizes.borderWidth,
-                  ),
+        body: NestedScrollView(
+          headerSliverBuilder: (context, _) => <Widget>[
+            SliverAppBar(
+              pinned: true,
+              expandedHeight: 260,
+              toolbarHeight: 56,
+              backgroundColor: colors.heroGradientStart,
+              foregroundColor: colors.heroText,
+              systemOverlayStyle: SystemUiOverlayStyle.light,
+              title: Text(
+                l10n.navDashboard,
+                style: textStyles.titleLarge?.copyWith(
+                  color: colors.heroText,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-              child: TabBar(
-                labelColor: context.colors.primary,
-                unselectedLabelColor: context.colors.textMuted,
-                indicatorColor: context.colors.accent,
-                tabs: <Widget>[
-                  Tab(text: l10n.dashTabOverview),
-                  Tab(text: l10n.dashTabEarnings),
-                ],
+              flexibleSpace: FlexibleSpaceBar(
+                collapseMode: CollapseMode.parallax,
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: <Widget>[
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: AlignmentDirectional.topStart,
+                          end: AlignmentDirectional.bottomEnd,
+                          colors: <Color>[
+                            colors.heroGradientStart,
+                            colors.heroGradientEnd,
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (!lowData)
+                      const RepaintBoundary(
+                        child: AssetPhoto(
+                          assetPath: 'assets/images/hero_harvest.jpg',
+                          cacheWidth: 1080,
+                        ),
+                      ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: AlignmentDirectional.topCenter,
+                          end: AlignmentDirectional.bottomCenter,
+                          colors: <Color>[
+                            colors.brandGreen.withValues(alpha: 0.60),
+                            colors.heroGradientEnd.withValues(alpha: 0.88),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const FurrowPattern(
+                      tone: FurrowTone.green,
+                      lineCount: 6,
+                      opacity: 0.16,
+                    ),
+                    SafeArea(
+                      bottom: false,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          spacing.lg,
+                          56 + spacing.sm,
+                          spacing.lg,
+                          spacing.md,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: <Widget>[
+                            Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: Text(
+                                    userName.isNotEmpty
+                                        ? l10n.homeGreeting(userName)
+                                        : l10n.homeGreetingDefault,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: textStyles.titleMedium?.copyWith(
+                                      color: colors.heroTextMuted,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: spacing.sm),
+                                StatusPill(
+                                  label: planLabel,
+                                  variant: plan == UserPlan.free
+                                      ? StatusPillVariant.neutral
+                                      : StatusPillVariant.ochre,
+                                  showDot: false,
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: spacing.md),
+                            Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: StatTile(
+                                    onHero: true,
+                                    value: '$totalViews',
+                                    label: l10n.dashTotalViews,
+                                    icon: Icons.visibility_outlined,
+                                  ),
+                                ),
+                                SizedBox(width: spacing.sm),
+                                Expanded(
+                                  child: StatTile(
+                                    onHero: true,
+                                    value: '$completedCount',
+                                    label: l10n.dashCompleted,
+                                    icon: Icons.check_circle_outline_rounded,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            Expanded(
-              child: TabBarView(
-                children: <Widget>[
-                  wrap(
-                    _Overview(
-                      plan: plan,
-                      bookings: bookings,
-                      machines: machines,
-                      loading: _loading,
-                      moreBookings: _bookings?.hasMore ?? false,
-                      moreMachines: _machines?.hasMore ?? false,
-                      onMoreBookings: () => _load(moreBookings: true),
-                      onMoreMachines: () => _load(moreMachines: true),
+            SliverToBoxAdapter(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  border: BorderDirectional(
+                    bottom: BorderSide(
+                      color: colors.border,
+                      width: sizes.borderWidth,
                     ),
                   ),
-                  wrap(
-                    _Earnings(
-                      bookings: bookings,
-                      loading: _loading,
-                      hasMore: _bookings?.hasMore ?? false,
-                      onMore: () => _load(moreBookings: true),
-                    ),
-                  ),
-                ],
+                ),
+                child: TabBar(
+                  labelColor: colors.primary,
+                  unselectedLabelColor: colors.textMuted,
+                  indicatorColor: colors.accent,
+                  tabs: <Widget>[
+                    Tab(text: l10n.dashTabOverview),
+                    Tab(text: l10n.dashTabEarnings),
+                  ],
+                ),
               ),
             ),
           ],
+          body: TabBarView(
+            children: <Widget>[
+              wrap(
+                _Overview(
+                  plan: plan,
+                  bookings: bookings,
+                  machines: machines,
+                  loading: _loading,
+                  moreBookings: _bookings?.hasMore ?? false,
+                  moreMachines: _machines?.hasMore ?? false,
+                  onMoreBookings: () => _load(moreBookings: true),
+                  onMoreMachines: () => _load(moreMachines: true),
+                ),
+              ),
+              wrap(
+                _Earnings(
+                  bookings: bookings,
+                  loading: _loading,
+                  hasMore: _bookings?.hasMore ?? false,
+                  onMore: () => _load(moreBookings: true),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

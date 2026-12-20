@@ -92,8 +92,10 @@ class AdminHomeScreen extends ConsumerWidget {
             children: <Widget>[
               HeroHeader(
                 darker: true,
+                height: 180,
                 title: l10n.adminPanelTitle,
                 subtitle: l10n.adminApproxNote,
+                backgroundAssetPath: 'assets/images/hero_sowing.jpg',
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[

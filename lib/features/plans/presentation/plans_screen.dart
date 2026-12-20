@@ -200,9 +200,20 @@ class PlansScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.plansScreenTitle)),
-      body: SafeArea(
-        child: cfgAsync.isLoading && !cfgAsync.hasValue
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          HeroHeader(
+            compact: true,
+            height: 180,
+            title: l10n.plansScreenTitle,
+            backgroundAssetPath: 'assets/images/welcome_3.jpg',
+            leading: BackButton(color: colors.heroText),
+          ),
+          Expanded(
+            child: SafeArea(
+              top: false,
+              child: cfgAsync.isLoading && !cfgAsync.hasValue
             ? Padding(
                 padding: EdgeInsetsDirectional.all(spacing.lg),
                 child: const SkeletonLoader(itemCount: 3),
@@ -271,6 +282,9 @@ class PlansScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+      ),
+          ),
+        ],
       ),
     );
   }

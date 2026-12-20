@@ -206,24 +206,31 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final hasAnyUnread = combined.any((e) => !e.read);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.navNotifications),
-        actions: <Widget>[
-          if (uid != null && hasAnyUnread)
-            Padding(
-              padding: EdgeInsetsDirectional.only(end: spacing.sm),
-              child: AppButton.text(
-                label: l10n.markAllReadAction,
-                isLoading: _isMarkingAll,
-                onPressed: () => _markAllRead(uid, combined),
-              ),
-            ),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          HeroHeader(
+            compact: true,
+            height: 180,
+            title: l10n.navNotifications,
+            backgroundAssetPath: 'assets/images/cat_sprayer.jpg',
+            trailing: (uid != null && hasAnyUnread)
+                ? TextButton(
+                    onPressed:
+                        _isMarkingAll ? null : () => _markAllRead(uid, combined),
+                    style: TextButton.styleFrom(
+                      foregroundColor: colors.accent,
+                    ),
+                    child: Text(l10n.markAllReadAction),
+                  )
+                : null,
+          ),
+          Expanded(
+            child: SafeArea(
+              top: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
             Padding(
               padding: EdgeInsetsDirectional.fromSTEB(
                 spacing.lg,
@@ -394,6 +401,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             ),
           ],
         ),
+      ),
+          ),
+        ],
       ),
     );
   }

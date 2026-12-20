@@ -340,37 +340,44 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final displayItems = state.displayItems;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.navSearch),
-        actions: <Widget>[
-          if (state.hasActiveFilters)
-            Padding(
-              padding: EdgeInsetsDirectional.only(end: spacing.sm),
-              child: AppButton.text(
-                label: l10n.resetFiltersAction,
-                onPressed: () {
-                  _queryController.clear();
-                  ref.read(searchControllerProvider.notifier).resetAll();
-                },
-              ),
-            ),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                spacing.lg,
-                spacing.sm,
-                spacing.lg,
-                spacing.sm,
-              ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          HeroHeader(
+            compact: true,
+            height: 180,
+            title: l10n.navSearch,
+            backgroundAssetPath: 'assets/images/cat_tractor.jpg',
+            trailing: state.hasActiveFilters
+                ? TextButton(
+                    onPressed: () {
+                      _queryController.clear();
+                      ref.read(searchControllerProvider.notifier).resetAll();
+                    },
+                    style: TextButton.styleFrom(
+                      foregroundColor: colors.accent,
+                    ),
+                    child: Text(l10n.resetFiltersAction),
+                  )
+                : null,
+          ),
+          Expanded(
+            child: SafeArea(
+              top: false,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  const OfflineBanner(),
+                  Padding(
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      spacing.lg,
+                      spacing.sm,
+                      spacing.lg,
+                      spacing.sm,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        const OfflineBanner(),
                   // Search input + Filter & Sort buttons
                   AppTextField(
                     label: l10n.searchMachinesLabel,
@@ -556,6 +563,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
           ],
         ),
+      ),
+          ),
+        ],
       ),
     );
   }

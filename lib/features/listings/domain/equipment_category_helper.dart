@@ -10,6 +10,12 @@ abstract final class EquipmentCategoryHelper {
     'rotavator',
     'thresher',
     'sprayer',
+    'seed_drill',
+    'cultivator',
+    'plough',
+    'baler',
+    'laser_leveler',
+    'trailer',
     'other',
   ];
 
@@ -46,6 +52,36 @@ abstract final class EquipmentCategoryHelper {
         nameUr: l10n.catSprayerUr,
       ),
       CategoryConfigItem(
+        id: 'seed_drill',
+        nameEn: l10n.catSeedDrillEn,
+        nameUr: l10n.catSeedDrillUr,
+      ),
+      CategoryConfigItem(
+        id: 'cultivator',
+        nameEn: l10n.catCultivatorEn,
+        nameUr: l10n.catCultivatorUr,
+      ),
+      CategoryConfigItem(
+        id: 'plough',
+        nameEn: l10n.catPloughEn,
+        nameUr: l10n.catPloughUr,
+      ),
+      CategoryConfigItem(
+        id: 'baler',
+        nameEn: l10n.catBalerEn,
+        nameUr: l10n.catBalerUr,
+      ),
+      CategoryConfigItem(
+        id: 'laser_leveler',
+        nameEn: l10n.catLaserLevelerEn,
+        nameUr: l10n.catLaserLevelerUr,
+      ),
+      CategoryConfigItem(
+        id: 'trailer',
+        nameEn: l10n.catTrailerEn,
+        nameUr: l10n.catTrailerUr,
+      ),
+      CategoryConfigItem(
         id: 'other',
         nameEn: l10n.catOtherEn,
         nameUr: l10n.catOtherUr,
@@ -54,7 +90,7 @@ abstract final class EquipmentCategoryHelper {
   }
 
   /// Resolves active categories from `config/categories` if non-empty,
-  /// otherwise returns the 7 built-in fallback categories.
+  /// otherwise returns the 13 built-in fallback categories.
   static List<CategoryConfigItem> resolveCategories(
     CategoriesConfig? config,
     AppLocalizations l10n,
@@ -74,11 +110,17 @@ abstract final class EquipmentCategoryHelper {
     return switch (categoryId.trim().toLowerCase()) {
       'tractor' => Icons.agriculture_rounded,
       'harvester' => Icons.grass_rounded,
-      'trolley' => Icons.local_shipping_outlined,
-      'rotavator' => Icons.settings_suggest_outlined,
+      'trolley' => Icons.local_shipping_rounded,
+      'rotavator' => Icons.settings_suggest_rounded,
       'thresher' => Icons.grain_rounded,
-      'sprayer' => Icons.water_drop_outlined,
-      _ => Icons.handyman_outlined,
+      'sprayer' => Icons.water_drop_rounded,
+      'seed_drill' => Icons.spa_rounded,
+      'cultivator' => Icons.waves_rounded,
+      'plough' => Icons.terrain_rounded,
+      'baler' => Icons.inventory_2_rounded,
+      'laser_leveler' => Icons.straighten_rounded,
+      'trailer' => Icons.rv_hookup_rounded,
+      _ => Icons.handyman_rounded,
     };
   }
 

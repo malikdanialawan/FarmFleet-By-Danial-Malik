@@ -111,7 +111,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   children: <Widget>[
                     HeroHeader(
                       title: l10n.navProfile,
-                      bottomPadding: sizes.avatarLg / 2 + spacing.lg,
+                      height: 200,
+                      backgroundAssetPath: 'assets/images/welcome_1.jpg',
+                      bottomPadding: 72 / 2 + spacing.lg,
                       trailing: IconButton(
                         tooltip: l10n.settingsTitle,
                         icon: Icon(
@@ -122,7 +124,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ),
                     ),
                     Positioned(
-                      bottom: -(sizes.avatarLg / 2),
+                      bottom: -(72 / 2),
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
@@ -137,14 +139,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           child: AppAvatar(
                             name: appUser?.name ?? '',
                             imageUrl: appUser?.photoUrl,
-                            size: sizes.avatarLg,
+                            size: 72,
                           ),
                         ),
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: sizes.avatarLg / 2 + spacing.md),
+                SizedBox(height: 72 / 2 + spacing.md),
 
                 // Name, city, badges
                 Padding(

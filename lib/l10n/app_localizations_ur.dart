@@ -193,7 +193,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get errorLoadMachines =>
-      'مشینیں لوڈ نہیں ہو سکیں۔ اپنا انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔';
+      'ابھی مشینیں لوڈ نہیں ہو سکیں۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔';
 
   @override
   String get devSectionSkeletons => 'اسکیلیٹن لوڈر';
@@ -1148,12 +1148,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String nearbyEmptyTitle(String city) {
-    return 'ابھی $city میں کوئی مشین موجود نہیں';
+    return '$city میں ابھی کوئی مشین نہیں';
   }
 
   @override
   String get nearbyEmptyMessage =>
-      'تمام شہروں میں تلاش کریں یا اپنا شہر تبدیل کریں۔';
+      'قریبی شہر دیکھیں یا تمام اضلاع میں تلاش کریں۔';
 
   @override
   String get browseAllCitiesAction => 'تمام شہروں میں تلاش کریں';
@@ -1209,11 +1209,10 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get searchEmptyTitle => 'کوئی مطابق مشین نہیں ملی';
+  String get searchEmptyTitle => 'کوئی مشین نہیں ملی';
 
   @override
-  String get searchEmptyMessage =>
-      'اپنے فلٹرز تبدیل کریں یا تمام فعال مشینیں دیکھنے کے لیے ری سیٹ کریں۔';
+  String get searchEmptyMessage => 'فلٹر کم کریں یا قریبی شہر میں تلاش کریں۔';
 
   @override
   String get depositShortNote =>
@@ -2477,20 +2476,27 @@ class AppLocalizationsUr extends AppLocalizations {
       'جو صفحہ آپ نے کھولا وہ موجود نہیں یا منتقل ہو چکا ہے۔';
 
   @override
-  String homeHeroHeadline(String season) =>
-      'اس *$season* میں آپ کو کون سی مشین چاہیے؟';
+  String homeHeroHeadline(String season) {
+    return 'اس *$season* میں آپ کو کون سی مشین چاہیے؟';
+  }
 
   @override
   String get homeHeroSeasonFallback => 'سیزن';
 
   @override
-  String greetingMorning(String name) => 'صبح بخیر، $name';
+  String greetingMorning(String name) {
+    return 'صبح بخیر، $name';
+  }
 
   @override
-  String greetingAfternoon(String name) => 'دوپہر بخیر، $name';
+  String greetingAfternoon(String name) {
+    return 'دوپہر بخیر، $name';
+  }
 
   @override
-  String greetingEvening(String name) => 'شام بخیر، $name';
+  String greetingEvening(String name) {
+    return 'شام بخیر، $name';
+  }
 
   @override
   String get greetingMorningDefault => 'صبح بخیر';
@@ -2502,7 +2508,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get greetingEveningDefault => 'شام بخیر';
 
   @override
-  String seasonBannerLine(String season) => '$season جاری ہے۔ وقت پر بکنگ کریں۔';
+  String seasonBannerLine(String season) {
+    return '$season جاری ہے۔ وقت پر بکنگ کریں۔';
+  }
 
   @override
   String get emptyBookingsFriendly =>
@@ -2519,4 +2527,65 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get emptyMyMachinesFriendly =>
       'ابھی کوئی مشین شامل نہیں۔ کمائی شروع کرنے کے لیے اپنا ٹریکٹر یا ہارویسٹر شامل کریں۔';
+
+  @override
+  String get catSeedDrillEn => 'Seed Drill';
+
+  @override
+  String get catSeedDrillUr => 'سیڈ ڈرل';
+
+  @override
+  String get catCultivatorEn => 'Cultivator';
+
+  @override
+  String get catCultivatorUr => 'کلٹیویٹر';
+
+  @override
+  String get catPloughEn => 'Plough';
+
+  @override
+  String get catPloughUr => 'ہل';
+
+  @override
+  String get catBalerEn => 'Baler';
+
+  @override
+  String get catBalerUr => 'بیلر';
+
+  @override
+  String get catLaserLevelerEn => 'Laser Leveler';
+
+  @override
+  String get catLaserLevelerUr => 'لیزر لیولر';
+
+  @override
+  String get catTrailerEn => 'Trailer';
+
+  @override
+  String get catTrailerUr => 'ٹریلر';
+
+  @override
+  String get seasonLandLeveling => 'زمین ہموار کرنا';
+
+  @override
+  String get seasonFodderCutting => 'چارہ کٹائی';
+
+  @override
+  String get seasonSoilPrep => 'زمین کی تیاری';
+
+  @override
+  String get browseByCategoryTitle => 'قسم کے لحاظ سے دیکھیں';
+
+  @override
+  String get nearYouTitle => 'آپ کے قریب';
+
+  @override
+  String get seasonNowDotLabel => 'ابھی';
+
+  @override
+  String get requestMachineBannerTitle => 'کوئی خاص مشین چاہیے؟';
+
+  @override
+  String get requestMachineBannerSubtitle =>
+      'تمام شہروں میں دیکھیں یا مشین کی قسم کے مطابق تلاش کریں۔';
 }
