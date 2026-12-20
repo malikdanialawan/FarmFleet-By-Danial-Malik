@@ -1404,5 +1404,275 @@
   "untitledDraftLabel": "Untitled draft",
   "@untitledDraftLabel": {
     "description": "Fallback title if a draft has an empty title"
-  }
+  },
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navNotifications": "Notifications",
+  "homeGreeting": "Assalam-o-Alaikum, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "homeGreetingDefault": "Assalam-o-Alaikum",
+  "changeCityTitle": "Select your city",
+  "homeSearchPlaceholder": "Search tractors, harvesters, implements...",
+  "inSeasonNowTitle": "In season now",
+  "seasonWheatSowing": "Wheat sowing",
+  "seasonWheatHarvest": "Wheat harvest",
+  "seasonRiceTransplanting": "Rice transplanting",
+  "seasonRiceHarvest": "Rice harvest",
+  "seasonCottonSowing": "Cotton sowing",
+  "seasonCottonPicking": "Cotton picking",
+  "seasonSugarcaneHarvest": "Sugarcane harvest",
+  "seasonSpraying": "Crop spraying",
+  "categoriesSectionTitle": "Categories",
+  "recentlyViewedTitle": "Recently viewed",
+  "nearbyMachinesTitle": "Nearby in {city}",
+  "@nearbyMachinesTitle": {
+    "placeholders": {
+      "city": { "type": "String" }
+    }
+  },
+  "nearbyEmptyTitle": "No machines in {city} yet",
+  "@nearbyEmptyTitle": {
+    "placeholders": {
+      "city": { "type": "String" }
+    }
+  },
+  "nearbyEmptyMessage": "Try searching across all cities or changing your city.",
+  "browseAllCitiesAction": "Search all cities",
+  "allCategoriesChip": "All",
+  "allCitiesLabel": "All cities",
+  "filtersAction": "Filters",
+  "resetFiltersAction": "Reset filters",
+  "applyFiltersAction": "Apply filters",
+  "minPriceLabel": "Min daily rate (PKR)",
+  "maxPriceLabel": "Max daily rate (PKR)",
+  "availableOnlyLabel": "Available only",
+  "sortLabel": "Sort",
+  "sortNewest": "Newest",
+  "sortPriceLowToHigh": "Price: Low to high",
+  "sortPriceHighToLow": "Price: High to low",
+  "sortDistance": "Distance",
+  "sortRating": "Rating",
+  "sortedWithinLoadedNote": "Sorted within loaded results",
+  "distanceKmAway": "{km} km away",
+  "@distanceKmAway": {
+    "placeholders": {
+      "km": { "type": "String" }
+    }
+  },
+  "searchEmptyTitle": "No matching machines",
+  "searchEmptyMessage": "Adjust your filters or reset to see all active machines.",
+  "depositShortNote": "Agreed between you and the owner. FarmFleet does not hold deposits.",
+  "unavailableDatesHeading": "Unavailable dates",
+  "completedRentalsCount": "{count, plural, =0{0 rentals} =1{1 rental} other{{count} rentals}}",
+  "@completedRentalsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "reviewsHeading": "Reviews",
+  "loadReviewsAction": "Show reviews",
+  "noReviewsYet": "No reviews yet for this machine.",
+  "noOwnerReviewsYet": "No reviews yet.",
+  "shareListingAction": "Share",
+  "shareListingTemplate": "{title} ({category}) in {city} — {rate}/day. Listed by {owner} on FarmFleet.",
+  "@shareListingTemplate": {
+    "placeholders": {
+      "title": { "type": "String" },
+      "category": { "type": "String" },
+      "city": { "type": "String" },
+      "rate": { "type": "String" },
+      "owner": { "type": "String" }
+    }
+  },
+  "reportListingAction": "Report listing",
+  "reportReasonLabel": "Reason for reporting",
+  "reportReasonHint": "Inaccurate details, spam, or inappropriate content",
+  "reportReasonError": "Please enter a brief reason",
+  "submitReportAction": "Submit report",
+  "reportSubmittedMessage": "Report submitted. Thank you for helping keep FarmFleet safe.",
+  "listingUnavailableTitle": "Machine no longer available",
+  "listingUnavailableMessage": "This machine may have been paused, archived, or removed by the owner.",
+  "requestBookingAction": "Request booking",
+  "machineCurrentlyUnavailable": "Currently unavailable",
+  "ownerProfileTitle": "Owner profile",
+  "viewOwnerProfileAction": "View profile",
+  "closeAction": "Close",
+  "zoomPhotoHint": "Tap photo to zoom",
+  "bookMachineTitle": "Request booking",
+  "bookingDatesLabel": "Rental dates",
+  "selectDatesAction": "Select start & end dates",
+  "bookingDaysCount": "{days, plural, =1{1 day} other{{days} days}}",
+  "@bookingDaysCount": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "datesUnavailableOverlapError": "Selected dates overlap with unavailable or already booked dates.",
+  "datesMaxDaysError": "Bookings can be at most 90 days.",
+  "datesRequiredError": "Select your rental dates",
+  "rateBasisLabel": "Rate basis",
+  "rateBasisDay": "Per day",
+  "rateBasisAcre": "Per acre",
+  "rateBasisHour": "Per hour",
+  "quantityAcresLabel": "Number of acres",
+  "quantityHoursLabel": "Number of hours",
+  "quantityError": "Enter a valid quantity greater than 0",
+  "includeOperatorLabel": "Include operator",
+  "transportCostLabel": "Transport cost (PKR, optional)",
+  "transportCostError": "Transport cost must be between Rs. 0 and Rs. 100,000",
+  "advanceAmountLabel": "Advance amount (max 50% of total, optional)",
+  "advanceAmountError": "Advance cannot exceed 50% of total ({maxAmount})",
+  "@advanceAmountError": {
+    "placeholders": {
+      "maxAmount": { "type": "String" }
+    }
+  },
+  "paymentMethodLabel": "Payment method",
+  "paymentCash": "Cash",
+  "paymentJazzCash": "JazzCash",
+  "paymentEasypaisa": "Easypaisa",
+  "paymentBank": "Bank transfer",
+  "pickupNoteLabel": "Pickup / field note (optional)",
+  "pickupNoteHint": "Village landmark, crop details, or timing",
+  "pickupNoteError": "Note must be 200 characters or fewer",
+  "priceBreakdownHeading": "Cost summary",
+  "baseRentalRow": "Base rental",
+  "operatorFeeRow": "Operator fee",
+  "transportCostRow": "Transport",
+  "totalCostRow": "Total cost",
+  "advanceDueRow": "Agreed advance",
+  "ownerCommissionNote": "Platform fee ({percent}% on owner plan): {amount}",
+  "@ownerCommissionNote": {
+    "placeholders": {
+      "percent": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  },
+  "bookingDraftRestored": "Restored your saved booking draft.",
+  "submitBookingAction": "Send booking request",
+  "bookingConfirmationTitle": "Request sent",
+  "bookingConfirmationMessage": "Your booking request has been sent to the owner. You will be notified once they respond.",
+  "referenceIdLabel": "Reference ID",
+  "viewBookingAction": "View booking",
+  "backToHomeAction": "Back to Home",
+  "myBookingsTitle": "My bookings",
+  "tabActive": "Active",
+  "tabCompleted": "Completed",
+  "tabCancelled": "Cancelled",
+  "tabPendingRequests": "Pending",
+  "tabHistory": "History",
+  "emptyBookingsTitle": "No bookings here",
+  "emptyBookingsMessage": "Bookings matching this tab will appear here.",
+  "emptyRequestsTitle": "No pending requests",
+  "emptyRequestsMessage": "New booking requests from farmers will show up here.",
+  "bookingStatusRequested": "Requested",
+  "bookingStatusAccepted": "Accepted",
+  "bookingStatusOngoing": "Ongoing",
+  "bookingStatusReturnedPending": "Return pending",
+  "bookingStatusCompleted": "Completed",
+  "bookingStatusRejected": "Rejected",
+  "bookingStatusCancelled": "Cancelled",
+  "bookingLatePill": "Late",
+  "bookingDetailTitle": "Booking details",
+  "bookingNotFoundTitle": "Booking not found",
+  "bookingTimelineHeading": "Status timeline",
+  "acceptAction": "Accept",
+  "rejectAction": "Reject",
+  "cancelBookingAction": "Cancel booking",
+  "startRentalAction": "Mark handed over / ongoing",
+  "markReturnedAction": "Mark machine returned",
+  "confirmCompleteAction": "Confirm return & complete",
+  "waitingRenterConfirmNote": "Waiting for the renter to confirm return.",
+  "rejectReasonTitle": "Reject booking request",
+  "rejectReasonLabel": "Reason (required)",
+  "rejectReasonHint": "Machine unavailable or schedule conflict",
+  "reasonRequiredError": "Please enter a reason",
+  "cancelReasonTitle": "Cancel booking",
+  "cancelReasonOptionalLabel": "Reason (optional)",
+  "acceptPhonePromptTitle": "Confirm contact number",
+  "acceptPhonePromptSubtitle": "Your mobile number will be shared with the renter on this booking.",
+  "shareMyPhoneAction": "Share my phone number",
+  "contactPartyHeading": "Contact",
+  "ownerContactLabel": "Owner phone",
+  "renterContactLabel": "Renter phone",
+  "renterPhoneNotSharedYet": "Renter has not shared their phone number yet.",
+  "callAction": "Call",
+  "whatsAppAction": "WhatsApp",
+  "launchDialerError": "Could not open phone dialer.",
+  "renterLabel": "Renter",
+  "ownerLabel": "Owner",
+  "notifTitleBookingRequest": "New booking request",
+  "notifBodyBookingRequest": "{renter} requested {machine} ({ref}).",
+  "@notifBodyBookingRequest": {
+    "placeholders": {
+      "renter": { "type": "String" },
+      "machine": { "type": "String" },
+      "ref": { "type": "String" }
+    }
+  },
+  "notifTitleBookingAccepted": "Booking accepted",
+  "notifBodyBookingAccepted": "{owner} accepted your booking for {machine} ({ref}).",
+  "@notifBodyBookingAccepted": {
+    "placeholders": {
+      "owner": { "type": "String" },
+      "machine": { "type": "String" },
+      "ref": { "type": "String" }
+    }
+  },
+  "notifTitleBookingRejected": "Booking rejected",
+  "notifBodyBookingRejected": "Your request for {machine} was declined: {reason}",
+  "@notifBodyBookingRejected": {
+    "placeholders": {
+      "machine": { "type": "String" },
+      "reason": { "type": "String" }
+    }
+  },
+  "notifTitleBookingCancelled": "Booking cancelled",
+  "notifBodyBookingCancelled": "Booking {ref} for {machine} was cancelled.",
+  "@notifBodyBookingCancelled": {
+    "placeholders": {
+      "ref": { "type": "String" },
+      "machine": { "type": "String" }
+    }
+  },
+  "notifTitleBookingStarted": "Rental started",
+  "notifBodyBookingStarted": "Rental {ref} for {machine} is now ongoing.",
+  "@notifBodyBookingStarted": {
+    "placeholders": {
+      "ref": { "type": "String" },
+      "machine": { "type": "String" }
+    }
+  },
+  "notifTitleBookingReturned": "Confirm machine return",
+  "notifBodyBookingReturned": "Owner marked {machine} ({ref}) returned. Tap to confirm completion.",
+  "@notifBodyBookingReturned": {
+    "placeholders": {
+      "machine": { "type": "String" },
+      "ref": { "type": "String" }
+    }
+  },
+  "notifTitleBookingCompleted": "Booking completed",
+  "notifBodyBookingCompleted": "Renter confirmed return for {machine} ({ref}).",
+  "@notifBodyBookingCompleted": {
+    "placeholders": {
+      "machine": { "type": "String" },
+      "ref": { "type": "String" }
+    }
+  },
+  "reminderStartTomorrowTitle": "Rental starts tomorrow",
+  "reminderStartTomorrowBody": "Reminder: {machine} ({ref}) is scheduled for {date}.",
+  "@reminderStartTomorrowBody": {
+    "placeholders": {
+      "machine": { "type": "String" },
+      "ref": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
+  "markAllReadAction": "Mark all read",
+  "emptyNotificationsTitle": "No notifications yet",
+  "emptyNotificationsMessage": "Booking updates and reminders will appear here."
 }

@@ -146,4 +146,18 @@ class ReviewRepository {
       fromDoc: Review.fromFirestore,
     );
   }
+
+  /// Fetches the latest [limit] (default 10) visible reviews for [equipmentId] on tap.
+  Future<List<Review>> listLatestForEquipment({
+    required String equipmentId,
+    int limit = 10,
+  }) async {
+    final snap = await _reviewsRef
+        .where('equipmentId', isEqualTo: equipmentId)
+        .where('hidden', isEqualTo: false)
+        .orderBy('createdAt', descending: true)
+        .limit(limit)
+        .get();
+    return snap.docs.map(Review.fromFirestore).toList(growable: false);
+  }
 }

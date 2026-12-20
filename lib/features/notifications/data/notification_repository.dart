@@ -52,6 +52,32 @@ class NotificationRepository {
     );
   }
 
+  /// Paginated notifications feed (latest 20 first, newest first, with `startAfterDocument`).
+  Future<({
+    List<NotificationItem> items,
+    DocumentSnapshot<Map<String, dynamic>>? lastDoc,
+    bool hasMore,
+  })> fetchFeedBatch({
+    required String uid,
+    DocumentSnapshot<Map<String, dynamic>>? startAfterDoc,
+    int limit = maxRealtimeLimit,
+  }) async {
+    Query<Map<String, dynamic>> query = _notificationsRef(uid)
+        .orderBy('createdAt', descending: true);
+    if (startAfterDoc != null) {
+      query = query.startAfterDocument(startAfterDoc);
+    }
+    final snapshot = await query.limit(limit).get();
+    final items = snapshot.docs
+        .map(NotificationItem.fromFirestore)
+        .toList(growable: false);
+    return (
+      items: items,
+      lastDoc: snapshot.docs.isEmpty ? startAfterDoc : snapshot.docs.last,
+      hasMore: snapshot.docs.length >= limit,
+    );
+  }
+
   /// Marks a single notification as read (`affectedKeys().hasOnly(['read'])`).
   Future<void> markAsRead({
     required String uid,

@@ -25,7 +25,15 @@ NON-NEGOTIABLE RULES
 8. Handle loading, empty, error and offline states on every screen.
 9. Prices formatted as "Rs. 4,500" in PKR. Dates "12 Jan 2025".
 10. After each task: run `flutter analyze`, fix all issues, then summarize what changed.
+
 11. Do not add packages without telling me why. Ask before big architectural changes.
+LEAN MODE (always)
+- Do NOT run unit tests, rule tests, or flutter build. Do NOT write new tests. 
+- Run `flutter analyze` ONCE at the very end, fix only errors (ignore info/lint hints).
+- Do NOT re-read files you just wrote. Do NOT print the folder tree or long summaries.
+- Do NOT modify firestore.rules. If code conflicts with the rules, change the code.
+- Prefer small shared widgets over duplicated screens. Keep every screen simple.
+- Final reply: max 10 lines (what was built, what you were unsure about).
 
 BRAND
 Field Green #1F3D2B (primary), Harvest Ochre #E0A22E (accent), Paper #F6F3EC (background),

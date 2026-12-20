@@ -4,6 +4,7 @@ import 'package:farmfleet/core/l10n/locale_provider.dart';
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:farmfleet/core/utils/app_formatters.dart';
 import 'package:farmfleet/core/widgets/widgets.dart';
+import 'package:farmfleet/features/auth/domain/app_user.dart';
 import 'package:farmfleet/features/listings/domain/equipment.dart';
 import 'package:farmfleet/features/listings/domain/equipment_category_helper.dart';
 import 'package:farmfleet/features/settings/domain/config_models.dart';
@@ -11,17 +12,43 @@ import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Resolves trust & plan badges for an owner (`Top Lender` when avg >= 4.5 and
+/// completed >= 20, `Plus`/`Pro` from effective plan, and `Verified`).
+List<BadgePillType> buildOwnerBadgeTypes(AppUser owner) {
+  final badges = <BadgePillType>[];
+  if (owner.verified) {
+    badges.add(BadgePillType.verified);
+  }
+  final avg = owner.averageRating ?? 0.0;
+  if (avg >= 4.5 && owner.completedRentals >= 20) {
+    badges.add(BadgePillType.topLender);
+  }
+  final effPlan = owner.effectivePlan();
+  if (effPlan == UserPlan.pro) {
+    badges.add(BadgePillType.pro);
+  } else if (effPlan == UserPlan.plus) {
+    badges.add(BadgePillType.plus);
+  }
+  return badges;
+}
+
 class EquipmentDetailView extends ConsumerStatefulWidget {
   const EquipmentDetailView({
     required this.equipment,
     this.categories,
     this.ownerPhotoUrl,
+    this.owner,
+    this.onOwnerTap,
+    this.enableGalleryZoom = true,
     super.key,
   });
 
   final Equipment equipment;
   final List<CategoryConfigItem>? categories;
   final String? ownerPhotoUrl;
+  final AppUser? owner;
+  final VoidCallback? onOwnerTap;
+  final bool enableGalleryZoom;
 
   @override
   ConsumerState<EquipmentDetailView> createState() =>
@@ -41,6 +68,19 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
     };
   }
 
+  void _openZoomGallery(List<String> photos, int initialIndex) {
+    if (!widget.enableGalleryZoom || photos.isEmpty) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => _ZoomableGalleryModal(
+          photos: photos,
+          initialIndex: initialIndex,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -50,6 +90,7 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
     final l10n = AppLocalizations.of(context);
     final locale = ref.watch(localeProvider);
     final eq = widget.equipment;
+    final owner = widget.owner;
 
     final photos = eq.photos;
     final safeIndex = photos.isEmpty
@@ -104,11 +145,28 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
         ),
     ];
 
+    final unavailableRanges = <({DateTime start, DateTime end})>[
+      ...eq.blockedRanges.map((r) => (start: r.start, end: r.end)),
+      ...eq.bookedRanges.map((r) => (start: r.start, end: r.end)),
+    ];
+
+    final resolvedOwnerName =
+        (owner != null && owner.name.trim().isNotEmpty)
+        ? owner.name.trim()
+        : eq.ownerName.trim();
+    final resolvedOwnerPhoto =
+        (owner != null && owner.photoUrl.trim().isNotEmpty)
+        ? owner.photoUrl.trim()
+        : widget.ownerPhotoUrl;
+    final ownerBadges = owner != null
+        ? buildOwnerBadgeTypes(owner)
+        : const <BadgePillType>[];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        // Photo gallery
+        // Photo gallery (tap to zoom)
         DecoratedBox(
           decoration: BoxDecoration(
             color: colors.surfaceSubtle,
@@ -151,34 +209,64 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
                             });
                           },
                           itemBuilder: (context, index) {
-                            return CachedNetworkImage(
-                              imageUrl: photos[index],
-                              fit: BoxFit.cover,
-                              placeholder: (context, _) => ColoredBox(
-                                color: colors.skeletonBase,
-                                child: Align(
-                                  alignment: AlignmentDirectional.center,
-                                  child: SizedBox(
-                                    width: sizes.progressSize,
-                                    height: sizes.progressSize,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: sizes.progressStroke,
-                                      color: colors.primary,
+                            return GestureDetector(
+                              onTap: widget.enableGalleryZoom
+                                  ? () => _openZoomGallery(photos, index)
+                                  : null,
+                              child: CachedNetworkImage(
+                                imageUrl: photos[index],
+                                fit: BoxFit.cover,
+                                placeholder: (context, _) => ColoredBox(
+                                  color: colors.skeletonBase,
+                                  child: Align(
+                                    alignment: AlignmentDirectional.center,
+                                    child: SizedBox(
+                                      width: sizes.progressSize,
+                                      height: sizes.progressSize,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: sizes.progressStroke,
+                                        color: colors.primary,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              errorWidget: (context, _, _) => ColoredBox(
-                                color: colors.surfaceSubtle,
-                                child: Icon(
-                                  Icons.broken_image_outlined,
-                                  size: sizes.iconXl,
-                                  color: colors.textMuted,
+                                errorWidget: (context, _, _) => ColoredBox(
+                                  color: colors.surfaceSubtle,
+                                  child: Icon(
+                                    Icons.broken_image_outlined,
+                                    size: sizes.iconXl,
+                                    color: colors.textMuted,
+                                  ),
                                 ),
                               ),
                             );
                           },
                         ),
+                        if (widget.enableGalleryZoom)
+                          PositionedDirectional(
+                            top: spacing.md,
+                            end: spacing.md,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: colors.surface,
+                                borderRadius: sizes.pillBorderRadius,
+                                border: Border.all(
+                                  color: colors.border,
+                                  width: sizes.borderWidth,
+                                ),
+                              ),
+                              child: IconButton(
+                                tooltip: l10n.zoomPhotoHint,
+                                onPressed: () =>
+                                    _openZoomGallery(photos, safeIndex),
+                                icon: Icon(
+                                  Icons.zoom_out_map_rounded,
+                                  size: sizes.iconMd,
+                                  color: colors.textPrimary,
+                                ),
+                              ),
+                            ),
+                          ),
                         PositionedDirectional(
                           bottom: spacing.md,
                           end: spacing.md,
@@ -260,7 +348,7 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
         ],
         SizedBox(height: spacing.lg),
 
-        // Pricing & operator card
+        // Pricing, operator & deposit card
         AppCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -322,22 +410,22 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
                   ),
                 ],
               ),
-              if (eq.depositAmount > 0) ...<Widget>[
-                SizedBox(height: spacing.md),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: colors.surfaceSubtle,
-                    borderRadius: sizes.cardBorderRadius,
-                    border: Border.all(
-                      color: colors.borderSubtle,
-                      width: sizes.borderWidth,
-                    ),
+              SizedBox(height: spacing.md),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.surfaceSubtle,
+                  borderRadius: sizes.cardBorderRadius,
+                  border: Border.all(
+                    color: colors.borderSubtle,
+                    width: sizes.borderWidth,
                   ),
-                  child: Padding(
-                    padding: EdgeInsetsDirectional.all(spacing.md),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
+                ),
+                child: Padding(
+                  padding: EdgeInsetsDirectional.all(spacing.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      if (eq.depositAmount > 0) ...<Widget>[
                         Text(
                           l10n.depositDisplayLabel(
                             AppFormatters.formatPkr(eq.depositAmount),
@@ -345,17 +433,17 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
                           style: textStyles.titleSmall,
                         ),
                         SizedBox(height: spacing.xs),
-                        Text(
-                          l10n.depositAgreementNote,
-                          style: textStyles.bodySmall?.copyWith(
-                            color: colors.textMuted,
-                          ),
-                        ),
                       ],
-                    ),
+                      Text(
+                        l10n.depositShortNote,
+                        style: textStyles.bodySmall?.copyWith(
+                          color: colors.textMuted,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ],
           ),
         ),
@@ -405,21 +493,22 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
           ),
         ),
 
-        if (eq.blockedRanges.isNotEmpty) ...<Widget>[
+        // Unavailable dates (blocked + booked)
+        if (unavailableRanges.isNotEmpty) ...<Widget>[
           SizedBox(height: spacing.lg),
           AppCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  l10n.blockedDatesSectionTitle,
+                  l10n.unavailableDatesHeading,
                   style: textStyles.titleMedium,
                 ),
                 SizedBox(height: spacing.sm),
                 Wrap(
                   spacing: spacing.sm,
                   runSpacing: spacing.sm,
-                  children: eq.blockedRanges
+                  children: unavailableRanges
                       .map((range) {
                         return _SpecChip(
                           icon: Icons.event_busy_outlined,
@@ -436,39 +525,168 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
           ),
         ],
 
-        if (eq.ownerName.trim().isNotEmpty) ...<Widget>[
+        // Owner card
+        if (resolvedOwnerName.isNotEmpty || owner != null) ...<Widget>[
           SizedBox(height: spacing.lg),
           AppCard(
-            child: Row(
+            onTap: widget.onOwnerTap,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                AppAvatar(
-                  name: eq.ownerName,
-                  imageUrl: widget.ownerPhotoUrl,
-                  size: sizes.avatarMd,
+                Row(
+                  children: <Widget>[
+                    AppAvatar(
+                      name: resolvedOwnerName,
+                      imageUrl: resolvedOwnerPhoto,
+                      size: sizes.avatarMd,
+                    ),
+                    SizedBox(width: spacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            l10n.listedByHeading,
+                            style: textStyles.bodySmall?.copyWith(
+                              color: colors.textMuted,
+                            ),
+                          ),
+                          Text(
+                            resolvedOwnerName,
+                            style: textStyles.titleMedium,
+                          ),
+                          if (owner != null) ...<Widget>[
+                            SizedBox(height: spacing.xs),
+                            Wrap(
+                              spacing: spacing.sm,
+                              runSpacing: spacing.xs,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: <Widget>[
+                                RatingStars.fromCounts(
+                                  ratingSum: owner.ratingSum,
+                                  ratingCount: owner.ratingCount,
+                                  starSize: sizes.iconSm,
+                                ),
+                                Text(
+                                  '· ${l10n.completedRentalsCount(owner.completedRentals)}',
+                                  style: textStyles.bodySmall?.copyWith(
+                                    color: colors.textMuted,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    if (widget.onOwnerTap != null)
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: sizes.iconLg,
+                        color: colors.textMuted,
+                      ),
+                  ],
                 ),
-                SizedBox(width: spacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        l10n.listedByHeading,
-                        style: textStyles.bodySmall?.copyWith(
-                          color: colors.textMuted,
-                        ),
-                      ),
-                      Text(
-                        eq.ownerName.trim(),
-                        style: textStyles.titleMedium,
-                      ),
-                    ],
+                if (ownerBadges.isNotEmpty) ...<Widget>[
+                  SizedBox(height: spacing.md),
+                  Wrap(
+                    spacing: spacing.xs,
+                    runSpacing: spacing.xs,
+                    children: ownerBadges
+                        .map((type) => BadgePill(type: type))
+                        .toList(growable: false),
                   ),
-                ),
+                ],
               ],
             ),
           ),
         ],
       ],
+    );
+  }
+}
+
+class _ZoomableGalleryModal extends StatefulWidget {
+  const _ZoomableGalleryModal({
+    required this.photos,
+    required this.initialIndex,
+  });
+
+  final List<String> photos;
+  final int initialIndex;
+
+  @override
+  State<_ZoomableGalleryModal> createState() => _ZoomableGalleryModalState();
+}
+
+class _ZoomableGalleryModalState extends State<_ZoomableGalleryModal> {
+  late final PageController _pageController;
+  late int _currentIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = widget.initialIndex.clamp(0, widget.photos.length - 1);
+    _pageController = PageController(initialPage: _currentIndex);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final spacing = context.spacing;
+    final sizes = context.sizes;
+    final l10n = AppLocalizations.of(context);
+
+    return Scaffold(
+      backgroundColor: colors.background,
+      appBar: AppBar(
+        title: Text(
+          l10n.galleryCounter(_currentIndex + 1, widget.photos.length),
+        ),
+        leading: IconButton(
+          tooltip: l10n.closeAction,
+          onPressed: () => Navigator.of(context).pop(),
+          icon: const Icon(Icons.close_rounded),
+        ),
+      ),
+      body: SafeArea(
+        child: PageView.builder(
+          controller: _pageController,
+          itemCount: widget.photos.length,
+          onPageChanged: (idx) {
+            setState(() {
+              _currentIndex = idx;
+            });
+          },
+          itemBuilder: (context, index) {
+            return InteractiveViewer(
+              minScale: 1.0,
+              maxScale: 4.0,
+              child: Padding(
+                padding: EdgeInsetsDirectional.all(spacing.md),
+                child: Align(
+                  alignment: AlignmentDirectional.center,
+                  child: CachedNetworkImage(
+                    imageUrl: widget.photos[index],
+                    fit: BoxFit.contain,
+                    errorWidget: (_, _, _) => Icon(
+                      Icons.broken_image_outlined,
+                      size: sizes.iconXl,
+                      color: colors.textMuted,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }

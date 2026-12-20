@@ -1083,4 +1083,580 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get untitledDraftLabel => 'بلا عنوان ڈرافٹ';
+
+  @override
+  String get navHome => 'ہوم';
+
+  @override
+  String get navSearch => 'تلاش';
+
+  @override
+  String get navNotifications => 'اطلاعات';
+
+  @override
+  String homeGreeting(String name) {
+    return 'السلام علیکم، $name';
+  }
+
+  @override
+  String get homeGreetingDefault => 'السلام علیکم';
+
+  @override
+  String get changeCityTitle => 'اپنا شہر منتخب کریں';
+
+  @override
+  String get homeSearchPlaceholder =>
+      'ٹریکٹر، ہارویسٹر یا زرعی آلات تلاش کریں...';
+
+  @override
+  String get inSeasonNowTitle => 'موجودہ زرعی سیزن';
+
+  @override
+  String get seasonWheatSowing => 'گندم کی بوائی';
+
+  @override
+  String get seasonWheatHarvest => 'گندم کی کٹائی';
+
+  @override
+  String get seasonRiceTransplanting => 'دھان کی لوانی';
+
+  @override
+  String get seasonRiceHarvest => 'دھان کی کٹائی';
+
+  @override
+  String get seasonCottonSowing => 'کپاس کی بوائی';
+
+  @override
+  String get seasonCottonPicking => 'کپاس کی چنائی';
+
+  @override
+  String get seasonSugarcaneHarvest => 'گنے کی کٹائی';
+
+  @override
+  String get seasonSpraying => 'فصلوں پر سپرے';
+
+  @override
+  String get categoriesSectionTitle => 'اقسام';
+
+  @override
+  String get recentlyViewedTitle => 'حال ہی میں دیکھی گئیں';
+
+  @override
+  String nearbyMachinesTitle(String city) {
+    return '$city میں قریبی مشینیں';
+  }
+
+  @override
+  String nearbyEmptyTitle(String city) {
+    return 'ابھی $city میں کوئی مشین موجود نہیں';
+  }
+
+  @override
+  String get nearbyEmptyMessage =>
+      'تمام شہروں میں تلاش کریں یا اپنا شہر تبدیل کریں۔';
+
+  @override
+  String get browseAllCitiesAction => 'تمام شہروں میں تلاش کریں';
+
+  @override
+  String get allCategoriesChip => 'سب';
+
+  @override
+  String get allCitiesLabel => 'تمام شہر';
+
+  @override
+  String get filtersAction => 'فلٹرز';
+
+  @override
+  String get resetFiltersAction => 'فلٹرز صاف کریں';
+
+  @override
+  String get applyFiltersAction => 'فلٹرز لگائیں';
+
+  @override
+  String get minPriceLabel => 'کم از کم یومیہ کرایہ (روپے)';
+
+  @override
+  String get maxPriceLabel => 'زیادہ سے زیادہ یومیہ کرایہ (روپے)';
+
+  @override
+  String get availableOnlyLabel => 'صرف دستیاب مشینیں';
+
+  @override
+  String get sortLabel => 'ترتیب';
+
+  @override
+  String get sortNewest => 'تازہ ترین';
+
+  @override
+  String get sortPriceLowToHigh => 'کرایہ: کم سے زیادہ';
+
+  @override
+  String get sortPriceHighToLow => 'کرایہ: زیادہ سے کم';
+
+  @override
+  String get sortDistance => 'فاصلہ';
+
+  @override
+  String get sortRating => 'ریٹنگ';
+
+  @override
+  String get sortedWithinLoadedNote => 'لوڈ شدہ نتائج کے اندر ترتیب دیا گیا';
+
+  @override
+  String distanceKmAway(String km) {
+    return '$km کلومیٹر دور';
+  }
+
+  @override
+  String get searchEmptyTitle => 'کوئی مطابق مشین نہیں ملی';
+
+  @override
+  String get searchEmptyMessage =>
+      'اپنے فلٹرز تبدیل کریں یا تمام فعال مشینیں دیکھنے کے لیے ری سیٹ کریں۔';
+
+  @override
+  String get depositShortNote =>
+      'آپ اور مالک کے درمیان باہمی رضامندی سے طے ہوتا ہے۔ فارم فلیٹ ڈپازٹ اپنے پاس نہیں رکھتا۔';
+
+  @override
+  String get unavailableDatesHeading => 'غیر دستیاب تاریخیں';
+
+  @override
+  String completedRentalsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کرایہ داریاں',
+      one: '1 کرایہ داری',
+      zero: '0 کرایہ داریاں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewsHeading => 'تبصرے';
+
+  @override
+  String get loadReviewsAction => 'تبصرے دیکھیں';
+
+  @override
+  String get noReviewsYet => 'اس مشین پر ابھی کوئی تبصرہ موجود نہیں۔';
+
+  @override
+  String get noOwnerReviewsYet => 'ابھی کوئی تبصرہ موجود نہیں۔';
+
+  @override
+  String get shareListingAction => 'شیئر کریں';
+
+  @override
+  String shareListingTemplate(
+    String title,
+    String category,
+    String city,
+    String rate,
+    String owner,
+  ) {
+    return '$city میں $title ($category) — $rate یومیہ۔ مالک: $owner (فارم فلیٹ)۔';
+  }
+
+  @override
+  String get reportListingAction => 'لسٹنگ رپورٹ کریں';
+
+  @override
+  String get reportReasonLabel => 'رپورٹ کرنے کی وجہ';
+
+  @override
+  String get reportReasonHint => 'غلط معلومات، سپیم یا نامناسب مواد';
+
+  @override
+  String get reportReasonError => 'براہ کرم مختصر وجہ درج کریں';
+
+  @override
+  String get submitReportAction => 'رپورٹ جمع کریں';
+
+  @override
+  String get reportSubmittedMessage =>
+      'رپورٹ جمع ہو گئی۔ فارم فلیٹ کو محفوظ رکھنے میں مدد کا شکریہ۔';
+
+  @override
+  String get listingUnavailableTitle => 'یہ مشین اب دستیاب نہیں';
+
+  @override
+  String get listingUnavailableMessage =>
+      'ہو سکتا ہے مالک نے اس مشین کو روک دیا ہو، آرکائیو کر دیا ہو یا ہٹا دیا ہو۔';
+
+  @override
+  String get requestBookingAction => 'بکنگ کی درخواست دیں';
+
+  @override
+  String get machineCurrentlyUnavailable => 'فی الحال غیر دستیاب';
+
+  @override
+  String get ownerProfileTitle => 'مالک کی پروفائل';
+
+  @override
+  String get viewOwnerProfileAction => 'پروفائل دیکھیں';
+
+  @override
+  String get closeAction => 'بند کریں';
+
+  @override
+  String get zoomPhotoHint => 'بڑا کر کے دیکھنے کے لیے تصویر کو چھوئیں';
+
+  @override
+  String get bookMachineTitle => 'بکنگ کی درخواست';
+
+  @override
+  String get bookingDatesLabel => 'کرایہ کی تاریخیں';
+
+  @override
+  String get selectDatesAction => 'شروع اور اختتام کی تاریخیں منتخب کریں';
+
+  @override
+  String bookingDaysCount(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days دن',
+      one: '1 دن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get datesUnavailableOverlapError =>
+      'منتخب کردہ تاریخیں بند یا پہلے سے بک شدہ تاریخوں سے ٹکرا رہی ہیں۔';
+
+  @override
+  String get datesMaxDaysError => 'بکنگ زیادہ سے زیادہ 90 دن کی ہو سکتی ہے۔';
+
+  @override
+  String get datesRequiredError => 'کرایہ کی تاریخیں منتخب کریں';
+
+  @override
+  String get rateBasisLabel => 'کرایہ کی بنیاد';
+
+  @override
+  String get rateBasisDay => 'فی دن';
+
+  @override
+  String get rateBasisAcre => 'فی ایکڑ';
+
+  @override
+  String get rateBasisHour => 'فی گھنٹہ';
+
+  @override
+  String get quantityAcresLabel => 'ایکڑ کی تعداد';
+
+  @override
+  String get quantityHoursLabel => 'گھنٹوں کی تعداد';
+
+  @override
+  String get quantityError => 'صفر سے زیادہ درست مقدار درج کریں';
+
+  @override
+  String get includeOperatorLabel => 'ڈرائیور / آپریٹر شامل کریں';
+
+  @override
+  String get transportCostLabel => 'ٹرانسپورٹ خرچ (روپے، اختیاری)';
+
+  @override
+  String get transportCostError =>
+      'ٹرانسپورٹ خرچ 0 سے 100,000 روپے کے درمیان ہونا چاہیے';
+
+  @override
+  String get advanceAmountLabel =>
+      'ایڈوانس رقم (کل کا زیادہ سے زیادہ 50%، اختیاری)';
+
+  @override
+  String advanceAmountError(String maxAmount) {
+    return 'ایڈوانس کل رقم کے 50% ($maxAmount) سے زیادہ نہیں ہو سکتا';
+  }
+
+  @override
+  String get paymentMethodLabel => 'ادائیگی کا طریقہ';
+
+  @override
+  String get paymentCash => 'نقد';
+
+  @override
+  String get paymentJazzCash => 'جاز کیش';
+
+  @override
+  String get paymentEasypaisa => 'ایزی پیسہ';
+
+  @override
+  String get paymentBank => 'بینک ٹرانسفر';
+
+  @override
+  String get pickupNoteLabel => 'پک اپ یا کھیت کا نوٹ (اختیاری)';
+
+  @override
+  String get pickupNoteHint => 'گاؤں کی نشانی، فصل کی تفصیل یا وقت';
+
+  @override
+  String get pickupNoteError => 'نوٹ 200 حروف یا اس سے کم ہونا چاہیے';
+
+  @override
+  String get priceBreakdownHeading => 'اخراجات کا خلاصہ';
+
+  @override
+  String get baseRentalRow => 'بنیادی کرایہ';
+
+  @override
+  String get operatorFeeRow => 'آپریٹر فیس';
+
+  @override
+  String get transportCostRow => 'ٹرانسپورٹ';
+
+  @override
+  String get totalCostRow => 'کل لاگت';
+
+  @override
+  String get advanceDueRow => 'طے شدہ ایڈوانس';
+
+  @override
+  String ownerCommissionNote(String percent, String amount) {
+    return 'پلیٹ فارم فیس (مالک کے پلان پر $percent%): $amount';
+  }
+
+  @override
+  String get bookingDraftRestored =>
+      'آپ کا محفوظ شدہ بکنگ ڈرافٹ بحال کر دیا گیا۔';
+
+  @override
+  String get submitBookingAction => 'بکنگ کی درخواست بھیجیں';
+
+  @override
+  String get bookingConfirmationTitle => 'درخواست بھیج دی گئی';
+
+  @override
+  String get bookingConfirmationMessage =>
+      'آپ کی بکنگ کی درخواست مالک کو بھیج دی گئی ہے۔ جواب ملنے پر آپ کو مطلع کیا جائے گا۔';
+
+  @override
+  String get referenceIdLabel => 'حوالہ نمبر';
+
+  @override
+  String get viewBookingAction => 'بکنگ دیکھیں';
+
+  @override
+  String get backToHomeAction => 'واپس ہوم پر';
+
+  @override
+  String get myBookingsTitle => 'میری بکنگز';
+
+  @override
+  String get tabActive => 'فعال';
+
+  @override
+  String get tabCompleted => 'مکمل';
+
+  @override
+  String get tabCancelled => 'منسوخ';
+
+  @override
+  String get tabPendingRequests => 'زیرِ التواء';
+
+  @override
+  String get tabHistory => 'سابقہ';
+
+  @override
+  String get emptyBookingsTitle => 'یہاں کوئی بکنگ نہیں';
+
+  @override
+  String get emptyBookingsMessage => 'اس حصے سے متعلق بکنگز یہاں نظر آئیں گی۔';
+
+  @override
+  String get emptyRequestsTitle => 'کوئی زیرِ التواء درخواست نہیں';
+
+  @override
+  String get emptyRequestsMessage =>
+      'کسانوں کی جانب سے نئی بکنگ درخواستیں یہاں نظر آئیں گی۔';
+
+  @override
+  String get bookingStatusRequested => 'درخواست شدہ';
+
+  @override
+  String get bookingStatusAccepted => 'منظور شدہ';
+
+  @override
+  String get bookingStatusOngoing => 'جاری';
+
+  @override
+  String get bookingStatusReturnedPending => 'واپسی کی تصدیق باقی';
+
+  @override
+  String get bookingStatusCompleted => 'مکمل';
+
+  @override
+  String get bookingStatusRejected => 'مسترد';
+
+  @override
+  String get bookingStatusCancelled => 'منسوخ';
+
+  @override
+  String get bookingLatePill => 'تاخیر';
+
+  @override
+  String get bookingDetailTitle => 'بکنگ کی تفصیل';
+
+  @override
+  String get bookingNotFoundTitle => 'بکنگ نہیں ملی';
+
+  @override
+  String get bookingTimelineHeading => 'مراحل کی تفصیل';
+
+  @override
+  String get acceptAction => 'منظور کریں';
+
+  @override
+  String get rejectAction => 'مسترد کریں';
+
+  @override
+  String get cancelBookingAction => 'بکنگ منسوخ کریں';
+
+  @override
+  String get startRentalAction => 'حوالگی / کام شروع کریں';
+
+  @override
+  String get markReturnedAction => 'واپسی درج کریں';
+
+  @override
+  String get confirmCompleteAction => 'واپسی کی تصدیق اور مکمل کریں';
+
+  @override
+  String get waitingRenterConfirmNote =>
+      'کرایہ دار کی جانب سے واپسی کی تصدیق کا انتظار ہے۔';
+
+  @override
+  String get rejectReasonTitle => 'بکنگ کی درخواست مسترد کریں';
+
+  @override
+  String get rejectReasonLabel => 'وجہ (لازمی)';
+
+  @override
+  String get rejectReasonHint => 'مشین دستیاب نہیں یا وقت کا تصادم';
+
+  @override
+  String get reasonRequiredError => 'براہ کرم وجہ درج کریں';
+
+  @override
+  String get cancelReasonTitle => 'بکنگ منسوخ کریں';
+
+  @override
+  String get cancelReasonOptionalLabel => 'وجہ (اختیاری)';
+
+  @override
+  String get acceptPhonePromptTitle => 'رابطہ نمبر کی تصدیق کریں';
+
+  @override
+  String get acceptPhonePromptSubtitle =>
+      'آپ کا موبائل نمبر اس بکنگ پر کرایہ دار کے ساتھ شیئر کیا جائے گا۔';
+
+  @override
+  String get shareMyPhoneAction => 'میرا فون نمبر شیئر کریں';
+
+  @override
+  String get contactPartyHeading => 'رابطہ';
+
+  @override
+  String get ownerContactLabel => 'مالک کا فون';
+
+  @override
+  String get renterContactLabel => 'کرایہ دار کا فون';
+
+  @override
+  String get renterPhoneNotSharedYet =>
+      'کرایہ دار نے ابھی اپنا فون نمبر شیئر نہیں کیا۔';
+
+  @override
+  String get callAction => 'کال کریں';
+
+  @override
+  String get whatsAppAction => 'واٹس ایپ';
+
+  @override
+  String get launchDialerError => 'فون ڈائلر نہیں کھل سکا۔';
+
+  @override
+  String get renterLabel => 'کرایہ دار';
+
+  @override
+  String get ownerLabel => 'مالک';
+
+  @override
+  String get notifTitleBookingRequest => 'بکنگ کی نئی درخواست';
+
+  @override
+  String notifBodyBookingRequest(String renter, String machine, String ref) {
+    return '$renter نے $machine ($ref) کے لیے درخواست بھیجی۔';
+  }
+
+  @override
+  String get notifTitleBookingAccepted => 'بکنگ منظور ہو گئی';
+
+  @override
+  String notifBodyBookingAccepted(String owner, String machine, String ref) {
+    return '$owner نے $machine ($ref) کی بکنگ منظور کر لی۔';
+  }
+
+  @override
+  String get notifTitleBookingRejected => 'بکنگ مسترد ہو گئی';
+
+  @override
+  String notifBodyBookingRejected(String machine, String reason) {
+    return '$machine کی درخواست مسترد کر دی گئی: $reason';
+  }
+
+  @override
+  String get notifTitleBookingCancelled => 'بکنگ منسوخ ہو گئی';
+
+  @override
+  String notifBodyBookingCancelled(String ref, String machine) {
+    return '$machine کی بکنگ $ref منسوخ کر دی گئی۔';
+  }
+
+  @override
+  String get notifTitleBookingStarted => 'کرایہ داری شروع ہو گئی';
+
+  @override
+  String notifBodyBookingStarted(String ref, String machine) {
+    return '$machine کی بکنگ $ref اب جاری ہے۔';
+  }
+
+  @override
+  String get notifTitleBookingReturned => 'مشین کی واپسی کی تصدیق کریں';
+
+  @override
+  String notifBodyBookingReturned(String machine, String ref) {
+    return 'مالک نے $machine ($ref) کی واپسی درج کی ہے۔ مکمل کرنے کے لیے تصدیق کریں۔';
+  }
+
+  @override
+  String get notifTitleBookingCompleted => 'بکنگ مکمل ہو گئی';
+
+  @override
+  String notifBodyBookingCompleted(String machine, String ref) {
+    return 'کرایہ دار نے $machine ($ref) کی واپسی کی تصدیق کر دی۔';
+  }
+
+  @override
+  String get reminderStartTomorrowTitle => 'کل بکنگ شروع ہو رہی ہے';
+
+  @override
+  String reminderStartTomorrowBody(String machine, String ref, String date) {
+    return 'یاد دہانی: $machine ($ref) کل $date کو شیڈول ہے۔';
+  }
+
+  @override
+  String get markAllReadAction => 'سب پڑھا ہوا نشان زد کریں';
+
+  @override
+  String get emptyNotificationsTitle => 'ابھی کوئی اطلاع نہیں';
+
+  @override
+  String get emptyNotificationsMessage =>
+      'بکنگ کی اپ ڈیٹس اور یاد دہانیاں یہاں نظر آئیں گی۔';
 }

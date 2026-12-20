@@ -367,6 +367,7 @@ class EquipmentRepository {
     String? city,
     int? minPrice,
     int? maxPrice,
+    bool availableOnly = false,
     EquipmentSort sort = EquipmentSort.featuredNewest,
     Paged<Equipment>? previousPage,
   }) {
@@ -383,6 +384,10 @@ class EquipmentRepository {
     final trimmedCity = city?.trim();
     if (trimmedCity != null && trimmedCity.isNotEmpty) {
       query = query.where('city', isEqualTo: trimmedCity);
+    }
+
+    if (availableOnly) {
+      query = query.where('isAvailable', isEqualTo: true);
     }
 
     final hasPriceFilter = minPrice != null || maxPrice != null;

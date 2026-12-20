@@ -36,6 +36,25 @@ class AuthRepository {
     });
   }
 
+  /// One-shot read of a public `users/{uid}` document (contains no phone/email).
+  Future<AppUser?> getUserById(String uid) async {
+    final snapshot = await _usersRef.doc(uid).get();
+    if (!snapshot.exists) {
+      return null;
+    }
+    return AppUser.fromFirestore(snapshot);
+  }
+
+  /// Updates only the signed-in user's `city` field on `users/{uid}`.
+  Future<void> updateUserCity({
+    required String uid,
+    required String city,
+  }) async {
+    await _usersRef.doc(uid).update(<String, dynamic>{
+      'city': city.trim(),
+    });
+  }
+
   /// Reads `users/{uid}/private/contact` (accessible only to self or admin).
   Future<UserPrivateContact?> getPrivateContact(String uid) async {
     final snapshot = await _privateContactRef(uid).get();

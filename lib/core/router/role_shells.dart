@@ -1,16 +1,27 @@
+import 'dart:async';
+
 import 'package:farmfleet/core/router/app_mode_provider.dart';
-import 'package:farmfleet/core/router/placeholder_screens.dart';
+import 'package:farmfleet/core/services/local_notification_service.dart';
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:farmfleet/core/widgets/widgets.dart';
+import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
+import 'package:farmfleet/features/bookings/presentation/owner_requests_screen.dart';
+import 'package:farmfleet/features/bookings/presentation/renter_bookings_screen.dart';
+import 'package:farmfleet/features/discovery/presentation/home_screen.dart';
+import 'package:farmfleet/features/discovery/presentation/search_screen.dart';
 import 'package:farmfleet/features/listings/presentation/my_machines_screen.dart';
+import 'package:farmfleet/features/notifications/domain/notification_item.dart';
+import 'package:farmfleet/features/notifications/presentation/notification_providers.dart';
+import 'package:farmfleet/features/notifications/presentation/notifications_screen.dart';
 import 'package:farmfleet/features/profile/presentation/profile_screen.dart';
 import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 /// Role-aware Owner shell with 5 bottom navigation tabs (48dp+ tap targets):
-/// Dashboard (placeholder), My machines, Requests (placeholder),
-/// Earnings (placeholder), Profile.
-class OwnerShellScreen extends StatefulWidget {
+/// Requests, My machines, Dashboard (placeholder), Notifications (badge), Profile.
+class OwnerShellScreen extends ConsumerStatefulWidget {
   const OwnerShellScreen({
     this.initialTab = 0,
     super.key,
@@ -19,16 +30,23 @@ class OwnerShellScreen extends StatefulWidget {
   final int initialTab;
 
   @override
-  State<OwnerShellScreen> createState() => _OwnerShellScreenState();
+  ConsumerState<OwnerShellScreen> createState() => _OwnerShellScreenState();
 }
 
-class _OwnerShellScreenState extends State<OwnerShellScreen> {
+class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
   late int _currentIndex;
+  late final NotificationRealtimeBridge _notifBridge;
+  StreamSubscription<String>? _tapSub;
 
   @override
   void initState() {
     super.initState();
     _currentIndex = widget.initialTab.clamp(0, 4);
+    _notifBridge = NotificationRealtimeBridge(ref);
+    _tapSub = ref
+        .read(localNotificationServiceProvider)
+        .tapStream
+        .listen(_handleDeepLink);
   }
 
   @override
@@ -40,11 +58,41 @@ class _OwnerShellScreenState extends State<OwnerShellScreen> {
   }
 
   @override
+  void dispose() {
+    _tapSub?.cancel();
+    super.dispose();
+  }
+
+  void _handleDeepLink(String link) {
+    if (!mounted) return;
+    final trimmed = link.trim();
+    if (trimmed.startsWith('/')) {
+      context.push(trimmed);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final unreadCount = ref.watch(unreadNotificationsCountProvider);
+    final uid = ref.watch(authStateProvider).value?.uid;
+
+    ref.listen<AsyncValue<List<NotificationItem>>>(
+      recentNotificationsStreamProvider,
+      (_, next) {
+        _notifBridge.handleSnapshot(
+          uid: uid,
+          items: next.value,
+          reminderTitle: l10n.reminderStartTomorrowTitle,
+          reminderBodyBuilder: l10n.reminderStartTomorrowBody,
+        );
+      },
+    );
 
     final Widget activePage = switch (_currentIndex) {
-      0 => _ShellPlaceholderTab(
+      0 => const OwnerRequestsScreen(),
+      1 => const MyMachinesScreen(),
+      2 => _ShellPlaceholderTab(
         title: l10n.navDashboard,
         icon: Icons.dashboard_outlined,
         body: l10n.ownerDashboardPlaceholderBody,
@@ -55,17 +103,7 @@ class _OwnerShellScreenState extends State<OwnerShellScreen> {
           });
         },
       ),
-      1 => const MyMachinesScreen(),
-      2 => _ShellPlaceholderTab(
-        title: l10n.navRequests,
-        icon: Icons.assignment_outlined,
-        body: l10n.ownerRequestsPlaceholderBody,
-      ),
-      3 => _ShellPlaceholderTab(
-        title: l10n.navEarnings,
-        icon: Icons.account_balance_wallet_outlined,
-        body: l10n.ownerEarningsPlaceholderBody,
-      ),
+      3 => const NotificationsScreen(),
       _ => const ProfileScreen(shellMode: ActiveAppMode.owner),
     };
 
@@ -80,9 +118,9 @@ class _OwnerShellScreenState extends State<OwnerShellScreen> {
         },
         items: <AppBottomNavItem>[
           AppBottomNavItem(
-            icon: Icons.dashboard_outlined,
-            selectedIcon: Icons.dashboard_rounded,
-            label: l10n.navDashboard,
+            icon: Icons.assignment_outlined,
+            selectedIcon: Icons.assignment_rounded,
+            label: l10n.navRequests,
           ),
           AppBottomNavItem(
             icon: Icons.agriculture_outlined,
@@ -90,14 +128,15 @@ class _OwnerShellScreenState extends State<OwnerShellScreen> {
             label: l10n.navMyMachines,
           ),
           AppBottomNavItem(
-            icon: Icons.assignment_outlined,
-            selectedIcon: Icons.assignment_rounded,
-            label: l10n.navRequests,
+            icon: Icons.dashboard_outlined,
+            selectedIcon: Icons.dashboard_rounded,
+            label: l10n.navDashboard,
           ),
           AppBottomNavItem(
-            icon: Icons.account_balance_wallet_outlined,
-            selectedIcon: Icons.account_balance_wallet_rounded,
-            label: l10n.navEarnings,
+            icon: Icons.notifications_none_rounded,
+            selectedIcon: Icons.notifications_rounded,
+            label: l10n.navNotifications,
+            badgeCount: unreadCount,
           ),
           AppBottomNavItem(
             icon: Icons.person_outline_rounded,
@@ -110,9 +149,9 @@ class _OwnerShellScreenState extends State<OwnerShellScreen> {
   }
 }
 
-/// Role-aware Renter shell keeping placeholder tabs plus Profile tab for
-/// switching to Owner mode.
-class RenterShellScreen extends StatefulWidget {
+/// Role-aware Renter shell with 5 bottom navigation tabs (48dp+ tap targets):
+/// Home, Search, Bookings, Notifications (badge), Profile.
+class RenterShellScreen extends ConsumerStatefulWidget {
   const RenterShellScreen({
     this.initialTab = 0,
     super.key,
@@ -121,42 +160,76 @@ class RenterShellScreen extends StatefulWidget {
   final int initialTab;
 
   @override
-  State<RenterShellScreen> createState() => _RenterShellScreenState();
+  ConsumerState<RenterShellScreen> createState() => _RenterShellScreenState();
 }
 
-class _RenterShellScreenState extends State<RenterShellScreen> {
+class _RenterShellScreenState extends ConsumerState<RenterShellScreen> {
   late int _currentIndex;
+  late final NotificationRealtimeBridge _notifBridge;
+  StreamSubscription<String>? _tapSub;
 
   @override
   void initState() {
     super.initState();
     _currentIndex = widget.initialTab.clamp(0, 4);
+    _notifBridge = NotificationRealtimeBridge(ref);
+    _tapSub = ref
+        .read(localNotificationServiceProvider)
+        .tapStream
+        .listen(_handleDeepLink);
+  }
+
+  @override
+  void didUpdateWidget(covariant RenterShellScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialTab != oldWidget.initialTab) {
+      _currentIndex = widget.initialTab.clamp(0, 4);
+    }
+  }
+
+  @override
+  void dispose() {
+    _tapSub?.cancel();
+    super.dispose();
+  }
+
+  void _handleDeepLink(String link) {
+    if (!mounted) return;
+    final trimmed = link.trim();
+    if (trimmed.startsWith('/')) {
+      context.push(trimmed);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final unreadCount = ref.watch(unreadNotificationsCountProvider);
+    final uid = ref.watch(authStateProvider).value?.uid;
 
-    // Use active child rendering rather than IndexedStack so duplicate buttons
-    // (such as Log out on both RenterHomePlaceholderScreen and ProfileScreen)
-    // do not coexist simultaneously in the active widget tree.
+    ref.listen<AsyncValue<List<NotificationItem>>>(
+      recentNotificationsStreamProvider,
+      (_, next) {
+        _notifBridge.handleSnapshot(
+          uid: uid,
+          items: next.value,
+          reminderTitle: l10n.reminderStartTomorrowTitle,
+          reminderBodyBuilder: l10n.reminderStartTomorrowBody,
+        );
+      },
+    );
+
     final Widget activePage = switch (_currentIndex) {
-      0 => const RenterHomePlaceholderScreen(),
-      1 => _ShellPlaceholderTab(
-        title: l10n.navBookings,
-        icon: Icons.calendar_today_outlined,
-        body: l10n.placeholderComingSoon,
+      0 => HomeScreen(
+        onJumpToSearch: () {
+          setState(() {
+            _currentIndex = 1;
+          });
+        },
       ),
-      2 => _ShellPlaceholderTab(
-        title: l10n.navRequests,
-        icon: Icons.assignment_outlined,
-        body: l10n.placeholderComingSoon,
-      ),
-      3 => _ShellPlaceholderTab(
-        title: l10n.navAlerts,
-        icon: Icons.notifications_none_rounded,
-        body: l10n.placeholderComingSoon,
-      ),
+      1 => const SearchScreen(),
+      2 => const RenterBookingsScreen(),
+      3 => const NotificationsScreen(),
       _ => const ProfileScreen(shellMode: ActiveAppMode.renter),
     };
 
@@ -171,9 +244,14 @@ class _RenterShellScreenState extends State<RenterShellScreen> {
         },
         items: <AppBottomNavItem>[
           AppBottomNavItem(
-            icon: Icons.explore_outlined,
-            selectedIcon: Icons.explore_rounded,
-            label: l10n.navExplore,
+            icon: Icons.home_outlined,
+            selectedIcon: Icons.home_rounded,
+            label: l10n.navHome,
+          ),
+          AppBottomNavItem(
+            icon: Icons.search_rounded,
+            selectedIcon: Icons.search_rounded,
+            label: l10n.navSearch,
           ),
           AppBottomNavItem(
             icon: Icons.calendar_today_outlined,
@@ -181,14 +259,10 @@ class _RenterShellScreenState extends State<RenterShellScreen> {
             label: l10n.navBookings,
           ),
           AppBottomNavItem(
-            icon: Icons.assignment_outlined,
-            selectedIcon: Icons.assignment_rounded,
-            label: l10n.navRequests,
-          ),
-          AppBottomNavItem(
             icon: Icons.notifications_none_rounded,
             selectedIcon: Icons.notifications_rounded,
-            label: l10n.navAlerts,
+            label: l10n.navNotifications,
+            badgeCount: unreadCount,
           ),
           AppBottomNavItem(
             icon: Icons.person_outline_rounded,

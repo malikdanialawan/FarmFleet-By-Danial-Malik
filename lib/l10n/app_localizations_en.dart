@@ -1082,4 +1082,581 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get untitledDraftLabel => 'Untitled draft';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navSearch => 'Search';
+
+  @override
+  String get navNotifications => 'Notifications';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Assalam-o-Alaikum, $name';
+  }
+
+  @override
+  String get homeGreetingDefault => 'Assalam-o-Alaikum';
+
+  @override
+  String get changeCityTitle => 'Select your city';
+
+  @override
+  String get homeSearchPlaceholder =>
+      'Search tractors, harvesters, implements...';
+
+  @override
+  String get inSeasonNowTitle => 'In season now';
+
+  @override
+  String get seasonWheatSowing => 'Wheat sowing';
+
+  @override
+  String get seasonWheatHarvest => 'Wheat harvest';
+
+  @override
+  String get seasonRiceTransplanting => 'Rice transplanting';
+
+  @override
+  String get seasonRiceHarvest => 'Rice harvest';
+
+  @override
+  String get seasonCottonSowing => 'Cotton sowing';
+
+  @override
+  String get seasonCottonPicking => 'Cotton picking';
+
+  @override
+  String get seasonSugarcaneHarvest => 'Sugarcane harvest';
+
+  @override
+  String get seasonSpraying => 'Crop spraying';
+
+  @override
+  String get categoriesSectionTitle => 'Categories';
+
+  @override
+  String get recentlyViewedTitle => 'Recently viewed';
+
+  @override
+  String nearbyMachinesTitle(String city) {
+    return 'Nearby in $city';
+  }
+
+  @override
+  String nearbyEmptyTitle(String city) {
+    return 'No machines in $city yet';
+  }
+
+  @override
+  String get nearbyEmptyMessage =>
+      'Try searching across all cities or changing your city.';
+
+  @override
+  String get browseAllCitiesAction => 'Search all cities';
+
+  @override
+  String get allCategoriesChip => 'All';
+
+  @override
+  String get allCitiesLabel => 'All cities';
+
+  @override
+  String get filtersAction => 'Filters';
+
+  @override
+  String get resetFiltersAction => 'Reset filters';
+
+  @override
+  String get applyFiltersAction => 'Apply filters';
+
+  @override
+  String get minPriceLabel => 'Min daily rate (PKR)';
+
+  @override
+  String get maxPriceLabel => 'Max daily rate (PKR)';
+
+  @override
+  String get availableOnlyLabel => 'Available only';
+
+  @override
+  String get sortLabel => 'Sort';
+
+  @override
+  String get sortNewest => 'Newest';
+
+  @override
+  String get sortPriceLowToHigh => 'Price: Low to high';
+
+  @override
+  String get sortPriceHighToLow => 'Price: High to low';
+
+  @override
+  String get sortDistance => 'Distance';
+
+  @override
+  String get sortRating => 'Rating';
+
+  @override
+  String get sortedWithinLoadedNote => 'Sorted within loaded results';
+
+  @override
+  String distanceKmAway(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get searchEmptyTitle => 'No matching machines';
+
+  @override
+  String get searchEmptyMessage =>
+      'Adjust your filters or reset to see all active machines.';
+
+  @override
+  String get depositShortNote =>
+      'Agreed between you and the owner. FarmFleet does not hold deposits.';
+
+  @override
+  String get unavailableDatesHeading => 'Unavailable dates';
+
+  @override
+  String completedRentalsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rentals',
+      one: '1 rental',
+      zero: '0 rentals',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewsHeading => 'Reviews';
+
+  @override
+  String get loadReviewsAction => 'Show reviews';
+
+  @override
+  String get noReviewsYet => 'No reviews yet for this machine.';
+
+  @override
+  String get noOwnerReviewsYet => 'No reviews yet.';
+
+  @override
+  String get shareListingAction => 'Share';
+
+  @override
+  String shareListingTemplate(
+    String title,
+    String category,
+    String city,
+    String rate,
+    String owner,
+  ) {
+    return '$title ($category) in $city — $rate/day. Listed by $owner on FarmFleet.';
+  }
+
+  @override
+  String get reportListingAction => 'Report listing';
+
+  @override
+  String get reportReasonLabel => 'Reason for reporting';
+
+  @override
+  String get reportReasonHint =>
+      'Inaccurate details, spam, or inappropriate content';
+
+  @override
+  String get reportReasonError => 'Please enter a brief reason';
+
+  @override
+  String get submitReportAction => 'Submit report';
+
+  @override
+  String get reportSubmittedMessage =>
+      'Report submitted. Thank you for helping keep FarmFleet safe.';
+
+  @override
+  String get listingUnavailableTitle => 'Machine no longer available';
+
+  @override
+  String get listingUnavailableMessage =>
+      'This machine may have been paused, archived, or removed by the owner.';
+
+  @override
+  String get requestBookingAction => 'Request booking';
+
+  @override
+  String get machineCurrentlyUnavailable => 'Currently unavailable';
+
+  @override
+  String get ownerProfileTitle => 'Owner profile';
+
+  @override
+  String get viewOwnerProfileAction => 'View profile';
+
+  @override
+  String get closeAction => 'Close';
+
+  @override
+  String get zoomPhotoHint => 'Tap photo to zoom';
+
+  @override
+  String get bookMachineTitle => 'Request booking';
+
+  @override
+  String get bookingDatesLabel => 'Rental dates';
+
+  @override
+  String get selectDatesAction => 'Select start & end dates';
+
+  @override
+  String bookingDaysCount(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get datesUnavailableOverlapError =>
+      'Selected dates overlap with unavailable or already booked dates.';
+
+  @override
+  String get datesMaxDaysError => 'Bookings can be at most 90 days.';
+
+  @override
+  String get datesRequiredError => 'Select your rental dates';
+
+  @override
+  String get rateBasisLabel => 'Rate basis';
+
+  @override
+  String get rateBasisDay => 'Per day';
+
+  @override
+  String get rateBasisAcre => 'Per acre';
+
+  @override
+  String get rateBasisHour => 'Per hour';
+
+  @override
+  String get quantityAcresLabel => 'Number of acres';
+
+  @override
+  String get quantityHoursLabel => 'Number of hours';
+
+  @override
+  String get quantityError => 'Enter a valid quantity greater than 0';
+
+  @override
+  String get includeOperatorLabel => 'Include operator';
+
+  @override
+  String get transportCostLabel => 'Transport cost (PKR, optional)';
+
+  @override
+  String get transportCostError =>
+      'Transport cost must be between Rs. 0 and Rs. 100,000';
+
+  @override
+  String get advanceAmountLabel =>
+      'Advance amount (max 50% of total, optional)';
+
+  @override
+  String advanceAmountError(String maxAmount) {
+    return 'Advance cannot exceed 50% of total ($maxAmount)';
+  }
+
+  @override
+  String get paymentMethodLabel => 'Payment method';
+
+  @override
+  String get paymentCash => 'Cash';
+
+  @override
+  String get paymentJazzCash => 'JazzCash';
+
+  @override
+  String get paymentEasypaisa => 'Easypaisa';
+
+  @override
+  String get paymentBank => 'Bank transfer';
+
+  @override
+  String get pickupNoteLabel => 'Pickup / field note (optional)';
+
+  @override
+  String get pickupNoteHint => 'Village landmark, crop details, or timing';
+
+  @override
+  String get pickupNoteError => 'Note must be 200 characters or fewer';
+
+  @override
+  String get priceBreakdownHeading => 'Cost summary';
+
+  @override
+  String get baseRentalRow => 'Base rental';
+
+  @override
+  String get operatorFeeRow => 'Operator fee';
+
+  @override
+  String get transportCostRow => 'Transport';
+
+  @override
+  String get totalCostRow => 'Total cost';
+
+  @override
+  String get advanceDueRow => 'Agreed advance';
+
+  @override
+  String ownerCommissionNote(String percent, String amount) {
+    return 'Platform fee ($percent% on owner plan): $amount';
+  }
+
+  @override
+  String get bookingDraftRestored => 'Restored your saved booking draft.';
+
+  @override
+  String get submitBookingAction => 'Send booking request';
+
+  @override
+  String get bookingConfirmationTitle => 'Request sent';
+
+  @override
+  String get bookingConfirmationMessage =>
+      'Your booking request has been sent to the owner. You will be notified once they respond.';
+
+  @override
+  String get referenceIdLabel => 'Reference ID';
+
+  @override
+  String get viewBookingAction => 'View booking';
+
+  @override
+  String get backToHomeAction => 'Back to Home';
+
+  @override
+  String get myBookingsTitle => 'My bookings';
+
+  @override
+  String get tabActive => 'Active';
+
+  @override
+  String get tabCompleted => 'Completed';
+
+  @override
+  String get tabCancelled => 'Cancelled';
+
+  @override
+  String get tabPendingRequests => 'Pending';
+
+  @override
+  String get tabHistory => 'History';
+
+  @override
+  String get emptyBookingsTitle => 'No bookings here';
+
+  @override
+  String get emptyBookingsMessage =>
+      'Bookings matching this tab will appear here.';
+
+  @override
+  String get emptyRequestsTitle => 'No pending requests';
+
+  @override
+  String get emptyRequestsMessage =>
+      'New booking requests from farmers will show up here.';
+
+  @override
+  String get bookingStatusRequested => 'Requested';
+
+  @override
+  String get bookingStatusAccepted => 'Accepted';
+
+  @override
+  String get bookingStatusOngoing => 'Ongoing';
+
+  @override
+  String get bookingStatusReturnedPending => 'Return pending';
+
+  @override
+  String get bookingStatusCompleted => 'Completed';
+
+  @override
+  String get bookingStatusRejected => 'Rejected';
+
+  @override
+  String get bookingStatusCancelled => 'Cancelled';
+
+  @override
+  String get bookingLatePill => 'Late';
+
+  @override
+  String get bookingDetailTitle => 'Booking details';
+
+  @override
+  String get bookingNotFoundTitle => 'Booking not found';
+
+  @override
+  String get bookingTimelineHeading => 'Status timeline';
+
+  @override
+  String get acceptAction => 'Accept';
+
+  @override
+  String get rejectAction => 'Reject';
+
+  @override
+  String get cancelBookingAction => 'Cancel booking';
+
+  @override
+  String get startRentalAction => 'Mark handed over / ongoing';
+
+  @override
+  String get markReturnedAction => 'Mark machine returned';
+
+  @override
+  String get confirmCompleteAction => 'Confirm return & complete';
+
+  @override
+  String get waitingRenterConfirmNote =>
+      'Waiting for the renter to confirm return.';
+
+  @override
+  String get rejectReasonTitle => 'Reject booking request';
+
+  @override
+  String get rejectReasonLabel => 'Reason (required)';
+
+  @override
+  String get rejectReasonHint => 'Machine unavailable or schedule conflict';
+
+  @override
+  String get reasonRequiredError => 'Please enter a reason';
+
+  @override
+  String get cancelReasonTitle => 'Cancel booking';
+
+  @override
+  String get cancelReasonOptionalLabel => 'Reason (optional)';
+
+  @override
+  String get acceptPhonePromptTitle => 'Confirm contact number';
+
+  @override
+  String get acceptPhonePromptSubtitle =>
+      'Your mobile number will be shared with the renter on this booking.';
+
+  @override
+  String get shareMyPhoneAction => 'Share my phone number';
+
+  @override
+  String get contactPartyHeading => 'Contact';
+
+  @override
+  String get ownerContactLabel => 'Owner phone';
+
+  @override
+  String get renterContactLabel => 'Renter phone';
+
+  @override
+  String get renterPhoneNotSharedYet =>
+      'Renter has not shared their phone number yet.';
+
+  @override
+  String get callAction => 'Call';
+
+  @override
+  String get whatsAppAction => 'WhatsApp';
+
+  @override
+  String get launchDialerError => 'Could not open phone dialer.';
+
+  @override
+  String get renterLabel => 'Renter';
+
+  @override
+  String get ownerLabel => 'Owner';
+
+  @override
+  String get notifTitleBookingRequest => 'New booking request';
+
+  @override
+  String notifBodyBookingRequest(String renter, String machine, String ref) {
+    return '$renter requested $machine ($ref).';
+  }
+
+  @override
+  String get notifTitleBookingAccepted => 'Booking accepted';
+
+  @override
+  String notifBodyBookingAccepted(String owner, String machine, String ref) {
+    return '$owner accepted your booking for $machine ($ref).';
+  }
+
+  @override
+  String get notifTitleBookingRejected => 'Booking rejected';
+
+  @override
+  String notifBodyBookingRejected(String machine, String reason) {
+    return 'Your request for $machine was declined: $reason';
+  }
+
+  @override
+  String get notifTitleBookingCancelled => 'Booking cancelled';
+
+  @override
+  String notifBodyBookingCancelled(String ref, String machine) {
+    return 'Booking $ref for $machine was cancelled.';
+  }
+
+  @override
+  String get notifTitleBookingStarted => 'Rental started';
+
+  @override
+  String notifBodyBookingStarted(String ref, String machine) {
+    return 'Rental $ref for $machine is now ongoing.';
+  }
+
+  @override
+  String get notifTitleBookingReturned => 'Confirm machine return';
+
+  @override
+  String notifBodyBookingReturned(String machine, String ref) {
+    return 'Owner marked $machine ($ref) returned. Tap to confirm completion.';
+  }
+
+  @override
+  String get notifTitleBookingCompleted => 'Booking completed';
+
+  @override
+  String notifBodyBookingCompleted(String machine, String ref) {
+    return 'Renter confirmed return for $machine ($ref).';
+  }
+
+  @override
+  String get reminderStartTomorrowTitle => 'Rental starts tomorrow';
+
+  @override
+  String reminderStartTomorrowBody(String machine, String ref, String date) {
+    return 'Reminder: $machine ($ref) is scheduled for $date.';
+  }
+
+  @override
+  String get markAllReadAction => 'Mark all read';
+
+  @override
+  String get emptyNotificationsTitle => 'No notifications yet';
+
+  @override
+  String get emptyNotificationsMessage =>
+      'Booking updates and reminders will appear here.';
 }

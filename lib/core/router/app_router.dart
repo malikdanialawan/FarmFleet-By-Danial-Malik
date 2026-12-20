@@ -12,8 +12,13 @@ import 'package:farmfleet/features/auth/presentation/profile_setup_screen.dart';
 import 'package:farmfleet/features/auth/presentation/splash_screen.dart';
 import 'package:farmfleet/features/auth/presentation/suspended_account_screen.dart';
 import 'package:farmfleet/features/auth/presentation/welcome_screen.dart';
+import 'package:farmfleet/features/bookings/presentation/booking_detail_screen.dart';
+import 'package:farmfleet/features/bookings/presentation/booking_form_screen.dart';
+import 'package:farmfleet/features/discovery/presentation/equipment_detail_screen.dart';
+import 'package:farmfleet/features/listings/domain/equipment.dart';
 import 'package:farmfleet/features/listings/presentation/machine_wizard_screen.dart';
 import 'package:farmfleet/features/plans/presentation/plans_placeholder_screen.dart';
+import 'package:farmfleet/features/profile/presentation/owner_public_profile_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,6 +36,10 @@ abstract final class AppRoutes {
   static const String ownerHome = '/owner';
   static const String ownerAddMachine = '/owner/machines/new';
   static const String ownerEditMachine = '/owner/machines/:id/edit';
+  static const String equipmentDetail = '/equipment/:id';
+  static const String ownerPublicProfile = '/owners/:uid';
+  static const String bookEquipment = '/book/:equipmentId';
+  static const String bookingDetail = '/bookings/:id';
   static const String plans = '/plans';
   static const String adminHome = '/admin';
   static const String devComponents = '/dev/components';
@@ -204,16 +213,27 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.renterHome,
-        builder: (context, state) => const RenterShellScreen(),
+        builder: (context, state) {
+          final tabParam = state.uri.queryParameters['tab'];
+          final initialTab = switch (tabParam) {
+            'search' => 1,
+            'bookings' => 2,
+            'notifications' => 3,
+            'profile' => 4,
+            _ => 0,
+          };
+          return RenterShellScreen(initialTab: initialTab);
+        },
       ),
       GoRoute(
         path: AppRoutes.ownerHome,
         builder: (context, state) {
           final tabParam = state.uri.queryParameters['tab'];
           final initialTab = switch (tabParam) {
+            'requests' => 0,
             'machines' => 1,
-            'requests' => 2,
-            'earnings' => 3,
+            'dashboard' => 2,
+            'notifications' => 3,
             'profile' => 4,
             _ => 0,
           };
@@ -248,6 +268,46 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             plansRoute: AppRoutes.plans,
             fallbackExitRoute: '${AppRoutes.ownerHome}?tab=machines',
           );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.equipmentDetail,
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          final initialEq = state.extra is Equipment
+              ? state.extra as Equipment
+              : null;
+          return EquipmentDetailScreen(
+            equipmentId: id,
+            initialEquipment: initialEq,
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.ownerPublicProfile,
+        builder: (context, state) {
+          final uid = state.pathParameters['uid'] ?? '';
+          return OwnerPublicProfileScreen(ownerId: uid);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.bookEquipment,
+        builder: (context, state) {
+          final eqId = state.pathParameters['equipmentId'] ?? '';
+          final initialEq = state.extra is Equipment
+              ? state.extra as Equipment
+              : null;
+          return BookingFormScreen(
+            equipmentId: eqId,
+            initialEquipment: initialEq,
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.bookingDetail,
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          return BookingDetailScreen(bookingId: id);
         },
       ),
       GoRoute(

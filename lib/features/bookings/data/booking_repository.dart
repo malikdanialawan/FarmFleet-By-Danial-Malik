@@ -27,7 +27,7 @@ class BookingRepository {
   CollectionReference<Map<String, dynamic>> _notificationsRef(String uid) =>
       _usersRef.doc(uid).collection('notifications');
 
-  String _generateReferenceId() {
+  String generateReferenceId() {
     final digits = _random.nextInt(10000).toString().padLeft(4, '0');
     return 'FF-$digits';
   }
@@ -43,16 +43,20 @@ class BookingRepository {
     required String title,
     required String body,
   }) {
-    final trimmedTitle = title.trim();
-    final trimmedBody = body.trim();
-    if (trimmedTitle.isEmpty || trimmedTitle.length > 80) {
+    final rawTitle = title.trim();
+    final rawBody = body.trim();
+    final trimmedTitle =
+        rawTitle.length > 80 ? rawTitle.substring(0, 80) : rawTitle;
+    final trimmedBody =
+        rawBody.length > 300 ? rawBody.substring(0, 300) : rawBody;
+    if (trimmedTitle.isEmpty) {
       throw ArgumentError.value(
         title,
         'notificationTitle',
         'Must be 1..80 characters.',
       );
     }
-    if (trimmedBody.isEmpty || trimmedBody.length > 300) {
+    if (trimmedBody.isEmpty) {
       throw ArgumentError.value(
         body,
         'notificationBody',
@@ -95,13 +99,19 @@ class BookingRepository {
   Future<Paged<Booking>> listForRenter({
     required String renterId,
     BookingStatus? status,
+    List<BookingStatus>? statuses,
     Paged<Booking>? previousPage,
   }) {
     Query<Map<String, dynamic>> query = _bookingsRef.where(
       'renterId',
       isEqualTo: renterId,
     );
-    if (status != null) {
+    if (statuses != null && statuses.isNotEmpty) {
+      query = query.where(
+        'status',
+        whereIn: statuses.map((s) => s.value).toList(growable: false),
+      );
+    } else if (status != null) {
       query = query.where('status', isEqualTo: status.value);
     }
     query = query.orderBy('createdAt', descending: true);
@@ -122,13 +132,19 @@ class BookingRepository {
   Future<Paged<Booking>> listForOwner({
     required String ownerId,
     BookingStatus? status,
+    List<BookingStatus>? statuses,
     Paged<Booking>? previousPage,
   }) {
     Query<Map<String, dynamic>> query = _bookingsRef.where(
       'ownerId',
       isEqualTo: ownerId,
     );
-    if (status != null) {
+    if (statuses != null && statuses.isNotEmpty) {
+      query = query.where(
+        'status',
+        whereIn: statuses.map((s) => s.value).toList(growable: false),
+      );
+    } else if (status != null) {
       query = query.where('status', isEqualTo: status.value);
     }
     query = query.orderBy('createdAt', descending: true);
@@ -164,6 +180,7 @@ class BookingRepository {
     int advanceAmount = 0,
     required PaymentMethod paymentMethod,
     String pickupNote = '',
+    String? referenceId,
     required String notificationTitle,
     required String notificationBody,
     DateTime? now,
@@ -228,7 +245,7 @@ class BookingRepository {
       commissionRate: commission.commissionRate,
       commissionAmount: commission.commissionAmount,
       commissionPaid: false,
-      referenceId: _generateReferenceId(),
+      referenceId: referenceId ?? generateReferenceId(),
       pickupNote: pickupNote,
     );
 
@@ -279,10 +296,17 @@ class BookingRepository {
   }
 
   /// Transition 2: Owner accepts a `requested` booking (`requested -> accepted`).
+  ///
+  /// Writes booking update, adds the booked range to `equipment.bookedRanges`
+  /// when [equipmentId]/[startDate]/[endDate] are supplied, and enqueues the
+  /// renter notification in ONE [WriteBatch].
   Future<void> acceptByOwner({
     required String bookingId,
     required String ownerId,
     required String renterId,
+    String? equipmentId,
+    DateTime? startDate,
+    DateTime? endDate,
     String? ownerPhone,
     required String notificationTitle,
     required String notificationBody,
@@ -296,6 +320,25 @@ class BookingRepository {
         'ownerPhone': trimmedPhone,
       'updatedAt': FieldValue.serverTimestamp(),
     });
+    if (equipmentId != null &&
+        equipmentId.trim().isNotEmpty &&
+        startDate != null &&
+        endDate != null) {
+      final bookedRange = BookedDateRange(
+        start: startDate,
+        end: endDate,
+        bookingId: bookingId,
+      );
+      batch.update(
+        _firestore.collection('equipment').doc(equipmentId.trim()),
+        <String, dynamic>{
+          'bookedRanges': FieldValue.arrayUnion(<Map<String, dynamic>>[
+            bookedRange.toMap(),
+          ]),
+          'updatedAt': FieldValue.serverTimestamp(),
+        },
+      );
+    }
     _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: ownerId,

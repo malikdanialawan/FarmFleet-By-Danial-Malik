@@ -2005,6 +2005,1026 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Untitled draft'**
   String get untitledDraftLabel;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get navSearch;
+
+  /// No description provided for @navNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get navNotifications;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam-o-Alaikum, {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeGreetingDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam-o-Alaikum'**
+  String get homeGreetingDefault;
+
+  /// No description provided for @changeCityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your city'**
+  String get changeCityTitle;
+
+  /// No description provided for @homeSearchPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tractors, harvesters, implements...'**
+  String get homeSearchPlaceholder;
+
+  /// No description provided for @inSeasonNowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In season now'**
+  String get inSeasonNowTitle;
+
+  /// No description provided for @seasonWheatSowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat sowing'**
+  String get seasonWheatSowing;
+
+  /// No description provided for @seasonWheatHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat harvest'**
+  String get seasonWheatHarvest;
+
+  /// No description provided for @seasonRiceTransplanting.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice transplanting'**
+  String get seasonRiceTransplanting;
+
+  /// No description provided for @seasonRiceHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice harvest'**
+  String get seasonRiceHarvest;
+
+  /// No description provided for @seasonCottonSowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Cotton sowing'**
+  String get seasonCottonSowing;
+
+  /// No description provided for @seasonCottonPicking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cotton picking'**
+  String get seasonCottonPicking;
+
+  /// No description provided for @seasonSugarcaneHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugarcane harvest'**
+  String get seasonSugarcaneHarvest;
+
+  /// No description provided for @seasonSpraying.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop spraying'**
+  String get seasonSpraying;
+
+  /// No description provided for @categoriesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesSectionTitle;
+
+  /// No description provided for @recentlyViewedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently viewed'**
+  String get recentlyViewedTitle;
+
+  /// No description provided for @nearbyMachinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby in {city}'**
+  String nearbyMachinesTitle(String city);
+
+  /// No description provided for @nearbyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No machines in {city} yet'**
+  String nearbyEmptyTitle(String city);
+
+  /// No description provided for @nearbyEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try searching across all cities or changing your city.'**
+  String get nearbyEmptyMessage;
+
+  /// No description provided for @browseAllCitiesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Search all cities'**
+  String get browseAllCitiesAction;
+
+  /// No description provided for @allCategoriesChip.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allCategoriesChip;
+
+  /// No description provided for @allCitiesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'All cities'**
+  String get allCitiesLabel;
+
+  /// No description provided for @filtersAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filtersAction;
+
+  /// No description provided for @resetFiltersAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get resetFiltersAction;
+
+  /// No description provided for @applyFiltersAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply filters'**
+  String get applyFiltersAction;
+
+  /// No description provided for @minPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Min daily rate (PKR)'**
+  String get minPriceLabel;
+
+  /// No description provided for @maxPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Max daily rate (PKR)'**
+  String get maxPriceLabel;
+
+  /// No description provided for @availableOnlyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Available only'**
+  String get availableOnlyLabel;
+
+  /// No description provided for @sortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sortLabel;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get sortNewest;
+
+  /// No description provided for @sortPriceLowToHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: Low to high'**
+  String get sortPriceLowToHigh;
+
+  /// No description provided for @sortPriceHighToLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: High to low'**
+  String get sortPriceHighToLow;
+
+  /// No description provided for @sortDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get sortDistance;
+
+  /// No description provided for @sortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get sortRating;
+
+  /// No description provided for @sortedWithinLoadedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted within loaded results'**
+  String get sortedWithinLoadedNote;
+
+  /// No description provided for @distanceKmAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String distanceKmAway(String km);
+
+  /// No description provided for @searchEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching machines'**
+  String get searchEmptyTitle;
+
+  /// No description provided for @searchEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust your filters or reset to see all active machines.'**
+  String get searchEmptyMessage;
+
+  /// No description provided for @depositShortNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed between you and the owner. FarmFleet does not hold deposits.'**
+  String get depositShortNote;
+
+  /// No description provided for @unavailableDatesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable dates'**
+  String get unavailableDatesHeading;
+
+  /// No description provided for @completedRentalsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 rentals} =1{1 rental} other{{count} rentals}}'**
+  String completedRentalsCount(int count);
+
+  /// No description provided for @reviewsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviewsHeading;
+
+  /// No description provided for @loadReviewsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Show reviews'**
+  String get loadReviewsAction;
+
+  /// No description provided for @noReviewsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet for this machine.'**
+  String get noReviewsYet;
+
+  /// No description provided for @noOwnerReviewsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet.'**
+  String get noOwnerReviewsYet;
+
+  /// No description provided for @shareListingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareListingAction;
+
+  /// No description provided for @shareListingTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} ({category}) in {city} — {rate}/day. Listed by {owner} on FarmFleet.'**
+  String shareListingTemplate(
+    String title,
+    String category,
+    String city,
+    String rate,
+    String owner,
+  );
+
+  /// No description provided for @reportListingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Report listing'**
+  String get reportListingAction;
+
+  /// No description provided for @reportReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for reporting'**
+  String get reportReasonLabel;
+
+  /// No description provided for @reportReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Inaccurate details, spam, or inappropriate content'**
+  String get reportReasonHint;
+
+  /// No description provided for @reportReasonError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a brief reason'**
+  String get reportReasonError;
+
+  /// No description provided for @submitReportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit report'**
+  String get submitReportAction;
+
+  /// No description provided for @reportSubmittedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Report submitted. Thank you for helping keep FarmFleet safe.'**
+  String get reportSubmittedMessage;
+
+  /// No description provided for @listingUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine no longer available'**
+  String get listingUnavailableTitle;
+
+  /// No description provided for @listingUnavailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This machine may have been paused, archived, or removed by the owner.'**
+  String get listingUnavailableMessage;
+
+  /// No description provided for @requestBookingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Request booking'**
+  String get requestBookingAction;
+
+  /// No description provided for @machineCurrentlyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently unavailable'**
+  String get machineCurrentlyUnavailable;
+
+  /// No description provided for @ownerProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner profile'**
+  String get ownerProfileTitle;
+
+  /// No description provided for @viewOwnerProfileAction.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get viewOwnerProfileAction;
+
+  /// No description provided for @closeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeAction;
+
+  /// No description provided for @zoomPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap photo to zoom'**
+  String get zoomPhotoHint;
+
+  /// No description provided for @bookMachineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request booking'**
+  String get bookMachineTitle;
+
+  /// No description provided for @bookingDatesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental dates'**
+  String get bookingDatesLabel;
+
+  /// No description provided for @selectDatesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Select start & end dates'**
+  String get selectDatesAction;
+
+  /// No description provided for @bookingDaysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String bookingDaysCount(int days);
+
+  /// No description provided for @datesUnavailableOverlapError.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected dates overlap with unavailable or already booked dates.'**
+  String get datesUnavailableOverlapError;
+
+  /// No description provided for @datesMaxDaysError.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings can be at most 90 days.'**
+  String get datesMaxDaysError;
+
+  /// No description provided for @datesRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your rental dates'**
+  String get datesRequiredError;
+
+  /// No description provided for @rateBasisLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate basis'**
+  String get rateBasisLabel;
+
+  /// No description provided for @rateBasisDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Per day'**
+  String get rateBasisDay;
+
+  /// No description provided for @rateBasisAcre.
+  ///
+  /// In en, this message translates to:
+  /// **'Per acre'**
+  String get rateBasisAcre;
+
+  /// No description provided for @rateBasisHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Per hour'**
+  String get rateBasisHour;
+
+  /// No description provided for @quantityAcresLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of acres'**
+  String get quantityAcresLabel;
+
+  /// No description provided for @quantityHoursLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of hours'**
+  String get quantityHoursLabel;
+
+  /// No description provided for @quantityError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid quantity greater than 0'**
+  String get quantityError;
+
+  /// No description provided for @includeOperatorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Include operator'**
+  String get includeOperatorLabel;
+
+  /// No description provided for @transportCostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport cost (PKR, optional)'**
+  String get transportCostLabel;
+
+  /// No description provided for @transportCostError.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport cost must be between Rs. 0 and Rs. 100,000'**
+  String get transportCostError;
+
+  /// No description provided for @advanceAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance amount (max 50% of total, optional)'**
+  String get advanceAmountLabel;
+
+  /// No description provided for @advanceAmountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance cannot exceed 50% of total ({maxAmount})'**
+  String advanceAmountError(String maxAmount);
+
+  /// No description provided for @paymentMethodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get paymentMethodLabel;
+
+  /// No description provided for @paymentCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get paymentCash;
+
+  /// No description provided for @paymentJazzCash.
+  ///
+  /// In en, this message translates to:
+  /// **'JazzCash'**
+  String get paymentJazzCash;
+
+  /// No description provided for @paymentEasypaisa.
+  ///
+  /// In en, this message translates to:
+  /// **'Easypaisa'**
+  String get paymentEasypaisa;
+
+  /// No description provided for @paymentBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get paymentBank;
+
+  /// No description provided for @pickupNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup / field note (optional)'**
+  String get pickupNoteLabel;
+
+  /// No description provided for @pickupNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Village landmark, crop details, or timing'**
+  String get pickupNoteHint;
+
+  /// No description provided for @pickupNoteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Note must be 200 characters or fewer'**
+  String get pickupNoteError;
+
+  /// No description provided for @priceBreakdownHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost summary'**
+  String get priceBreakdownHeading;
+
+  /// No description provided for @baseRentalRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Base rental'**
+  String get baseRentalRow;
+
+  /// No description provided for @operatorFeeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator fee'**
+  String get operatorFeeRow;
+
+  /// No description provided for @transportCostRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get transportCostRow;
+
+  /// No description provided for @totalCostRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Total cost'**
+  String get totalCostRow;
+
+  /// No description provided for @advanceDueRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed advance'**
+  String get advanceDueRow;
+
+  /// No description provided for @ownerCommissionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform fee ({percent}% on owner plan): {amount}'**
+  String ownerCommissionNote(String percent, String amount);
+
+  /// No description provided for @bookingDraftRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored your saved booking draft.'**
+  String get bookingDraftRestored;
+
+  /// No description provided for @submitBookingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send booking request'**
+  String get submitBookingAction;
+
+  /// No description provided for @bookingConfirmationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get bookingConfirmationTitle;
+
+  /// No description provided for @bookingConfirmationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking request has been sent to the owner. You will be notified once they respond.'**
+  String get bookingConfirmationMessage;
+
+  /// No description provided for @referenceIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference ID'**
+  String get referenceIdLabel;
+
+  /// No description provided for @viewBookingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'View booking'**
+  String get viewBookingAction;
+
+  /// No description provided for @backToHomeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get backToHomeAction;
+
+  /// No description provided for @myBookingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My bookings'**
+  String get myBookingsTitle;
+
+  /// No description provided for @tabActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get tabActive;
+
+  /// No description provided for @tabCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get tabCompleted;
+
+  /// No description provided for @tabCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get tabCancelled;
+
+  /// No description provided for @tabPendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get tabPendingRequests;
+
+  /// No description provided for @tabHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get tabHistory;
+
+  /// No description provided for @emptyBookingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings here'**
+  String get emptyBookingsTitle;
+
+  /// No description provided for @emptyBookingsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings matching this tab will appear here.'**
+  String get emptyBookingsMessage;
+
+  /// No description provided for @emptyRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending requests'**
+  String get emptyRequestsTitle;
+
+  /// No description provided for @emptyRequestsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New booking requests from farmers will show up here.'**
+  String get emptyRequestsMessage;
+
+  /// No description provided for @bookingStatusRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get bookingStatusRequested;
+
+  /// No description provided for @bookingStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get bookingStatusAccepted;
+
+  /// No description provided for @bookingStatusOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get bookingStatusOngoing;
+
+  /// No description provided for @bookingStatusReturnedPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Return pending'**
+  String get bookingStatusReturnedPending;
+
+  /// No description provided for @bookingStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get bookingStatusCompleted;
+
+  /// No description provided for @bookingStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get bookingStatusRejected;
+
+  /// No description provided for @bookingStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get bookingStatusCancelled;
+
+  /// No description provided for @bookingLatePill.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get bookingLatePill;
+
+  /// No description provided for @bookingDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking details'**
+  String get bookingDetailTitle;
+
+  /// No description provided for @bookingNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking not found'**
+  String get bookingNotFoundTitle;
+
+  /// No description provided for @bookingTimelineHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Status timeline'**
+  String get bookingTimelineHeading;
+
+  /// No description provided for @acceptAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptAction;
+
+  /// No description provided for @rejectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get rejectAction;
+
+  /// No description provided for @cancelBookingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get cancelBookingAction;
+
+  /// No description provided for @startRentalAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark handed over / ongoing'**
+  String get startRentalAction;
+
+  /// No description provided for @markReturnedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark machine returned'**
+  String get markReturnedAction;
+
+  /// No description provided for @confirmCompleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm return & complete'**
+  String get confirmCompleteAction;
+
+  /// No description provided for @waitingRenterConfirmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the renter to confirm return.'**
+  String get waitingRenterConfirmNote;
+
+  /// No description provided for @rejectReasonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject booking request'**
+  String get rejectReasonTitle;
+
+  /// No description provided for @rejectReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (required)'**
+  String get rejectReasonLabel;
+
+  /// No description provided for @rejectReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine unavailable or schedule conflict'**
+  String get rejectReasonHint;
+
+  /// No description provided for @reasonRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a reason'**
+  String get reasonRequiredError;
+
+  /// No description provided for @cancelReasonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get cancelReasonTitle;
+
+  /// No description provided for @cancelReasonOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get cancelReasonOptionalLabel;
+
+  /// No description provided for @acceptPhonePromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm contact number'**
+  String get acceptPhonePromptTitle;
+
+  /// No description provided for @acceptPhonePromptSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mobile number will be shared with the renter on this booking.'**
+  String get acceptPhonePromptSubtitle;
+
+  /// No description provided for @shareMyPhoneAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my phone number'**
+  String get shareMyPhoneAction;
+
+  /// No description provided for @contactPartyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get contactPartyHeading;
+
+  /// No description provided for @ownerContactLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner phone'**
+  String get ownerContactLabel;
+
+  /// No description provided for @renterContactLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Renter phone'**
+  String get renterContactLabel;
+
+  /// No description provided for @renterPhoneNotSharedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Renter has not shared their phone number yet.'**
+  String get renterPhoneNotSharedYet;
+
+  /// No description provided for @callAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get callAction;
+
+  /// No description provided for @whatsAppAction.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsAppAction;
+
+  /// No description provided for @launchDialerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open phone dialer.'**
+  String get launchDialerError;
+
+  /// No description provided for @renterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Renter'**
+  String get renterLabel;
+
+  /// No description provided for @ownerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get ownerLabel;
+
+  /// No description provided for @notifTitleBookingRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New booking request'**
+  String get notifTitleBookingRequest;
+
+  /// No description provided for @notifBodyBookingRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'{renter} requested {machine} ({ref}).'**
+  String notifBodyBookingRequest(String renter, String machine, String ref);
+
+  /// No description provided for @notifTitleBookingAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking accepted'**
+  String get notifTitleBookingAccepted;
+
+  /// No description provided for @notifBodyBookingAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner} accepted your booking for {machine} ({ref}).'**
+  String notifBodyBookingAccepted(String owner, String machine, String ref);
+
+  /// No description provided for @notifTitleBookingRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking rejected'**
+  String get notifTitleBookingRejected;
+
+  /// No description provided for @notifBodyBookingRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request for {machine} was declined: {reason}'**
+  String notifBodyBookingRejected(String machine, String reason);
+
+  /// No description provided for @notifTitleBookingCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled'**
+  String get notifTitleBookingCancelled;
+
+  /// No description provided for @notifBodyBookingCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking {ref} for {machine} was cancelled.'**
+  String notifBodyBookingCancelled(String ref, String machine);
+
+  /// No description provided for @notifTitleBookingStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental started'**
+  String get notifTitleBookingStarted;
+
+  /// No description provided for @notifBodyBookingStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental {ref} for {machine} is now ongoing.'**
+  String notifBodyBookingStarted(String ref, String machine);
+
+  /// No description provided for @notifTitleBookingReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm machine return'**
+  String get notifTitleBookingReturned;
+
+  /// No description provided for @notifBodyBookingReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner marked {machine} ({ref}) returned. Tap to confirm completion.'**
+  String notifBodyBookingReturned(String machine, String ref);
+
+  /// No description provided for @notifTitleBookingCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking completed'**
+  String get notifTitleBookingCompleted;
+
+  /// No description provided for @notifBodyBookingCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Renter confirmed return for {machine} ({ref}).'**
+  String notifBodyBookingCompleted(String machine, String ref);
+
+  /// No description provided for @reminderStartTomorrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental starts tomorrow'**
+  String get reminderStartTomorrowTitle;
+
+  /// No description provided for @reminderStartTomorrowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder: {machine} ({ref}) is scheduled for {date}.'**
+  String reminderStartTomorrowBody(String machine, String ref, String date);
+
+  /// No description provided for @markAllReadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllReadAction;
+
+  /// No description provided for @emptyNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get emptyNotificationsTitle;
+
+  /// No description provided for @emptyNotificationsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking updates and reminders will appear here.'**
+  String get emptyNotificationsMessage;
 }
 
 class _AppLocalizationsDelegate
