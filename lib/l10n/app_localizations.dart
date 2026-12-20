@@ -4663,13 +4663,53 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ٹریلر'**
   String get catTrailerUr;
+
+  /// No description provided for @seasonLandLeveling.
+  ///
+  /// In en, this message translates to:
+  /// **'Land leveling'**
   String get seasonLandLeveling;
+
+  /// No description provided for @seasonFodderCutting.
+  ///
+  /// In en, this message translates to:
+  /// **'Fodder cutting'**
   String get seasonFodderCutting;
+
+  /// No description provided for @seasonSoilPrep.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil prep'**
   String get seasonSoilPrep;
+
+  /// No description provided for @browseByCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse by category'**
   String get browseByCategoryTitle;
+
+  /// No description provided for @nearYouTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
   String get nearYouTitle;
+
+  /// No description provided for @seasonNowDotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
   String get seasonNowDotLabel;
+
+  /// No description provided for @requestMachineBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Need a specific machine?'**
   String get requestMachineBannerTitle;
+
+  /// No description provided for @requestMachineBannerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse all cities or filter by equipment type.'**
   String get requestMachineBannerSubtitle;
 }
 
