@@ -328,7 +328,23 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                       ],
 
                       // Machine & Status summary card
-                      AppCard(
+                      AccentEdge(
+                        tone: late
+                            ? AccentEdgeTone.alert
+                            : switch (booking.status) {
+                                BookingStatus.requested =>
+                                  AccentEdgeTone.featured,
+                                BookingStatus.accepted ||
+                                BookingStatus.ongoing =>
+                                  AccentEdgeTone.info,
+                                BookingStatus.returnedPending =>
+                                  AccentEdgeTone.alert,
+                                BookingStatus.completed =>
+                                  AccentEdgeTone.normal,
+                                BookingStatus.rejected ||
+                                BookingStatus.cancelled =>
+                                  AccentEdgeTone.neutral,
+                              },
                         onTap: booking.equipmentId.isNotEmpty
                             ? () => context.push(
                                 '/equipment/${booking.equipmentId}',
@@ -639,9 +655,8 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
       case BookingStatus.requested:
         if (isOwner) {
           return <Widget>[
-            AppButton.primary(
+            AccentButton(
               label: l10n.acceptAction,
-              isExpanded: true,
               isLoading: _isBusy,
               onPressed: () => _acceptByOwner(booking),
             ),
@@ -669,9 +684,8 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
       case BookingStatus.accepted:
         if (isOwner) {
           return <Widget>[
-            AppButton.primary(
+            AccentButton(
               label: l10n.startRentalAction,
-              isExpanded: true,
               isLoading: _isBusy,
               onPressed: () => _startByOwner(booking),
             ),
@@ -689,9 +703,8 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
       case BookingStatus.ongoing:
         if (isOwner) {
           return <Widget>[
-            AppButton.primary(
+            AccentButton(
               label: l10n.markReturnedAction,
-              isExpanded: true,
               isLoading: _isBusy,
               onPressed: () => _markReturnedByOwner(booking),
             ),
@@ -702,9 +715,8 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
       case BookingStatus.returnedPending:
         if (isRenter) {
           return <Widget>[
-            AppButton.primary(
+            AccentButton(
               label: l10n.confirmCompleteAction,
-              isExpanded: true,
               isLoading: _isBusy,
               onPressed: () => _completeByRenter(booking),
             ),
@@ -825,20 +837,35 @@ class _BookingVerticalTimeline extends StatelessWidget {
       ]);
     }
 
-    return Column(
-      children: List<Widget>.generate(steps.length, (i) {
-        final step = steps[i];
-        final isLast = i == steps.length - 1;
-        return _TimelineRow(
-          title: step.title,
-          timestamp: step.timestamp,
-          note: step.note,
-          reached: step.reached,
-          isNegative: step.isNegative,
-          showConnector: !isLast,
-        );
-      }),
-    );
+    final timelineSteps = <BookingTimelineStep>[];
+    final currentIndex = steps.lastIndexWhere((s) => s.reached);
+    for (var i = 0; i < steps.length; i++) {
+      final s = steps[i];
+      final BookingTimelineStepState state;
+      if (s.isNegative) {
+        state = BookingTimelineStepState.cancelled;
+      } else if (!s.reached) {
+        state = BookingTimelineStepState.upcoming;
+      } else if (i == currentIndex &&
+          booking.status != BookingStatus.completed) {
+        state = BookingTimelineStepState.current;
+      } else {
+        state = BookingTimelineStepState.completed;
+      }
+      final parts = <String>[
+        if (s.timestamp != null) AppFormatters.formatDate(s.timestamp!),
+        if (s.note != null && s.note!.trim().isNotEmpty) s.note!.trim(),
+      ];
+      timelineSteps.add(
+        BookingTimelineStep(
+          title: s.title,
+          state: state,
+          subtitle: parts.isEmpty ? null : parts.join(' · '),
+        ),
+      );
+    }
+
+    return BookingTimeline(steps: timelineSteps);
   }
 }
 

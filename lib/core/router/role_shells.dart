@@ -101,7 +101,15 @@ class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
     };
 
     return Scaffold(
-      body: activePage,
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 180),
+        switchInCurve: Curves.easeOut,
+        switchOutCurve: Curves.easeIn,
+        child: KeyedSubtree(
+          key: ValueKey<int>(_currentIndex),
+          child: activePage,
+        ),
+      ),
       bottomNavigationBar: AppBottomNavBar(
         currentIndex: _currentIndex,
         onTap: (index) {
@@ -239,7 +247,15 @@ class _RenterShellScreenState extends ConsumerState<RenterShellScreen> {
     };
 
     return Scaffold(
-      body: activePage,
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 180),
+        switchInCurve: Curves.easeOut,
+        switchOutCurve: Curves.easeIn,
+        child: KeyedSubtree(
+          key: ValueKey<int>(_currentIndex),
+          child: activePage,
+        ),
+      ),
       bottomNavigationBar: AppBottomNavBar(
         currentIndex: _currentIndex,
         onTap: (index) {

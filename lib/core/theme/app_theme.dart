@@ -83,17 +83,48 @@ abstract final class AppTheme {
       appBarTheme: AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: colors.surface,
+        backgroundColor: colors.background,
         foregroundColor: colors.textPrimary,
         surfaceTintColor: colors.transparent,
         centerTitle: false,
-        titleTextStyle: textTheme.titleLarge,
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          fontWeight: FontWeight.w800,
+        ),
         shape: Border(
           bottom: BorderSide(
-            color: colors.border,
-            width: sizes.borderWidth,
+            color: colors.accent,
+            width: sizes.underlineHeight,
           ),
         ),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: colors.surface,
+        selectedColor: colors.chipSelectedBg,
+        secondarySelectedColor: colors.chipSelectedBg,
+        disabledColor: colors.disabledBackground,
+        labelStyle: textTheme.labelMedium?.copyWith(
+          color: colors.textPrimary,
+        ),
+        secondaryLabelStyle: textTheme.labelMedium?.copyWith(
+          color: colors.chipSelectedFg,
+        ),
+        padding: EdgeInsetsDirectional.symmetric(
+          horizontal: spacing.md,
+          vertical: spacing.xs,
+        ),
+        shape: StadiumBorder(
+          side: BorderSide(color: colors.border, width: sizes.borderWidth),
+        ),
+        showCheckmark: false,
       ),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -126,7 +157,7 @@ abstract final class AppTheme {
           ),
           textStyle: textTheme.labelLarge,
           shape: RoundedRectangleBorder(
-            borderRadius: sizes.cardBorderRadius,
+            borderRadius: sizes.buttonBorderRadius,
           ),
         ),
       ),
@@ -143,11 +174,11 @@ abstract final class AppTheme {
           ),
           textStyle: textTheme.labelLarge,
           side: BorderSide(
-            color: colors.border,
-            width: sizes.borderWidth,
+            color: colors.accent,
+            width: sizes.focusedBorderWidth,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: sizes.cardBorderRadius,
+            borderRadius: sizes.buttonBorderRadius,
           ),
         ),
       ),
@@ -162,7 +193,7 @@ abstract final class AppTheme {
           ),
           textStyle: textTheme.labelLarge,
           shape: RoundedRectangleBorder(
-            borderRadius: sizes.cardBorderRadius,
+            borderRadius: sizes.buttonBorderRadius,
           ),
         ),
       ),
@@ -176,35 +207,35 @@ abstract final class AppTheme {
           vertical: spacing.md,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: sizes.cardBorderRadius,
+          borderRadius: sizes.inputBorderRadius,
           borderSide: BorderSide(
             color: colors.border,
             width: sizes.borderWidth,
           ),
         ),
         disabledBorder: OutlineInputBorder(
-          borderRadius: sizes.cardBorderRadius,
+          borderRadius: sizes.inputBorderRadius,
           borderSide: BorderSide(
             color: colors.borderSubtle,
             width: sizes.borderWidth,
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: sizes.cardBorderRadius,
+          borderRadius: sizes.inputBorderRadius,
           borderSide: BorderSide(
             color: colors.borderFocused,
             width: sizes.focusedBorderWidth,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: sizes.cardBorderRadius,
+          borderRadius: sizes.inputBorderRadius,
           borderSide: BorderSide(
             color: colors.error,
             width: sizes.borderWidth,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: sizes.cardBorderRadius,
+          borderRadius: sizes.inputBorderRadius,
           borderSide: BorderSide(
             color: colors.error,
             width: sizes.focusedBorderWidth,

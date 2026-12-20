@@ -4,6 +4,7 @@ import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
 import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
@@ -72,98 +73,115 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     final hasError =
         authAsync.hasError || userDocAsync.hasError || _hasEnsureError;
 
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsetsDirectional.all(spacing.xl),
-          child: Column(
-            children: <Widget>[
-              const OfflineBanner(),
-              Expanded(
-                child: hasError
-                    ? Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          ErrorState(
-                            title: l10n.splashErrorTitle,
-                            message: l10n.splashErrorMessage,
-                            onRetry: _retry,
-                          ),
-                          if (firebaseUser != null) ...<Widget>[
-                            SizedBox(height: spacing.md),
-                            AppButton.text(
-                              label: l10n.logoutAction,
-                              icon: Icons.logout_rounded,
-                              onPressed: () {
-                                ref.read(authRepositoryProvider).signOut();
-                              },
-                            ),
-                          ],
-                        ],
-                      )
-                    : Align(
-                        alignment: AlignmentDirectional.center,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: colors.primaryContainer,
-                                borderRadius: sizes.cardBorderRadius,
-                                border: Border.all(
-                                  color: colors.border,
-                                  width: sizes.borderWidth,
-                                ),
-                              ),
-                              child: SizedBox(
-                                width: sizes.avatarLg,
-                                height: sizes.avatarLg,
-                                child: Align(
-                                  alignment: AlignmentDirectional.center,
-                                  child: Icon(
-                                    Icons.agriculture_outlined,
-                                    size: sizes.iconXl,
-                                    color: colors.onPrimaryContainer,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: spacing.lg),
-                            Text(
-                              l10n.appName,
-                              textAlign: TextAlign.center,
-                              style: textStyles.displayMedium?.copyWith(
-                                color: colors.primary,
-                              ),
-                            ),
-                            SizedBox(height: spacing.sm),
-                            Text(
-                              l10n.splashTagline,
-                              textAlign: TextAlign.center,
-                              style: textStyles.bodyMedium?.copyWith(
-                                color: colors.textMuted,
-                              ),
-                            ),
-                            SizedBox(height: spacing.xxl),
-                            Semantics(
-                              label: l10n.loading,
-                              child: SizedBox(
-                                width: sizes.progressSize,
-                                height: sizes.progressSize,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: sizes.progressStroke,
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                    colors.primary,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: hasError ? colors.background : colors.brandGreen,
+        body: Stack(
+          children: <Widget>[
+            if (!hasError)
+              const Positioned.fill(
+                child: FurrowPattern(
+                  tone: FurrowTone.green,
+                  lineCount: 8,
+                  opacity: 0.16,
+                ),
               ),
-            ],
-          ),
+            SafeArea(
+              child: Padding(
+                padding: EdgeInsetsDirectional.all(spacing.xl),
+                child: Column(
+                  children: <Widget>[
+                    const OfflineBanner(),
+                    Expanded(
+                      child: hasError
+                          ? Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                ErrorState(
+                                  title: l10n.splashErrorTitle,
+                                  message: l10n.splashErrorMessage,
+                                  onRetry: _retry,
+                                ),
+                                if (firebaseUser != null) ...<Widget>[
+                                  SizedBox(height: spacing.md),
+                                  AppButton.text(
+                                    label: l10n.logoutAction,
+                                    icon: Icons.logout_rounded,
+                                    onPressed: () {
+                                      ref.read(authRepositoryProvider).signOut();
+                                    },
+                                  ),
+                                ],
+                              ],
+                            )
+                          : Align(
+                              alignment: AlignmentDirectional.center,
+                              child: EntranceMotion(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: <Widget>[
+                                    FurrowWheelIllustration(
+                                      size: 116,
+                                      wheelColor: colors.onBrandGreen,
+                                      accentColor: colors.accent,
+                                      furrowColor: colors.accent.withValues(
+                                        alpha: 0.45,
+                                      ),
+                                    ),
+                                    SizedBox(height: spacing.lg),
+                                    Text(
+                                      l10n.appName,
+                                      textAlign: TextAlign.center,
+                                      style: textStyles.displayLarge?.copyWith(
+                                        color: colors.onBrandGreen,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                    SizedBox(height: spacing.xs),
+                                    DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        color: colors.accent,
+                                        borderRadius: sizes.pillBorderRadius,
+                                      ),
+                                      child: SizedBox(
+                                        width: sizes.underlineWidth + spacing.md,
+                                        height: sizes.underlineHeight + 1,
+                                      ),
+                                    ),
+                                    SizedBox(height: spacing.md),
+                                    Text(
+                                      l10n.splashTagline,
+                                      textAlign: TextAlign.center,
+                                      style: textStyles.bodyMedium?.copyWith(
+                                        color: colors.heroTextMuted,
+                                      ),
+                                    ),
+                                    SizedBox(height: spacing.xxl),
+                                    Semantics(
+                                      label: l10n.loading,
+                                      child: SizedBox(
+                                        width: sizes.progressSize,
+                                        height: sizes.progressSize,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: sizes.progressStroke,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                            colors.accent,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -7,6 +7,9 @@ import 'dart:ui';
 abstract final class AppPalette {
   // Core brand colors (AGENTS.md)
   static const Color fieldGreen = Color(0xFF1F3D2B);
+  static const Color fieldGreenDeep = Color(0xFF13291C);
+  static const Color fieldGreenDarker = Color(0xFF0C1D13);
+  static const Color fieldGreenLight = Color(0xFF335E44);
   static const Color harvestOchre = Color(0xFFE0A22E);
   static const Color paper = Color(0xFFF6F3EC);
   static const Color bone = Color(0xFFFFFFFF);
@@ -15,6 +18,14 @@ abstract final class AppPalette {
   static const Color sprout = Color(0xFF3E8E4E);
   static const Color rust = Color(0xFFB4532A);
   static const Color irrigationBlue = Color(0xFF2F6F8F);
+  static const Color heroMutedLight = Color(0xFFD4E0D8);
+  static const Color photoScrim = Color(0xA617201A);
+
+  // Dark hero tonal stops
+  static const Color darkHeroStart = Color(0xFF183022);
+  static const Color darkHeroEnd = Color(0xFF0E1D14);
+  static const Color darkAdminHeroStart = Color(0xFF112419);
+  static const Color darkAdminHeroEnd = Color(0xFF0A140E);
 
   // Light theme supporting tokens (derived from brand palette)
   static const Color lightSurfaceSubtle = Color(0xFFECE7DC);

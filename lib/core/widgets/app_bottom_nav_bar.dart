@@ -90,7 +90,7 @@ class AppBottomNavBar extends StatelessWidget {
                             DecoratedBox(
                               decoration: BoxDecoration(
                                 color: isSelected
-                                    ? colors.primaryContainer
+                                    ? colors.navSelectedPill
                                     : colors.transparent,
                                 borderRadius: sizes.pillBorderRadius,
                               ),

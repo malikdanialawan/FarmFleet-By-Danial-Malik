@@ -18,7 +18,9 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final spacing = context.spacing;
+    final sizes = context.sizes;
     final textStyles = context.textStyles;
 
     return Row(
@@ -29,7 +31,23 @@ class SectionHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Text(title, style: textStyles.titleLarge),
+              Text(
+                title,
+                style: textStyles.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              SizedBox(height: spacing.xs),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.accent,
+                  borderRadius: sizes.pillBorderRadius,
+                ),
+                child: SizedBox(
+                  width: sizes.underlineWidth,
+                  height: sizes.underlineHeight,
+                ),
+              ),
               if (subtitle != null && subtitle!.isNotEmpty) ...<Widget>[
                 SizedBox(height: spacing.xs),
                 Text(subtitle!, style: textStyles.bodySmall),

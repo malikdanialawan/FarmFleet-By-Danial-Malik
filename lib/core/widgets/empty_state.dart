@@ -1,5 +1,6 @@
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:farmfleet/core/widgets/app_button.dart';
+import 'package:farmfleet/core/widgets/furrow_pattern.dart';
 import 'package:flutter/material.dart';
 
 class EmptyState extends StatelessWidget {
@@ -22,7 +23,6 @@ class EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final spacing = context.spacing;
-    final sizes = context.sizes;
     final textStyles = context.textStyles;
 
     return Align(
@@ -32,29 +32,8 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.surfaceSubtle,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: colors.border,
-                  width: sizes.borderWidth,
-                ),
-              ),
-              child: SizedBox(
-                width: sizes.avatarLg,
-                height: sizes.avatarLg,
-                child: Align(
-                  alignment: AlignmentDirectional.center,
-                  child: Icon(
-                    icon,
-                    size: sizes.iconXl,
-                    color: colors.textMuted,
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(height: spacing.lg),
+            const FurrowWheelIllustration(size: 108),
+            SizedBox(height: spacing.md),
             if (title != null && title!.isNotEmpty) ...<Widget>[
               Text(
                 title!,
@@ -70,8 +49,9 @@ class EmptyState extends StatelessWidget {
             ),
             if (actionLabel != null && onAction != null) ...<Widget>[
               SizedBox(height: spacing.xl),
-              AppButton.primary(
+              AccentButton(
                 label: actionLabel!,
+                isExpanded: false,
                 onPressed: onAction,
               ),
             ],

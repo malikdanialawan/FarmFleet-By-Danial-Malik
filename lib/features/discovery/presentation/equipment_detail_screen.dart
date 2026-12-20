@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:farmfleet/core/config/cities.dart';
 import 'package:farmfleet/core/data/data_providers.dart';
@@ -46,6 +47,7 @@ class _EquipmentDetailScreenState extends ConsumerState<EquipmentDetailScreen> {
   bool _isLoadingReviews = false;
   bool _hasReviewsError = false;
   List<Review> _reviews = const <Review>[];
+  int _galleryIndex = 0;
 
   @override
   void initState() {
@@ -324,33 +326,46 @@ class _EquipmentDetailScreenState extends ConsumerState<EquipmentDetailScreen> {
         eq.status == EquipmentStatus.active &&
         eq.isAvailable;
 
+    final showFullBleed = !_isLoading && !_isUnavailable && !_hasError && eq != null;
+
+    Widget buildCircleAction({
+      required IconData icon,
+      required String tooltip,
+      required VoidCallback onPressed,
+    }) {
+      return Material(
+        color: colors.surface,
+        shape: CircleBorder(
+          side: BorderSide(color: colors.border, width: sizes.borderWidth),
+        ),
+        child: IconButton(
+          tooltip: tooltip,
+          onPressed: onPressed,
+          constraints: BoxConstraints(
+            minWidth: sizes.minTapTarget,
+            minHeight: sizes.minTapTarget,
+          ),
+          icon: Icon(icon, size: sizes.iconMd, color: colors.textPrimary),
+        ),
+      );
+    }
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text(eq?.title ?? l10n.viewDetails),
-        actions: <Widget>[
-          if (eq != null && !_isUnavailable) ...<Widget>[
-            IconButton(
-              tooltip: l10n.shareListingAction,
-              onPressed: () => _handleShare(eq),
-              icon: const Icon(Icons.share_outlined),
+      appBar: showFullBleed
+          ? null
+          : AppBar(
+              title: Text(eq?.title ?? l10n.viewDetails),
             ),
-            if (!isOwnMachine && currentUid != null)
-              IconButton(
-                tooltip: l10n.reportListingAction,
-                onPressed: () => _showReportSheet(eq, currentUid),
-                icon: const Icon(Icons.flag_outlined),
-              ),
-          ],
-        ],
-      ),
-      body: SafeArea(
-        child: _isLoading
-            ? SingleChildScrollView(
+      body: _isLoading
+          ? SafeArea(
+              child: SingleChildScrollView(
                 padding: EdgeInsetsDirectional.all(spacing.lg),
                 child: const SkeletonLoader(itemCount: 2),
-              )
-            : _isUnavailable
-            ? EmptyState(
+              ),
+            )
+          : _isUnavailable
+          ? SafeArea(
+              child: EmptyState(
                 icon: Icons.inventory_2_outlined,
                 title: l10n.listingUnavailableTitle,
                 message: l10n.listingUnavailableMessage,
@@ -362,79 +377,230 @@ class _EquipmentDetailScreenState extends ConsumerState<EquipmentDetailScreen> {
                     context.go('/renter');
                   }
                 },
-              )
-            : _hasError || eq == null
-            ? ErrorState(
+              ),
+            )
+          : _hasError || eq == null
+          ? SafeArea(
+              child: ErrorState(
                 message: l10n.errorLoadMachines,
                 onRetry: _loadDetail,
-              )
-            : SingleChildScrollView(
-                padding: EdgeInsetsDirectional.all(spacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    const OfflineBanner(),
-                    EquipmentDetailView(
-                      equipment: eq,
-                      categories: categories,
-                      owner: _owner,
-                      onOwnerTap: eq.ownerId.isNotEmpty
-                          ? () => context.push('/owners/${eq.ownerId}')
-                          : null,
-                    ),
-                    SizedBox(height: spacing.lg),
-
-                    // Reviews loaded on tap (latest 10)
-                    AppCard(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          Text(
-                            l10n.reviewsHeading,
-                            style: textStyles.titleMedium,
-                          ),
-                          SizedBox(height: spacing.md),
-                          if (!_reviewsRequested)
-                            AppButton.secondary(
-                              label: l10n.loadReviewsAction,
-                              icon: Icons.reviews_outlined,
-                              onPressed: _loadReviewsOnTap,
-                            )
-                          else if (_isLoadingReviews)
-                            const SkeletonLoader(itemCount: 1)
-                          else if (_hasReviewsError)
-                            ErrorState(
-                              message: l10n.actionFailedError,
-                              onRetry: _loadReviewsOnTap,
-                            )
-                          else if (_reviews.isEmpty)
-                            Text(
-                              l10n.noReviewsYet,
-                              style: textStyles.bodyMedium?.copyWith(
+              ),
+            )
+          : SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  // Full-bleed gallery with page dots & circular Bone buttons
+                  SizedBox(
+                    height: 300,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: <Widget>[
+                        if (eq.photos.isEmpty)
+                          ColoredBox(
+                            color: colors.surfaceSubtle,
+                            child: Align(
+                              alignment: AlignmentDirectional.center,
+                              child: Icon(
+                                EquipmentCategoryHelper.iconForCategory(
+                                  eq.category,
+                                ),
+                                size: sizes.avatarLg,
                                 color: colors.textMuted,
                               ),
-                            )
-                          else
-                            Column(
-                              children: _reviews
-                                  .map(
-                                    (rev) => Padding(
-                                      padding: EdgeInsetsDirectional.only(
-                                        bottom: spacing.md,
-                                      ),
-                                      child: _ReviewItemTile(review: rev),
-                                    ),
-                                  )
-                                  .toList(growable: false),
                             ),
-                        ],
+                          )
+                        else
+                          PageView.builder(
+                            itemCount: eq.photos.length,
+                            onPageChanged: (idx) {
+                              setState(() => _galleryIndex = idx);
+                            },
+                            itemBuilder: (context, index) {
+                              return CachedNetworkImage(
+                                imageUrl: eq.photos[index],
+                                fit: BoxFit.cover,
+                                placeholder: (_, _) =>
+                                    ColoredBox(color: colors.skeletonBase),
+                                errorWidget: (_, _, _) => ColoredBox(
+                                  color: colors.surfaceSubtle,
+                                  child: Icon(
+                                    Icons.broken_image_outlined,
+                                    size: sizes.iconXl,
+                                    color: colors.textMuted,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        PositionedDirectional(
+                          top: MediaQuery.paddingOf(context).top + spacing.sm,
+                          start: spacing.md,
+                          end: spacing.md,
+                          child: Row(
+                            children: <Widget>[
+                              buildCircleAction(
+                                icon: Icons.arrow_back_rounded,
+                                tooltip: l10n.backAction,
+                                onPressed: () {
+                                  if (context.canPop()) {
+                                    context.pop();
+                                  } else {
+                                    context.go('/renter');
+                                  }
+                                },
+                              ),
+                              const Spacer(),
+                              buildCircleAction(
+                                icon: Icons.share_outlined,
+                                tooltip: l10n.shareListingAction,
+                                onPressed: () => _handleShare(eq),
+                              ),
+                              if (!isOwnMachine && currentUid != null) ...<Widget>[
+                                SizedBox(width: spacing.sm),
+                                buildCircleAction(
+                                  icon: Icons.flag_outlined,
+                                  tooltip: l10n.reportListingAction,
+                                  onPressed: () =>
+                                      _showReportSheet(eq, currentUid),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                        if (eq.photos.length > 1)
+                          PositionedDirectional(
+                            bottom: spacing.xl + spacing.sm,
+                            start: 0,
+                            end: 0,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: List<Widget>.generate(
+                                eq.photos.length,
+                                (index) {
+                                  final active = index ==
+                                      _galleryIndex.clamp(
+                                        0,
+                                        eq.photos.length - 1,
+                                      );
+                                  return Padding(
+                                    padding: EdgeInsetsDirectional.symmetric(
+                                      horizontal: spacing.xs / 2,
+                                    ),
+                                    child: AnimatedContainer(
+                                      duration: const Duration(
+                                        milliseconds: 200,
+                                      ),
+                                      width: active ? spacing.lg : spacing.sm,
+                                      height: spacing.sm,
+                                      decoration: BoxDecoration(
+                                        color: active
+                                            ? colors.accent
+                                            : colors.surface.withValues(
+                                                alpha: 0.75,
+                                              ),
+                                        borderRadius: sizes.pillBorderRadius,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  // Content sheet overlapping gallery with 24px top radius
+                  Transform.translate(
+                    offset: const Offset(0, -24),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: colors.background,
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(sizes.sheetTopRadius),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          spacing.lg,
+                          spacing.xl,
+                          spacing.lg,
+                          spacing.lg,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            const OfflineBanner(),
+                            EquipmentDetailView(
+                              equipment: eq,
+                              categories: categories,
+                              owner: _owner,
+                              showGallery: false,
+                              onOwnerTap: eq.ownerId.isNotEmpty
+                                  ? () =>
+                                      context.push('/owners/${eq.ownerId}')
+                                  : null,
+                            ),
+                            SizedBox(height: spacing.lg),
+
+                            // Reviews loaded on tap (latest 10)
+                            AppCard(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: <Widget>[
+                                  Text(
+                                    l10n.reviewsHeading,
+                                    style: textStyles.titleMedium,
+                                  ),
+                                  SizedBox(height: spacing.md),
+                                  if (!_reviewsRequested)
+                                    AppButton.secondary(
+                                      label: l10n.loadReviewsAction,
+                                      icon: Icons.reviews_outlined,
+                                      onPressed: _loadReviewsOnTap,
+                                    )
+                                  else if (_isLoadingReviews)
+                                    const SkeletonLoader(itemCount: 1)
+                                  else if (_hasReviewsError)
+                                    ErrorState(
+                                      message: l10n.actionFailedError,
+                                      onRetry: _loadReviewsOnTap,
+                                    )
+                                  else if (_reviews.isEmpty)
+                                    Text(
+                                      l10n.noReviewsYet,
+                                      style: textStyles.bodyMedium?.copyWith(
+                                        color: colors.textMuted,
+                                      ),
+                                    )
+                                  else
+                                    Column(
+                                      children: _reviews
+                                          .map(
+                                            (rev) => Padding(
+                                              padding:
+                                                  EdgeInsetsDirectional.only(
+                                                bottom: spacing.md,
+                                              ),
+                                              child: _ReviewItemTile(
+                                                review: rev,
+                                              ),
+                                            ),
+                                          )
+                                          .toList(growable: false),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: spacing.lg),
+                          ],
+                        ),
                       ),
                     ),
-                    SizedBox(height: spacing.xxl),
-                  ],
-                ),
+                  ),
+                ],
               ),
-      ),
+            ),
       bottomNavigationBar: (eq != null && !isOwnMachine && !_isUnavailable)
           ? DecoratedBox(
               decoration: BoxDecoration(
@@ -462,7 +628,7 @@ class _EquipmentDetailScreenState extends ConsumerState<EquipmentDetailScreen> {
                               unitLabel: l10n.perDay,
                               style: textStyles.titleLarge?.copyWith(
                                 color: colors.primary,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
                           ],
@@ -470,7 +636,7 @@ class _EquipmentDetailScreenState extends ConsumerState<EquipmentDetailScreen> {
                       ),
                       SizedBox(width: spacing.md),
                       Expanded(
-                        child: AppButton.primary(
+                        child: AccentButton(
                           label: canBook
                               ? l10n.requestBookingAction
                               : l10n.machineCurrentlyUnavailable,

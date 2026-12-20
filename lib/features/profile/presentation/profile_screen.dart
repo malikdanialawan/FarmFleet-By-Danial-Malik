@@ -78,312 +78,383 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final isOwnerShell = widget.shellMode == ActiveAppMode.owner;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.navProfile),
-        actions: <Widget>[
-          IconButton(
-            tooltip: l10n.settingsTitle,
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => context.push('/settings'),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: userAsync.when(
-          loading: () => SingleChildScrollView(
+      body: userAsync.when(
+        loading: () => SafeArea(
+          child: SingleChildScrollView(
             padding: EdgeInsetsDirectional.all(spacing.lg),
             child: const SkeletonLoader(itemCount: 2),
           ),
-          error: (_, _) => ErrorState(
+        ),
+        error: (_, _) => SafeArea(
+          child: ErrorState(
             message: l10n.splashErrorMessage,
             onRetry: () => ref.invalidate(currentUserDocProvider),
           ),
-          data: (appUser) {
-            final cityDisplay = appUser == null
-                ? ''
-                : (findSupportedCity(appUser.city)?.localizedName(locale) ??
-                      appUser.city);
+        ),
+        data: (appUser) {
+          final cityDisplay = appUser == null
+              ? ''
+              : (findSupportedCity(appUser.city)?.localizedName(locale) ??
+                    appUser.city);
+          final ratingStr = appUser?.formatRating(newLabel: l10n.ratingNew) ??
+              l10n.ratingNew;
+          final completedCount = appUser?.completedRentals ?? 0;
 
-            return SingleChildScrollView(
-              padding: EdgeInsetsDirectional.all(spacing.lg),
-              child: Align(
-                alignment: AlignmentDirectional.topCenter,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 640),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      if (isOffline) ...<Widget>[
-                        const OfflineBanner(),
-                        SizedBox(height: spacing.md),
-                      ],
+          return SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                // HeroHeader with avatar overlapping bottom edge
+                Stack(
+                  clipBehavior: Clip.none,
+                  alignment: AlignmentDirectional.bottomCenter,
+                  children: <Widget>[
+                    HeroHeader(
+                      title: l10n.navProfile,
+                      bottomPadding: sizes.avatarLg / 2 + spacing.lg,
+                      trailing: IconButton(
+                        tooltip: l10n.settingsTitle,
+                        icon: Icon(
+                          Icons.settings_outlined,
+                          color: colors.heroText,
+                        ),
+                        onPressed: () => context.push('/settings'),
+                      ),
+                    ),
+                    Positioned(
+                      bottom: -(sizes.avatarLg / 2),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: colors.surface,
+                          border: Border.all(
+                            color: colors.accent,
+                            width: 3,
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(3),
+                          child: AppAvatar(
+                            name: appUser?.name ?? '',
+                            imageUrl: appUser?.photoUrl,
+                            size: sizes.avatarLg,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: sizes.avatarLg / 2 + spacing.md),
 
-                      // Profile header card
-                      AppCard(
-                        child: Row(
-                          children: <Widget>[
-                            AppAvatar(
-                              name: appUser?.name ?? '',
-                              imageUrl: appUser?.photoUrl,
-                              size: sizes.avatarLg,
+                // Name, city, badges
+                Padding(
+                  padding: EdgeInsetsDirectional.symmetric(
+                    horizontal: spacing.lg,
+                  ),
+                  child: Align(
+                    alignment: AlignmentDirectional.topCenter,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 640),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          if (isOffline) ...<Widget>[
+                            const OfflineBanner(),
+                            SizedBox(height: spacing.md),
+                          ],
+                          Text(
+                            appUser?.name.trim() ?? '',
+                            textAlign: TextAlign.center,
+                            style: textStyles.headlineSmall,
+                          ),
+                          if (cityDisplay.trim().isNotEmpty) ...<Widget>[
+                            SizedBox(height: spacing.xs),
+                            Text(
+                              cityDisplay,
+                              textAlign: TextAlign.center,
+                              style: textStyles.bodyMedium?.copyWith(
+                                color: colors.textMuted,
+                              ),
                             ),
-                            SizedBox(width: spacing.lg),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Wrap(
-                                    spacing: spacing.xs,
-                                    runSpacing: spacing.xs,
-                                    crossAxisAlignment:
-                                        WrapCrossAlignment.center,
-                                    children: <Widget>[
-                                      StatusPill(
-                                        label: isOwnerShell
-                                            ? l10n.currentModeOwner
-                                            : l10n.currentModeRenter,
-                                        variant: isOwnerShell
-                                            ? StatusPillVariant.ochre
-                                            : StatusPillVariant.info,
-                                      ),
-                                      if (appUser?.verified == true)
-                                        const BadgePill(
-                                          type: BadgePillType.verified,
+                          ],
+                          SizedBox(height: spacing.sm),
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: spacing.xs,
+                            runSpacing: spacing.xs,
+                            children: <Widget>[
+                              StatusPill(
+                                label: isOwnerShell
+                                    ? l10n.currentModeOwner
+                                    : l10n.currentModeRenter,
+                                variant: isOwnerShell
+                                    ? StatusPillVariant.ochre
+                                    : StatusPillVariant.info,
+                              ),
+                              if (appUser?.verified == true)
+                                const BadgePill(
+                                  type: BadgePillType.verified,
+                                ),
+                              if (effectivePlan == UserPlan.pro)
+                                const BadgePill(type: BadgePillType.pro)
+                              else if (effectivePlan == UserPlan.plus)
+                                const BadgePill(type: BadgePillType.plus),
+                            ],
+                          ),
+                          SizedBox(height: spacing.lg),
+
+                          // Stat row
+                          Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: StatTile(
+                                  value: '$completedCount',
+                                  label: l10n.dashCompleted,
+                                  icon: Icons.check_circle_outline_rounded,
+                                ),
+                              ),
+                              SizedBox(width: spacing.sm),
+                              Expanded(
+                                child: StatTile(
+                                  value: ratingStr,
+                                  label: l10n.sortRating,
+                                  icon: Icons.star_outline_rounded,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: spacing.xl),
+
+                          SectionHeader(title: l10n.profileSectionAccount),
+                          SizedBox(height: spacing.sm),
+
+                          // Mode switch card
+                          AccentEdge(
+                            tone: AccentEdgeTone.featured,
+                            backgroundColor: colors.primaryContainer,
+                            borderColor: colors.primary,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                Row(
+                                  children: <Widget>[
+                                    Icon(
+                                      isOwnerShell
+                                          ? Icons.search_rounded
+                                          : Icons.agriculture_rounded,
+                                      size: sizes.iconLg,
+                                      color: colors.onPrimaryContainer,
+                                    ),
+                                    SizedBox(width: spacing.sm),
+                                    Expanded(
+                                      child: Text(
+                                        isOwnerShell
+                                            ? l10n.switchToRenterMode
+                                            : l10n.switchToOwnerMode,
+                                        style: textStyles.titleMedium?.copyWith(
+                                          color: colors.onPrimaryContainer,
                                         ),
-                                    ],
-                                  ),
-                                  SizedBox(height: spacing.xs),
-                                  Text(
-                                    appUser?.name.trim() ?? '',
-                                    style: textStyles.titleLarge,
-                                  ),
-                                  if (cityDisplay.trim().isNotEmpty) ...<Widget>[
-                                    SizedBox(height: spacing.xs),
-                                    Text(
-                                      cityDisplay,
-                                      style: textStyles.bodyMedium?.copyWith(
-                                        color: colors.textMuted,
                                       ),
                                     ),
                                   ],
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: spacing.xl),
-
-                      SectionHeader(title: l10n.profileSectionAccount),
-                      SizedBox(height: spacing.sm),
-
-                      // Mode switch card (Requirement 3)
-                      AppCard(
-                        backgroundColor: colors.primaryContainer,
-                        borderColor: colors.primary,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            Row(
-                              children: <Widget>[
-                                Icon(
-                                  isOwnerShell
-                                      ? Icons.search_rounded
-                                      : Icons.agriculture_rounded,
-                                  size: sizes.iconLg,
-                                  color: colors.onPrimaryContainer,
-                                ),
-                                SizedBox(width: spacing.sm),
-                                Expanded(
-                                  child: Text(
-                                    isOwnerShell
-                                        ? l10n.switchToRenterMode
-                                        : l10n.switchToOwnerMode,
-                                    style: textStyles.titleMedium?.copyWith(
-                                      color: colors.onPrimaryContainer,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: spacing.xs),
-                            Text(
-                              isOwnerShell
-                                  ? l10n.renterModeSubtitle
-                                  : l10n.ownerModeSubtitle,
-                              style: textStyles.bodyMedium?.copyWith(
-                                color: colors.textPrimary,
-                              ),
-                            ),
-                            SizedBox(height: spacing.md),
-                            AppButton.primary(
-                              label: isOwnerShell
-                                  ? l10n.switchToRenterMode
-                                  : l10n.switchToOwnerMode,
-                              icon: Icons.swap_horiz_rounded,
-                              isExpanded: true,
-                              onPressed: _handleSwitchMode,
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: spacing.md),
-
-                      // Subscription plan summary card
-                      AppCard(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: <Widget>[
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Text(
-                                  l10n.currentPlanLabel,
-                                  style: textStyles.bodySmall?.copyWith(
-                                    color: colors.textMuted,
-                                  ),
                                 ),
                                 SizedBox(height: spacing.xs),
-                                if (effectivePlan == UserPlan.pro)
-                                  const BadgePill(type: BadgePillType.pro)
-                                else if (effectivePlan == UserPlan.plus)
-                                  const BadgePill(type: BadgePillType.plus)
-                                else
-                                  StatusPill(
-                                    label: l10n.planFree,
-                                    variant: StatusPillVariant.neutral,
+                                Text(
+                                  isOwnerShell
+                                      ? l10n.renterModeSubtitle
+                                      : l10n.ownerModeSubtitle,
+                                  style: textStyles.bodyMedium?.copyWith(
+                                    color: colors.textPrimary,
                                   ),
-                                if (effectivePlan != UserPlan.free && userAsync.value?.planExpiry != null) ...<Widget>[SizedBox(height: spacing.xs), StatusPill(label: l10n.planActiveUntil(AppFormatters.formatDate(userAsync.value!.planExpiry!)), variant: planExpiresSoon(userAsync.value!.planExpiry) ? StatusPillVariant.warning : StatusPillVariant.success)],
+                                ),
+                                SizedBox(height: spacing.md),
+                                AccentButton(
+                                  label: isOwnerShell
+                                      ? l10n.switchToRenterMode
+                                      : l10n.switchToOwnerMode,
+                                  icon: Icons.swap_horiz_rounded,
+                                  onPressed: _handleSwitchMode,
+                                ),
                               ],
                             ),
-                            AppButton.secondary(
-                              label: l10n.managePlanAction,
-                              onPressed: () => context.push(widget.plansRoute),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: spacing.xl),
+                          ),
+                          SizedBox(height: spacing.md),
 
-                      SectionHeader(title: l10n.profileSectionPreferences),
-                      SizedBox(height: spacing.sm),
+                          // Plan ActionTile
+                          ActionTile(
+                            icon: Icons.workspace_premium_outlined,
+                            title: l10n.currentPlanLabel,
+                            subtitle: effectivePlan == UserPlan.pro
+                                ? l10n.badgePro
+                                : effectivePlan == UserPlan.plus
+                                    ? l10n.badgePlus
+                                    : l10n.planFree,
+                            trailing: (effectivePlan != UserPlan.free &&
+                                    userAsync.value?.planExpiry != null)
+                                ? StatusPill(
+                                    label: l10n.planActiveUntil(
+                                      AppFormatters.formatDate(
+                                        userAsync.value!.planExpiry!,
+                                      ),
+                                    ),
+                                    variant: planExpiresSoon(
+                                      userAsync.value!.planExpiry,
+                                    )
+                                        ? StatusPillVariant.warning
+                                        : StatusPillVariant.success,
+                                  )
+                                : null,
+                            onTap: () => context.push(widget.plansRoute),
+                          ),
+                          SizedBox(height: spacing.xl),
 
-                      // Language & Theme controls
-                      AppCard(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            Text(
-                              l10n.language,
-                              style: textStyles.titleSmall,
-                            ),
-                            SizedBox(height: spacing.sm),
-                            Row(
+                          SectionHeader(title: l10n.profileSectionPreferences),
+                          SizedBox(height: spacing.sm),
+
+                          // Language & Theme controls
+                          AppCard(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: <Widget>[
-                                Expanded(
-                                  child: locale.languageCode == 'en'
-                                      ? AppButton.primary(
-                                          label: l10n.languageCardEnglish,
-                                          onPressed: () {},
-                                        )
-                                      : AppButton.secondary(
-                                          label: l10n.languageCardEnglish,
-                                          onPressed: () {
-                                            ref
-                                                .read(localeProvider.notifier)
-                                                .setLocale(const Locale('en'));
-                                          },
-                                        ),
+                                Text(
+                                  l10n.language,
+                                  style: textStyles.titleSmall,
                                 ),
-                                SizedBox(width: spacing.sm),
-                                Expanded(
-                                  child: locale.languageCode == 'ur'
-                                      ? AppButton.primary(
-                                          label: l10n.languageCardUrdu,
-                                          onPressed: () {},
-                                        )
-                                      : AppButton.secondary(
-                                          label: l10n.languageCardUrdu,
-                                          onPressed: () {
-                                            ref
-                                                .read(localeProvider.notifier)
-                                                .setLocale(const Locale('ur'));
-                                          },
-                                        ),
+                                SizedBox(height: spacing.sm),
+                                Row(
+                                  children: <Widget>[
+                                    Expanded(
+                                      child: locale.languageCode == 'en'
+                                          ? AppButton.primary(
+                                              label: l10n.languageCardEnglish,
+                                              onPressed: () {},
+                                            )
+                                          : AppButton.secondary(
+                                              label: l10n.languageCardEnglish,
+                                              onPressed: () {
+                                                ref
+                                                    .read(
+                                                      localeProvider.notifier,
+                                                    )
+                                                    .setLocale(
+                                                      const Locale('en'),
+                                                    );
+                                              },
+                                            ),
+                                    ),
+                                    SizedBox(width: spacing.sm),
+                                    Expanded(
+                                      child: locale.languageCode == 'ur'
+                                          ? AppButton.primary(
+                                              label: l10n.languageCardUrdu,
+                                              onPressed: () {},
+                                            )
+                                          : AppButton.secondary(
+                                              label: l10n.languageCardUrdu,
+                                              onPressed: () {
+                                                ref
+                                                    .read(
+                                                      localeProvider.notifier,
+                                                    )
+                                                    .setLocale(
+                                                      const Locale('ur'),
+                                                    );
+                                              },
+                                            ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: spacing.lg),
+                                Row(
+                                  children: <Widget>[
+                                    Expanded(
+                                      child: themeMode != ThemeMode.dark
+                                          ? AppButton.primary(
+                                              label: l10n.themeLight,
+                                              icon: Icons.light_mode_outlined,
+                                              onPressed: () {},
+                                            )
+                                          : AppButton.secondary(
+                                              label: l10n.themeLight,
+                                              icon: Icons.light_mode_outlined,
+                                              onPressed: () {
+                                                ref
+                                                    .read(
+                                                      themeModeProvider
+                                                          .notifier,
+                                                    )
+                                                    .setThemeMode(
+                                                      ThemeMode.light,
+                                                    );
+                                              },
+                                            ),
+                                    ),
+                                    SizedBox(width: spacing.sm),
+                                    Expanded(
+                                      child: themeMode == ThemeMode.dark
+                                          ? AppButton.primary(
+                                              label: l10n.themeDark,
+                                              icon: Icons.dark_mode_outlined,
+                                              onPressed: () {},
+                                            )
+                                          : AppButton.secondary(
+                                              label: l10n.themeDark,
+                                              icon: Icons.dark_mode_outlined,
+                                              onPressed: () {
+                                                ref
+                                                    .read(
+                                                      themeModeProvider
+                                                          .notifier,
+                                                    )
+                                                    .setThemeMode(
+                                                      ThemeMode.dark,
+                                                    );
+                                              },
+                                            ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
-                            SizedBox(height: spacing.lg),
-                            Row(
-                              children: <Widget>[
-                                Expanded(
-                                  child: themeMode != ThemeMode.dark
-                                      ? AppButton.primary(
-                                          label: l10n.themeLight,
-                                          icon: Icons.light_mode_outlined,
-                                          onPressed: () {},
-                                        )
-                                      : AppButton.secondary(
-                                          label: l10n.themeLight,
-                                          icon: Icons.light_mode_outlined,
-                                          onPressed: () {
-                                            ref
-                                                .read(
-                                                  themeModeProvider.notifier,
-                                                )
-                                                .setThemeMode(ThemeMode.light);
-                                          },
-                                        ),
-                                ),
-                                SizedBox(width: spacing.sm),
-                                Expanded(
-                                  child: themeMode == ThemeMode.dark
-                                      ? AppButton.primary(
-                                          label: l10n.themeDark,
-                                          icon: Icons.dark_mode_outlined,
-                                          onPressed: () {},
-                                        )
-                                      : AppButton.secondary(
-                                          label: l10n.themeDark,
-                                          icon: Icons.dark_mode_outlined,
-                                          onPressed: () {
-                                            ref
-                                                .read(
-                                                  themeModeProvider.notifier,
-                                                )
-                                                .setThemeMode(ThemeMode.dark);
-                                          },
-                                        ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: spacing.md),
+                          ),
+                          SizedBox(height: spacing.md),
 
-                      AppButton.secondary(
-                        label: l10n.settingsTitle,
-                        icon: Icons.settings_outlined,
-                        isExpanded: true,
-                        onPressed: () => context.push('/settings'),
-                      ),
-                      SizedBox(height: spacing.md),
+                          ActionTile(
+                            icon: Icons.settings_outlined,
+                            title: l10n.settingsTitle,
+                            onTap: () => context.push('/settings'),
+                          ),
+                          SizedBox(height: spacing.sm),
+                          ActionTile(
+                            icon: Icons.help_outline_rounded,
+                            title: l10n.helpCenterTitle,
+                            onTap: () => context.push('/settings/help'),
+                          ),
+                          SizedBox(height: spacing.sm),
+                          ActionTile(
+                            icon: Icons.info_outline_rounded,
+                            title: l10n.aboutTitle,
+                            onTap: () => context.push('/settings/about'),
+                          ),
+                          SizedBox(height: spacing.lg),
 
-                      AppButton.secondary(
-                        label: l10n.logoutAction,
-                        icon: Icons.logout_rounded,
-                        isExpanded: true,
-                        isLoading: _isSigningOut,
-                        onPressed: _handleSignOut,
+                          AppButton.secondary(
+                            label: l10n.logoutAction,
+                            icon: Icons.logout_rounded,
+                            isExpanded: true,
+                            isLoading: _isSigningOut,
+                            onPressed: _handleSignOut,
+                          ),
+                          SizedBox(height: spacing.xl),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            );
-          },
-        ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

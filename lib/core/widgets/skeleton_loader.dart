@@ -117,64 +117,62 @@ class _SkeletonLoaderState extends State<SkeletonLoader>
                       : spacing.zero,
                 ),
                 child: AppCard(
+                  padding: EdgeInsetsDirectional.zero,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
-                      SkeletonBox(
-                        height: spacing.xxl * 3,
-                        width: double.infinity,
-                        color: fill,
+                      AspectRatio(
+                        aspectRatio: 16 / 10,
+                        child: ColoredBox(color: fill),
                       ),
-                      SizedBox(height: spacing.md),
-                      Row(
-                        children: <Widget>[
-                          SkeletonBox(
-                            height: sizes.avatarSm,
-                            width: sizes.avatarSm,
-                            isCircle: true,
-                            color: fill,
-                          ),
-                          SizedBox(width: spacing.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                      Padding(
+                        padding: EdgeInsetsDirectional.all(spacing.lg),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            FractionallySizedBox(
+                              widthFactor: 0.7,
+                              child: SkeletonBox(
+                                height: spacing.lg + spacing.xs,
+                                color: fill,
+                              ),
+                            ),
+                            SizedBox(height: spacing.sm),
+                            Row(
                               children: <Widget>[
-                                FractionallySizedBox(
-                                  widthFactor: 0.72,
-                                  child: SkeletonBox(
-                                    height: spacing.lg,
-                                    color: fill,
-                                  ),
+                                SkeletonBox(
+                                  height: spacing.xl,
+                                  width: spacing.xxl * 2.4,
+                                  color: fill,
                                 ),
-                                SizedBox(height: spacing.sm),
-                                FractionallySizedBox(
-                                  widthFactor: 0.45,
-                                  child: SkeletonBox(
-                                    height: spacing.md,
-                                    color: fill,
-                                  ),
+                                SizedBox(width: spacing.sm),
+                                SkeletonBox(
+                                  height: spacing.xl,
+                                  width: spacing.xxl * 2.0,
+                                  color: fill,
                                 ),
                               ],
                             ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: spacing.md),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: <Widget>[
-                          SkeletonBox(
-                            height: spacing.xl,
-                            width: spacing.xxl * 2.5,
-                            color: fill,
-                          ),
-                          SkeletonBox(
-                            height: spacing.xl,
-                            width: spacing.xxl * 2.2,
-                            color: fill,
-                          ),
-                        ],
+                            SizedBox(height: spacing.md),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: <Widget>[
+                                SkeletonBox(
+                                  height: spacing.md,
+                                  width: spacing.xxl * 3.0,
+                                  color: fill,
+                                ),
+                                SkeletonBox(
+                                  height: spacing.md,
+                                  width: sizes.avatarMd,
+                                  color: fill,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),

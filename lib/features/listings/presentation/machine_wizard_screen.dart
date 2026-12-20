@@ -1202,18 +1202,20 @@ class _MachineWizardScreenState extends ConsumerState<MachineWizardScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: <Widget>[
-                              Text(
-                                stepTitle,
-                                style: textStyles.titleMedium,
+                              Expanded(
+                                child: Text(
+                                  stepTitle,
+                                  style: textStyles.headlineSmall,
+                                ),
                               ),
-                              Text(
-                                l10n.wizardStepProgress(
+                              SizedBox(width: spacing.sm),
+                              StatusPill(
+                                label: l10n.wizardStepProgress(
                                   _currentStep + 1,
                                   _totalSteps,
                                 ),
-                                style: textStyles.labelMedium?.copyWith(
-                                  color: colors.textMuted,
-                                ),
+                                variant: StatusPillVariant.ochre,
+                                showDot: false,
                               ),
                             ],
                           ),
@@ -1231,11 +1233,11 @@ class _MachineWizardScreenState extends ConsumerState<MachineWizardScreen> {
                                   child: DecoratedBox(
                                     decoration: BoxDecoration(
                                       color: isActiveOrDone
-                                          ? colors.primary
+                                          ? colors.accent
                                           : colors.borderSubtle,
                                       borderRadius: sizes.pillBorderRadius,
                                     ),
-                                    child: SizedBox(height: spacing.xs + 2),
+                                    child: SizedBox(height: spacing.sm),
                                   ),
                                 ),
                               );
@@ -1364,8 +1366,9 @@ class _MachineWizardScreenState extends ConsumerState<MachineWizardScreen> {
           ],
           Expanded(
             flex: 2,
-            child: AppButton.primary(
+            child: AccentButton(
               label: l10n.nextAction,
+              trailingArrow: true,
               onPressed: disableNext
                   ? null
                   : () => _handleNext(l10n, effectivePlan),
@@ -1386,9 +1389,8 @@ class _MachineWizardScreenState extends ConsumerState<MachineWizardScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          AppButton.primary(
+          AccentButton(
             label: l10n.saveChangesAction,
-            isExpanded: true,
             isLoading: _isSubmittingPublish,
             onPressed: _isBusy ? null : () => _handleSubmit(asDraft: false),
           ),
@@ -1406,9 +1408,9 @@ class _MachineWizardScreenState extends ConsumerState<MachineWizardScreen> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        AppButton.primary(
+        AccentButton(
           label: l10n.publishAction,
-          isExpanded: true,
+          trailingArrow: true,
           isLoading: _isSubmittingPublish,
           onPressed: _isBusy ? null : () => _handleSubmit(asDraft: false),
         ),

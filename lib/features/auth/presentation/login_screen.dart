@@ -209,220 +209,222 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
 
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsetsDirectional.all(spacing.xl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              const OfflineBanner(),
-              SizedBox(height: spacing.lg),
-              Row(
-                children: <Widget>[
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: colors.primaryContainer,
-                      borderRadius: sizes.cardBorderRadius,
-                      border: Border.all(
-                        color: colors.border,
-                        width: sizes.borderWidth,
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            HeroHeader(
+              title: _isRegisterMode ? l10n.createAccountTitle : l10n.login,
+              subtitle: _isRegisterMode
+                  ? l10n.registerSubtitle
+                  : l10n.loginSubtitle,
+              bottomPadding: spacing.xxl + spacing.xl,
+              leading: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.accent,
+                  borderRadius: BorderRadius.circular(sizes.buttonRadius),
+                ),
+                child: SizedBox(
+                  width: sizes.avatarMd,
+                  height: sizes.avatarMd,
+                  child: Align(
+                    alignment: AlignmentDirectional.center,
+                    child: Icon(
+                      Icons.agriculture_rounded,
+                      size: sizes.iconLg,
+                      color: colors.onAccent,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Transform.translate(
+              offset: const Offset(0, -32),
+              child: Padding(
+                padding: EdgeInsetsDirectional.symmetric(
+                  horizontal: spacing.lg,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    const OfflineBanner(),
+                    AppCard(
+                      padding: EdgeInsetsDirectional.all(spacing.xl),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          AuthMethodSegmentedControl(
+                            selected: _authMethod,
+                            enabled: !_isSubmitting,
+                            onChanged: _switchAuthMethod,
+                          ),
+                          SizedBox(height: spacing.xl),
+                          if (_submitErrorCode != null) ...<Widget>[
+                            InlineAlertBanner(
+                              message: l10n.authErrorMessage(_submitErrorCode!),
+                              tone: InlineAlertTone.error,
+                            ),
+                            SizedBox(height: spacing.lg),
+                          ],
+                          if (_authMethod == AuthMethod.phone)
+                            AppTextField(
+                              label: l10n.phoneLabel,
+                              controller: _phoneController,
+                              hintText: l10n.phoneHint,
+                              errorText: _identifierError,
+                              prefixIcon: Icons.phone_outlined,
+                              keyboardType: TextInputType.phone,
+                              textInputAction: TextInputAction.next,
+                              textDirection: TextDirection.ltr,
+                              enabled: !_isSubmitting,
+                              onChanged: (_) {
+                                if (_identifierError != null ||
+                                    _submitErrorCode != null) {
+                                  _clearValidationErrors();
+                                }
+                              },
+                            )
+                          else
+                            AppTextField(
+                              label: l10n.emailLabel,
+                              controller: _emailController,
+                              hintText: l10n.emailHint,
+                              errorText: _identifierError,
+                              prefixIcon: Icons.mail_outline_rounded,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              textDirection: TextDirection.ltr,
+                              enabled: !_isSubmitting,
+                              onChanged: (_) {
+                                if (_identifierError != null ||
+                                    _submitErrorCode != null) {
+                                  _clearValidationErrors();
+                                }
+                              },
+                            ),
+                          SizedBox(height: spacing.lg),
+                          AppTextField(
+                            label: l10n.passwordLabel,
+                            controller: _passwordController,
+                            hintText: l10n.passwordHint,
+                            errorText: _passwordError,
+                            prefixIcon: Icons.lock_outline_rounded,
+                            obscureText: _obscurePassword,
+                            textDirection: TextDirection.ltr,
+                            textInputAction: _isRegisterMode
+                                ? TextInputAction.next
+                                : TextInputAction.done,
+                            enabled: !_isSubmitting,
+                            suffixIcon: buildVisibilityToggle(
+                              obscured: _obscurePassword,
+                              onPressed: () {
+                                setState(() {
+                                  _obscurePassword = !_obscurePassword;
+                                });
+                              },
+                            ),
+                            onChanged: (_) {
+                              if (_passwordError != null ||
+                                  _submitErrorCode != null) {
+                                _clearValidationErrors();
+                              }
+                            },
+                            onSubmitted:
+                                _isRegisterMode ? null : (_) => _submit(),
+                          ),
+                          if (_isRegisterMode &&
+                              _passwordError == null) ...<Widget>[
+                            SizedBox(height: spacing.xs),
+                            Text(
+                              l10n.passwordRuleHelper,
+                              style: textStyles.bodySmall?.copyWith(
+                                color: colors.textMuted,
+                              ),
+                            ),
+                          ],
+                          if (_isRegisterMode) ...<Widget>[
+                            SizedBox(height: spacing.lg),
+                            AppTextField(
+                              label: l10n.confirmPasswordLabel,
+                              controller: _confirmPasswordController,
+                              hintText: l10n.confirmPasswordHint,
+                              errorText: _confirmPasswordError,
+                              prefixIcon: Icons.lock_outline_rounded,
+                              obscureText: _obscureConfirmPassword,
+                              textDirection: TextDirection.ltr,
+                              textInputAction: TextInputAction.done,
+                              enabled: !_isSubmitting,
+                              suffixIcon: buildVisibilityToggle(
+                                obscured: _obscureConfirmPassword,
+                                onPressed: () {
+                                  setState(() {
+                                    _obscureConfirmPassword =
+                                        !_obscureConfirmPassword;
+                                  });
+                                },
+                              ),
+                              onChanged: (_) {
+                                if (_confirmPasswordError != null ||
+                                    _submitErrorCode != null) {
+                                  _clearValidationErrors();
+                                }
+                              },
+                              onSubmitted: (_) => _submit(),
+                            ),
+                          ],
+                          if (!_isRegisterMode) ...<Widget>[
+                            SizedBox(height: spacing.sm),
+                            Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: AppButton.text(
+                                label: l10n.forgotPasswordLink,
+                                onPressed: _isSubmitting
+                                    ? null
+                                    : () {
+                                        context.push(
+                                          '${widget.forgotPasswordRoute}?method=${_authMethod.name}',
+                                        );
+                                      },
+                              ),
+                            ),
+                          ],
+                          SizedBox(height: spacing.xl),
+                          AccentButton(
+                            label: _isRegisterMode
+                                ? l10n.createAccountTitle
+                                : l10n.login,
+                            isLoading: _isSubmitting,
+                            trailingArrow: true,
+                            onPressed: _submit,
+                          ),
+                        ],
                       ),
                     ),
-                    child: SizedBox(
-                      width: sizes.avatarMd,
-                      height: sizes.avatarMd,
-                      child: Align(
-                        alignment: AlignmentDirectional.center,
-                        child: Icon(
-                          Icons.agriculture_outlined,
-                          size: sizes.iconLg,
-                          color: colors.onPrimaryContainer,
+                    SizedBox(height: spacing.lg),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: spacing.xs,
+                      children: <Widget>[
+                        Text(
+                          _isRegisterMode
+                              ? l10n.haveAccountPrompt
+                              : l10n.noAccountPrompt,
+                          style: textStyles.bodyMedium?.copyWith(
+                            color: colors.textMuted,
+                          ),
                         ),
-                      ),
+                        AppButton.text(
+                          label: _isRegisterMode ? l10n.login : l10n.register,
+                          onPressed: _isSubmitting ? null : _toggleRegisterMode,
+                        ),
+                      ],
                     ),
-                  ),
-                  SizedBox(width: spacing.md),
-                  Expanded(
-                    child: Text(
-                      l10n.appName,
-                      style: textStyles.titleLarge?.copyWith(
-                        color: colors.primary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: spacing.xl),
-              Text(
-                _isRegisterMode ? l10n.createAccountTitle : l10n.login,
-                style: textStyles.headlineLarge,
-              ),
-              SizedBox(height: spacing.xs),
-              Text(
-                _isRegisterMode ? l10n.registerSubtitle : l10n.loginSubtitle,
-                style: textStyles.bodyMedium?.copyWith(
-                  color: colors.textMuted,
+                  ],
                 ),
               ),
-              SizedBox(height: spacing.xl),
-              AuthMethodSegmentedControl(
-                selected: _authMethod,
-                enabled: !_isSubmitting,
-                onChanged: _switchAuthMethod,
-              ),
-              SizedBox(height: spacing.xl),
-              if (_submitErrorCode != null) ...<Widget>[
-                InlineAlertBanner(
-                  message: l10n.authErrorMessage(_submitErrorCode!),
-                  tone: InlineAlertTone.error,
-                ),
-                SizedBox(height: spacing.lg),
-              ],
-              if (_authMethod == AuthMethod.phone)
-                AppTextField(
-                  label: l10n.phoneLabel,
-                  controller: _phoneController,
-                  hintText: l10n.phoneHint,
-                  errorText: _identifierError,
-                  prefixIcon: Icons.phone_outlined,
-                  keyboardType: TextInputType.phone,
-                  textInputAction: TextInputAction.next,
-                  textDirection: TextDirection.ltr,
-                  enabled: !_isSubmitting,
-                  onChanged: (_) {
-                    if (_identifierError != null || _submitErrorCode != null) {
-                      _clearValidationErrors();
-                    }
-                  },
-                )
-              else
-                AppTextField(
-                  label: l10n.emailLabel,
-                  controller: _emailController,
-                  hintText: l10n.emailHint,
-                  errorText: _identifierError,
-                  prefixIcon: Icons.mail_outline_rounded,
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  textDirection: TextDirection.ltr,
-                  enabled: !_isSubmitting,
-                  onChanged: (_) {
-                    if (_identifierError != null || _submitErrorCode != null) {
-                      _clearValidationErrors();
-                    }
-                  },
-                ),
-              SizedBox(height: spacing.lg),
-              AppTextField(
-                label: l10n.passwordLabel,
-                controller: _passwordController,
-                hintText: l10n.passwordHint,
-                errorText: _passwordError,
-                prefixIcon: Icons.lock_outline_rounded,
-                obscureText: _obscurePassword,
-                textDirection: TextDirection.ltr,
-                textInputAction: _isRegisterMode
-                    ? TextInputAction.next
-                    : TextInputAction.done,
-                enabled: !_isSubmitting,
-                suffixIcon: buildVisibilityToggle(
-                  obscured: _obscurePassword,
-                  onPressed: () {
-                    setState(() {
-                      _obscurePassword = !_obscurePassword;
-                    });
-                  },
-                ),
-                onChanged: (_) {
-                  if (_passwordError != null || _submitErrorCode != null) {
-                    _clearValidationErrors();
-                  }
-                },
-                onSubmitted: _isRegisterMode ? null : (_) => _submit(),
-              ),
-              if (_isRegisterMode && _passwordError == null) ...<Widget>[
-                SizedBox(height: spacing.xs),
-                Text(
-                  l10n.passwordRuleHelper,
-                  style: textStyles.bodySmall?.copyWith(
-                    color: colors.textMuted,
-                  ),
-                ),
-              ],
-              if (_isRegisterMode) ...<Widget>[
-                SizedBox(height: spacing.lg),
-                AppTextField(
-                  label: l10n.confirmPasswordLabel,
-                  controller: _confirmPasswordController,
-                  hintText: l10n.confirmPasswordHint,
-                  errorText: _confirmPasswordError,
-                  prefixIcon: Icons.lock_outline_rounded,
-                  obscureText: _obscureConfirmPassword,
-                  textDirection: TextDirection.ltr,
-                  textInputAction: TextInputAction.done,
-                  enabled: !_isSubmitting,
-                  suffixIcon: buildVisibilityToggle(
-                    obscured: _obscureConfirmPassword,
-                    onPressed: () {
-                      setState(() {
-                        _obscureConfirmPassword = !_obscureConfirmPassword;
-                      });
-                    },
-                  ),
-                  onChanged: (_) {
-                    if (_confirmPasswordError != null ||
-                        _submitErrorCode != null) {
-                      _clearValidationErrors();
-                    }
-                  },
-                  onSubmitted: (_) => _submit(),
-                ),
-              ],
-              if (!_isRegisterMode) ...<Widget>[
-                SizedBox(height: spacing.sm),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: AppButton.text(
-                    label: l10n.forgotPasswordLink,
-                    onPressed: _isSubmitting
-                        ? null
-                        : () {
-                            context.push(
-                              '${widget.forgotPasswordRoute}?method=${_authMethod.name}',
-                            );
-                          },
-                  ),
-                ),
-              ],
-              SizedBox(height: spacing.xl),
-              AppButton.primary(
-                label: _isRegisterMode ? l10n.createAccountTitle : l10n.login,
-                isExpanded: true,
-                isLoading: _isSubmitting,
-                onPressed: _submit,
-              ),
-              SizedBox(height: spacing.lg),
-              Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: spacing.xs,
-                children: <Widget>[
-                  Text(
-                    _isRegisterMode
-                        ? l10n.haveAccountPrompt
-                        : l10n.noAccountPrompt,
-                    style: textStyles.bodyMedium?.copyWith(
-                      color: colors.textMuted,
-                    ),
-                  ),
-                  AppButton.text(
-                    label: _isRegisterMode ? l10n.login : l10n.register,
-                    onPressed: _isSubmitting ? null : _toggleRegisterMode,
-                  ),
-                ],
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

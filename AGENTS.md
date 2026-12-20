@@ -41,7 +41,7 @@ Bone #FFFFFF (surface), Ink #17201A (text), Clay Gray #6B6F66 (muted), Sprout #3
 Rust #B4532A (warning), Irrigation Blue #2F6F8F (info).
 Dark: bg #0F1A13, ochre as the single accent.
 Fonts: Manrope (Latin), Noto Nastaliq Urdu (Urdu), bundled as assets, not downloaded at runtime.
-Style: 12px radius, flat cards with 1px borders, no heavy shadows, no gradients, no glassmorphism,
+Style: 12px radius, flat cards with 1px borders, no heavy shadows, subtle tonal Field Green → deeper green gradients allowed ONLY in hero headers, no glassmorphism, no neon,
 no emoji as icons. Plain, respectful tone: "Add machine", not "Create listing".
 
 DATA LAYER & FIRESTORE RULES

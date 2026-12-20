@@ -26,8 +26,6 @@ class AdminHomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
     final spacing = context.spacing;
-    final sizes = context.sizes;
-    final textStyles = context.textStyles;
     final overviewAsync = ref.watch(_adminOverviewProvider);
 
     final sections = <({
@@ -84,160 +82,112 @@ class AdminHomeScreen extends ConsumerWidget {
 
     return AdminGuard(
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.adminPanelTitle),
-          actions: <Widget>[
-            IconButton(
-              tooltip: l10n.navHome,
-              icon: const Icon(Icons.storefront_outlined),
-              onPressed: () => context.go('/renter'),
-            ),
-            IconButton(
-              tooltip: l10n.settingsTitle,
-              icon: const Icon(Icons.settings_outlined),
-              onPressed: () => context.push('/settings'),
-            ),
-          ],
-        ),
         body: RefreshIndicator(
           onRefresh: () async {
             ref.invalidate(_adminOverviewProvider);
             await ref.read(_adminOverviewProvider.future);
           },
           child: ListView(
-            padding: EdgeInsetsDirectional.all(spacing.lg),
+            padding: EdgeInsetsDirectional.zero,
             children: <Widget>[
-              SectionHeader(title: l10n.adminOverviewTitle),
-              SizedBox(height: spacing.xs),
-              Text(
-                l10n.adminApproxNote,
-                style: textStyles.bodySmall?.copyWith(color: colors.textMuted),
-              ),
-              SizedBox(height: spacing.md),
-              overviewAsync.when(
-                loading: () => const SkeletonLoader(itemCount: 2),
-                error: (_, _) => ErrorState(
-                  message: l10n.actionFailedError,
-                  onRetry: () => ref.invalidate(_adminOverviewProvider),
-                ),
-                data: (stats) {
-                  return GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: spacing.md,
-                    crossAxisSpacing: spacing.md,
-                    childAspectRatio: 1.55,
-                    children: <Widget>[
-                      _MetricCard(
-                        label: l10n.adminMetricUsers,
-                        value: _approxCount(
-                          stats.usersCount,
-                          stats.usersHasMore,
-                        ),
+              HeroHeader(
+                darker: true,
+                title: l10n.adminPanelTitle,
+                subtitle: l10n.adminApproxNote,
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    IconButton(
+                      tooltip: l10n.navHome,
+                      icon: Icon(
+                        Icons.storefront_outlined,
+                        color: colors.heroText,
                       ),
-                      _MetricCard(
-                        label: l10n.adminMetricActiveMachines,
-                        value: _approxCount(
-                          stats.activeMachinesCount,
-                          stats.activeMachinesHasMore,
-                        ),
-                      ),
-                      _MetricCard(
-                        label: l10n.adminMetricBookingsMonth,
-                        value: _approxCount(
-                          stats.bookingsThisMonthCount,
-                          stats.bookingsThisMonthHasMore,
-                        ),
-                      ),
-                      _MetricCard(
-                        label: l10n.adminMetricGmvMonth,
-                        value: AppFormatters.formatPkr(stats.gmvThisMonth),
-                      ),
-                    ],
-                  );
-                },
-              ),
-              SizedBox(height: spacing.xl),
-              SectionHeader(title: l10n.adminToolsSection),
-              SizedBox(height: spacing.sm),
-              for (final s in sections) ...<Widget>[
-                AppCard(
-                  onTap: () => context.push(s.route),
-                  padding: EdgeInsetsDirectional.symmetric(
-                    horizontal: spacing.lg,
-                    vertical: spacing.md,
-                  ),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: sizes.minTapTarget),
-                    child: Row(
-                      children: <Widget>[
-                        Icon(
-                          s.icon,
-                          size: sizes.iconMd,
-                          color: colors.primary,
-                        ),
-                        SizedBox(width: spacing.md),
-                        Expanded(
-                          child: Text(
-                            s.title,
-                            style: textStyles.titleMedium,
-                          ),
-                        ),
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          size: sizes.iconMd,
-                          color: colors.textMuted,
-                        ),
-                      ],
+                      onPressed: () => context.go('/renter'),
                     ),
-                  ),
+                    IconButton(
+                      tooltip: l10n.settingsTitle,
+                      icon: Icon(
+                        Icons.settings_outlined,
+                        color: colors.heroText,
+                      ),
+                      onPressed: () => context.push('/settings'),
+                    ),
+                  ],
                 ),
-                SizedBox(height: spacing.sm),
-              ],
+              ),
+              Padding(
+                padding: EdgeInsetsDirectional.all(spacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    SectionHeader(title: l10n.adminOverviewTitle),
+                    SizedBox(height: spacing.md),
+                    overviewAsync.when(
+                      loading: () => const SkeletonLoader(itemCount: 2),
+                      error: (_, _) => ErrorState(
+                        message: l10n.actionFailedError,
+                        onRetry: () => ref.invalidate(_adminOverviewProvider),
+                      ),
+                      data: (stats) {
+                        return GridView.count(
+                          crossAxisCount: 2,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          mainAxisSpacing: spacing.md,
+                          crossAxisSpacing: spacing.md,
+                          childAspectRatio: 1.35,
+                          children: <Widget>[
+                            StatTile(
+                              label: l10n.adminMetricUsers,
+                              value: _approxCount(
+                                stats.usersCount,
+                                stats.usersHasMore,
+                              ),
+                              icon: Icons.people_outline_rounded,
+                            ),
+                            StatTile(
+                              label: l10n.adminMetricActiveMachines,
+                              value: _approxCount(
+                                stats.activeMachinesCount,
+                                stats.activeMachinesHasMore,
+                              ),
+                              icon: Icons.agriculture_outlined,
+                            ),
+                            StatTile(
+                              label: l10n.adminMetricBookingsMonth,
+                              value: _approxCount(
+                                stats.bookingsThisMonthCount,
+                                stats.bookingsThisMonthHasMore,
+                              ),
+                              icon: Icons.calendar_today_outlined,
+                            ),
+                            StatTile(
+                              label: l10n.adminMetricGmvMonth,
+                              value: AppFormatters.formatPkr(stats.gmvThisMonth),
+                              icon: Icons.payments_outlined,
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                    SizedBox(height: spacing.xl),
+                    SectionHeader(title: l10n.adminToolsSection),
+                    SizedBox(height: spacing.sm),
+                    for (final s in sections) ...<Widget>[
+                      ActionTile(
+                        icon: s.icon,
+                        title: s.title,
+                        onTap: () => context.push(s.route),
+                      ),
+                      SizedBox(height: spacing.sm),
+                    ],
+                  ],
+                ),
+              ),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _MetricCard extends StatelessWidget {
-  const _MetricCard({
-    required this.label,
-    required this.value,
-  });
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final spacing = context.spacing;
-    final textStyles = context.textStyles;
-
-    return AppCard(
-      padding: EdgeInsetsDirectional.all(spacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Text(
-            label,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: textStyles.bodySmall?.copyWith(color: colors.textMuted),
-          ),
-          SizedBox(height: spacing.xs),
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: textStyles.titleLarge?.copyWith(color: colors.primary),
-          ),
-        ],
       ),
     );
   }

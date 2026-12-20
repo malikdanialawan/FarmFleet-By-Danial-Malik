@@ -91,43 +91,88 @@ class _OwnerDashboardScreenState extends ConsumerState<OwnerDashboardScreen> {
       return child;
     }
 
+    final completedCount =
+        bookings.where((b) => b.status == BookingStatus.completed).length;
+    final totalViews = machines.fold<int>(0, (s, e) => s + e.viewCount);
+
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.navDashboard),
-          bottom: TabBar(
-            tabs: <Widget>[
-              Tab(text: l10n.dashTabOverview),
-              Tab(text: l10n.dashTabEarnings),
-            ],
-          ),
-        ),
-        body: SafeArea(
-          child: TabBarView(
-            children: <Widget>[
-              wrap(
-                _Overview(
-                  plan: plan,
-                  bookings: bookings,
-                  machines: machines,
-                  loading: _loading,
-                  moreBookings: _bookings?.hasMore ?? false,
-                  moreMachines: _machines?.hasMore ?? false,
-                  onMoreBookings: () => _load(moreBookings: true),
-                  onMoreMachines: () => _load(moreMachines: true),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            HeroHeader(
+              compact: true,
+              title: l10n.navDashboard,
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: StatTile(
+                      onHero: true,
+                      value: '$totalViews',
+                      label: l10n.dashTotalViews,
+                      icon: Icons.visibility_outlined,
+                    ),
+                  ),
+                  SizedBox(width: spacing.sm),
+                  Expanded(
+                    child: StatTile(
+                      onHero: true,
+                      value: '$completedCount',
+                      label: l10n.dashCompleted,
+                      icon: Icons.check_circle_outline_rounded,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: context.colors.surface,
+                border: BorderDirectional(
+                  bottom: BorderSide(
+                    color: context.colors.border,
+                    width: context.sizes.borderWidth,
+                  ),
                 ),
               ),
-              wrap(
-                _Earnings(
-                  bookings: bookings,
-                  loading: _loading,
-                  hasMore: _bookings?.hasMore ?? false,
-                  onMore: () => _load(moreBookings: true),
-                ),
+              child: TabBar(
+                labelColor: context.colors.primary,
+                unselectedLabelColor: context.colors.textMuted,
+                indicatorColor: context.colors.accent,
+                tabs: <Widget>[
+                  Tab(text: l10n.dashTabOverview),
+                  Tab(text: l10n.dashTabEarnings),
+                ],
               ),
-            ],
-          ),
+            ),
+            Expanded(
+              child: TabBarView(
+                children: <Widget>[
+                  wrap(
+                    _Overview(
+                      plan: plan,
+                      bookings: bookings,
+                      machines: machines,
+                      loading: _loading,
+                      moreBookings: _bookings?.hasMore ?? false,
+                      moreMachines: _machines?.hasMore ?? false,
+                      onMoreBookings: () => _load(moreBookings: true),
+                      onMoreMachines: () => _load(moreMachines: true),
+                    ),
+                  ),
+                  wrap(
+                    _Earnings(
+                      bookings: bookings,
+                      loading: _loading,
+                      hasMore: _bookings?.hasMore ?? false,
+                      onMore: () => _load(moreBookings: true),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -141,20 +186,10 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            label,
-            style: context.textStyles.bodyMedium?.copyWith(
-              color: context.colors.textMuted,
-            ),
-          ),
-          SizedBox(height: context.spacing.xs),
-          Text(value, style: context.textStyles.titleLarge),
-        ],
-      ),
+    return StatTile(
+      value: value,
+      label: label,
+      icon: Icons.insights_outlined,
     );
   }
 }
@@ -167,26 +202,40 @@ class _LockCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
     final spacing = context.spacing;
-    return AppCard(
+    return AccentEdge(
+      tone: AccentEdgeTone.featured,
+      backgroundColor: colors.accentContainer,
+      borderColor: colors.accentBorder,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Row(
             children: <Widget>[
-              Icon(Icons.lock_outline_rounded, color: context.colors.textMuted),
+              Icon(Icons.lock_outline_rounded, color: colors.onAccentContainer),
               SizedBox(width: spacing.sm),
               Expanded(
-                child: Text(title, style: context.textStyles.titleMedium),
+                child: Text(
+                  title,
+                  style: context.textStyles.titleMedium?.copyWith(
+                    color: colors.onAccentContainer,
+                  ),
+                ),
               ),
             ],
           ),
           SizedBox(height: spacing.xs),
-          Text(message),
+          Text(
+            message,
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: colors.onAccentContainer,
+            ),
+          ),
           SizedBox(height: spacing.md),
-          AppButton.primary(
+          AccentButton(
             label: l10n.dashUpgradeAction,
-            isExpanded: true,
+            trailingArrow: true,
             onPressed: () => context.push('/plans'),
           ),
         ],

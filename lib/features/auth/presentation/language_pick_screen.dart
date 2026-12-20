@@ -4,6 +4,7 @@ import 'package:farmfleet/core/widgets/widgets.dart';
 import 'package:farmfleet/features/auth/presentation/onboarding_provider.dart';
 import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class LanguagePickScreen extends ConsumerWidget {
@@ -28,12 +29,15 @@ class LanguagePickScreen extends ConsumerWidget {
       return Semantics(
         button: true,
         selected: isSelected,
-        child: AppCard(
+        child: AccentEdge(
+          tone: isSelected ? AccentEdgeTone.featured : AccentEdgeTone.neutral,
           backgroundColor: isSelected
-              ? colors.primaryContainer
-              : colors.surface,
-          borderColor: isSelected ? colors.primary : colors.border,
-          padding: EdgeInsetsDirectional.all(spacing.xl),
+              ? colors.surface
+              : colors.heroText.withValues(alpha: 0.1),
+          borderColor: isSelected
+              ? colors.accent
+              : colors.heroText.withValues(alpha: 0.22),
+          padding: EdgeInsetsDirectional.all(spacing.lg),
           onTap: () {
             ref.read(localeProvider.notifier).setLocale(locale);
           },
@@ -49,8 +53,8 @@ class LanguagePickScreen extends ConsumerWidget {
                       style: textStyles.headlineMedium?.copyWith(
                         fontFamily: fontFamily,
                         color: isSelected
-                            ? colors.onPrimaryContainer
-                            : colors.textPrimary,
+                            ? colors.textPrimary
+                            : colors.heroText,
                       ),
                     ),
                     SizedBox(height: spacing.xs),
@@ -59,8 +63,8 @@ class LanguagePickScreen extends ConsumerWidget {
                       style: textStyles.bodyMedium?.copyWith(
                         fontFamily: fontFamily,
                         color: isSelected
-                            ? colors.onPrimaryContainer
-                            : colors.textMuted,
+                            ? colors.textMuted
+                            : colors.heroTextMuted,
                       ),
                     ),
                   ],
@@ -72,7 +76,7 @@ class LanguagePickScreen extends ConsumerWidget {
                     ? Icons.check_circle_rounded
                     : Icons.radio_button_unchecked_rounded,
                 size: sizes.iconLg,
-                color: isSelected ? colors.primary : colors.textMuted,
+                color: isSelected ? colors.accent : colors.heroTextMuted,
               ),
             ],
           ),
@@ -80,82 +84,131 @@ class LanguagePickScreen extends ConsumerWidget {
       );
     }
 
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsetsDirectional.all(spacing.xl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: colors.heroGradientStart,
+        body: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
+              colors: <Color>[
+                colors.heroGradientStart,
+                colors.heroGradientEnd,
+              ],
+            ),
+          ),
+          child: Stack(
             children: <Widget>[
-              const OfflineBanner(),
-              Expanded(
-                child: SingleChildScrollView(
+              const Positioned.fill(
+                child: FurrowPattern(
+                  tone: FurrowTone.ochre,
+                  lineCount: 7,
+                  opacity: 0.12,
+                ),
+              ),
+              SafeArea(
+                child: Padding(
+                  padding: EdgeInsetsDirectional.all(spacing.xl),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
-                      SizedBox(height: spacing.xl),
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: colors.primaryContainer,
-                            borderRadius: sizes.cardBorderRadius,
-                            border: Border.all(
-                              color: colors.border,
-                              width: sizes.borderWidth,
-                            ),
-                          ),
-                          child: SizedBox(
-                            width: sizes.avatarMd,
-                            height: sizes.avatarMd,
-                            child: Align(
-                              alignment: AlignmentDirectional.center,
-                              child: Icon(
-                                Icons.translate_rounded,
-                                size: sizes.iconLg,
-                                color: colors.onPrimaryContainer,
+                      const OfflineBanner(),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: <Widget>[
+                              SizedBox(height: spacing.xl),
+                              EntranceMotion(
+                                index: 0,
+                                child: Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: colors.accent.withValues(
+                                        alpha: 0.18,
+                                      ),
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: colors.accent,
+                                        width: sizes.borderWidth,
+                                      ),
+                                    ),
+                                    child: SizedBox(
+                                      width: sizes.avatarLg,
+                                      height: sizes.avatarLg,
+                                      child: Align(
+                                        alignment: AlignmentDirectional.center,
+                                        child: Icon(
+                                          Icons.translate_rounded,
+                                          size: sizes.iconXl,
+                                          color: colors.accent,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
+                              SizedBox(height: spacing.xl),
+                              EntranceMotion(
+                                index: 1,
+                                child: Text(
+                                  l10n.languagePickTitle,
+                                  style: textStyles.displayMedium?.copyWith(
+                                    color: colors.heroText,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: spacing.sm),
+                              EntranceMotion(
+                                index: 2,
+                                child: Text(
+                                  l10n.languagePickSubtitle,
+                                  style: textStyles.bodyMedium?.copyWith(
+                                    color: colors.heroTextMuted,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: spacing.xxl),
+                              EntranceMotion(
+                                index: 3,
+                                child: buildLanguageCard(
+                                  locale: const Locale('en'),
+                                  title: l10n.languageCardEnglish,
+                                  subtitle: l10n.languageCardEnglishSubtitle,
+                                  fontFamily: AppTypography.latinFontFamily,
+                                ),
+                              ),
+                              SizedBox(height: spacing.lg),
+                              EntranceMotion(
+                                index: 4,
+                                child: buildLanguageCard(
+                                  locale: const Locale('ur'),
+                                  title: l10n.languageCardUrdu,
+                                  subtitle: l10n.languageCardUrduSubtitle,
+                                  fontFamily: AppTypography.urduFontFamily,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                      SizedBox(height: spacing.xl),
-                      Text(
-                        l10n.languagePickTitle,
-                        style: textStyles.headlineLarge,
-                      ),
-                      SizedBox(height: spacing.sm),
-                      Text(
-                        l10n.languagePickSubtitle,
-                        style: textStyles.bodyMedium?.copyWith(
-                          color: colors.textMuted,
-                        ),
-                      ),
-                      SizedBox(height: spacing.xxl),
-                      buildLanguageCard(
-                        locale: const Locale('en'),
-                        title: l10n.languageCardEnglish,
-                        subtitle: l10n.languageCardEnglishSubtitle,
-                        fontFamily: AppTypography.latinFontFamily,
                       ),
                       SizedBox(height: spacing.lg),
-                      buildLanguageCard(
-                        locale: const Locale('ur'),
-                        title: l10n.languageCardUrdu,
-                        subtitle: l10n.languageCardUrduSubtitle,
-                        fontFamily: AppTypography.urduFontFamily,
+                      AccentButton(
+                        label: l10n.continueAction,
+                        trailingArrow: true,
+                        onPressed: () {
+                          ref
+                              .read(onboardingProvider.notifier)
+                              .markLanguagePicked();
+                        },
                       ),
                     ],
                   ),
                 ),
-              ),
-              SizedBox(height: spacing.lg),
-              AppButton.primary(
-                label: l10n.continueAction,
-                isExpanded: true,
-                onPressed: () {
-                  ref.read(onboardingProvider.notifier).markLanguagePicked();
-                },
               ),
             ],
           ),
