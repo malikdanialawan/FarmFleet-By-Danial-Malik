@@ -6,7 +6,7 @@ import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class BookingConfirmationScreen extends StatelessWidget {
+class BookingConfirmationScreen extends StatefulWidget {
   const BookingConfirmationScreen({
     required this.booking,
     super.key,
@@ -15,12 +15,47 @@ class BookingConfirmationScreen extends StatelessWidget {
   final Booking booking;
 
   @override
+  State<BookingConfirmationScreen> createState() =>
+      _BookingConfirmationScreenState();
+}
+
+class _BookingConfirmationScreenState extends State<BookingConfirmationScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = 1.0;
+    } else if (!_controller.isAnimating && _controller.value == 0.0) {
+      _controller.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final spacing = context.spacing;
     final sizes = context.sizes;
     final textStyles = context.textStyles;
     final l10n = AppLocalizations.of(context);
+    final booking = widget.booking;
 
     return Scaffold(
       appBar: AppBar(
@@ -50,21 +85,39 @@ class BookingConfirmationScreen extends StatelessWidget {
                         ),
                       ),
                       child: SizedBox(
-                        width: sizes.avatarLg,
-                        height: sizes.avatarLg,
-                        child: Icon(
-                          Icons.check_rounded,
-                          size: sizes.iconXl,
-                          color: colors.success,
+                        width: 84,
+                        height: 84,
+                        child: AnimatedBuilder(
+                          animation: _controller,
+                          builder: (context, _) {
+                            return RepaintBoundary(
+                              child: CustomPaint(
+                                painter: _GrowingSproutPainter(
+                                  progress: Curves.easeOutCubic.transform(
+                                    _controller.value,
+                                  ),
+                                  stemColor: colors.success,
+                                  leafColor: colors.success,
+                                  seedColor: colors.accent,
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ),
                   ),
                   SizedBox(height: spacing.lg),
-                  Text(
-                    l10n.bookingConfirmationTitle,
-                    textAlign: TextAlign.center,
-                    style: textStyles.headlineSmall,
+                  FadeTransition(
+                    opacity: CurvedAnimation(
+                      parent: _controller,
+                      curve: const Interval(0.35, 1.0, curve: Curves.easeOut),
+                    ),
+                    child: Text(
+                      l10n.bookingConfirmationTitle,
+                      textAlign: TextAlign.center,
+                      style: textStyles.headlineSmall,
+                    ),
                   ),
                   SizedBox(height: spacing.sm),
                   Text(
@@ -152,5 +205,101 @@ class BookingConfirmationScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _GrowingSproutPainter extends CustomPainter {
+  const _GrowingSproutPainter({
+    required this.progress,
+    required this.stemColor,
+    required this.leafColor,
+    required this.seedColor,
+  });
+
+  final double progress;
+  final Color stemColor;
+  final Color leafColor;
+  final Color seedColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    // Seed / soil mound at bottom
+    final seedPaint = Paint()
+      ..color = seedColor
+      ..style = PaintingStyle.fill;
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(w * 0.5, h * 0.76),
+        width: w * 0.28,
+        height: h * 0.1,
+      ),
+      seedPaint,
+    );
+
+    final stemProgress = (progress / 0.55).clamp(0.0, 1.0);
+    final leafProgress = ((progress - 0.4) / 0.6).clamp(0.0, 1.0);
+
+    final stemPaint = Paint()
+      ..color = stemColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.2
+      ..strokeCap = StrokeCap.round;
+
+    final base = Offset(w * 0.5, h * 0.74);
+    final tip = Offset(w * 0.5, h * 0.74 - (h * 0.4 * stemProgress));
+    if (stemProgress > 0) {
+      canvas.drawLine(base, tip, stemPaint);
+    }
+
+    if (leafProgress > 0) {
+      final leafPaint = Paint()
+        ..color = leafColor
+        ..style = PaintingStyle.fill;
+
+      // Left leaf
+      final leftLeaf = Path()
+        ..moveTo(w * 0.5, h * 0.48)
+        ..quadraticBezierTo(
+          w * (0.5 - 0.26 * leafProgress),
+          h * (0.48 - 0.22 * leafProgress),
+          w * (0.5 - 0.24 * leafProgress),
+          h * (0.48 - 0.04 * leafProgress),
+        )
+        ..quadraticBezierTo(
+          w * (0.5 - 0.12 * leafProgress),
+          h * (0.48 + 0.04 * leafProgress),
+          w * 0.5,
+          h * 0.48,
+        );
+      canvas.drawPath(leftLeaf, leafPaint);
+
+      // Right leaf
+      final rightLeaf = Path()
+        ..moveTo(w * 0.5, h * 0.4)
+        ..quadraticBezierTo(
+          w * (0.5 + 0.26 * leafProgress),
+          h * (0.4 - 0.22 * leafProgress),
+          w * (0.5 + 0.24 * leafProgress),
+          h * (0.4 - 0.04 * leafProgress),
+        )
+        ..quadraticBezierTo(
+          w * (0.5 + 0.12 * leafProgress),
+          h * (0.4 + 0.04 * leafProgress),
+          w * 0.5,
+          h * 0.4,
+        );
+      canvas.drawPath(rightLeaf, leafPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _GrowingSproutPainter oldDelegate) {
+    return oldDelegate.progress != progress ||
+        oldDelegate.stemColor != stemColor ||
+        oldDelegate.leafColor != leafColor ||
+        oldDelegate.seedColor != seedColor;
   }
 }

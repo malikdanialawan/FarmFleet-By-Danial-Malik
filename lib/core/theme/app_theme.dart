@@ -99,11 +99,11 @@ abstract final class AppTheme {
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: <TargetPlatform, PageTransitionsBuilder>{
-          TargetPlatform.android: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.android: _SharedAxisPageTransitionsBuilder(),
+          TargetPlatform.iOS: _SharedAxisPageTransitionsBuilder(),
+          TargetPlatform.windows: _SharedAxisPageTransitionsBuilder(),
+          TargetPlatform.linux: _SharedAxisPageTransitionsBuilder(),
+          TargetPlatform.macOS: _SharedAxisPageTransitionsBuilder(),
         },
       ),
       chipTheme: ChipThemeData(
@@ -248,6 +248,40 @@ abstract final class AppTheme {
         backgroundColor: colors.surface,
         contentTextStyle: textTheme.bodyMedium,
         shape: borderShape,
+      ),
+    );
+  }
+}
+
+class _SharedAxisPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _SharedAxisPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      return child;
+    }
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final beginOffset = Offset(isRtl ? -0.08 : 0.08, 0.0);
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: beginOffset,
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
       ),
     );
   }

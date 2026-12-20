@@ -20,6 +20,7 @@ class MachineCard extends StatelessWidget {
     this.statusWidget,
     this.trailingAction,
     this.compact = false,
+    this.heroTag,
     super.key,
   });
 
@@ -36,6 +37,7 @@ class MachineCard extends StatelessWidget {
   final Widget? statusWidget;
   final Widget? trailingAction;
   final bool compact;
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -179,7 +181,12 @@ class MachineCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: <Widget>[
-                  _MachinePhoto(imageUrl: imageUrl),
+                  heroTag != null
+                      ? Hero(
+                          tag: heroTag!,
+                          child: _MachinePhoto(imageUrl: imageUrl),
+                        )
+                      : _MachinePhoto(imageUrl: imageUrl),
                   if (featuredLabel != null)
                     PositionedDirectional(
                       top: spacing.md,

@@ -411,9 +411,9 @@ class _MyMachinesScreenState extends ConsumerState<MyMachinesScreen> {
 
     if (machinesState.items.isEmpty) {
       return EmptyState(
-        icon: Icons.agriculture_outlined,
+        icon: Icons.agriculture_rounded,
         title: l10n.addFirstMachineTitle,
-        message: l10n.emptyMachinesMessage,
+        message: l10n.emptyMyMachinesFriendly,
         actionLabel: l10n.addMachine,
         onAction: () => _openAddMachine(
           effectivePlan: effectivePlan,
@@ -424,8 +424,7 @@ class _MyMachinesScreenState extends ConsumerState<MyMachinesScreen> {
 
     final canDuplicate = Equipment.canDuplicateForPlan(effectivePlan);
 
-    return RefreshIndicator(
-      color: context.colors.primary,
+    return FurrowRefreshIndicator(
       onRefresh: () => ref.read(ownerMachinesProvider.notifier).refresh(),
       child: ListView.separated(
         controller: _scrollController,

@@ -197,14 +197,13 @@ class _RenterBookingsTabListState
     }
     if (_paged.items.isEmpty) {
       return EmptyState(
-        icon: Icons.calendar_today_outlined,
+        icon: Icons.calendar_today_rounded,
         title: l10n.emptyBookingsTitle,
-        message: l10n.emptyBookingsMessage,
+        message: l10n.emptyBookingsFriendly,
       );
     }
 
-    return RefreshIndicator(
-      color: colors.primary,
+    return FurrowRefreshIndicator(
       onRefresh: _loadFirst,
       child: ListView.separated(
         padding: EdgeInsetsDirectional.all(spacing.lg),

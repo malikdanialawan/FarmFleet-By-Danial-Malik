@@ -1,5 +1,6 @@
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:farmfleet/core/widgets/app_card.dart';
+import 'package:farmfleet/core/widgets/count_up_text.dart';
 import 'package:flutter/material.dart';
 
 /// Compact KPI tile: big number + small label + line icon in an ochre circle.
@@ -54,14 +55,31 @@ class StatTile extends StatelessWidget {
           ],
         ),
         SizedBox(height: spacing.sm),
-        Text(
-          value,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: textStyles.titleLarge?.copyWith(
-            fontWeight: FontWeight.w800,
-            color: onHero ? colors.heroText : colors.textPrimary,
-          ),
+        Builder(
+          builder: (context) {
+            final parsed = int.tryParse(value.replaceAll(',', '').trim());
+            final valueStyle = textStyles.displaySmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: onHero ? colors.heroText : colors.textPrimary,
+            );
+            if (parsed != null && parsed >= 0) {
+              return CountUpNumber(
+                target: parsed,
+                builder: (context, animatedVal) => Text(
+                  '$animatedVal',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: valueStyle,
+                ),
+              );
+            }
+            return Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: valueStyle,
+            );
+          },
         ),
         SizedBox(height: spacing.xs / 2),
         Text(

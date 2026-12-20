@@ -44,6 +44,7 @@ class EquipmentListingCard extends ConsumerWidget {
         : cityLabel;
 
     return MachineCard(
+      heroTag: 'equip-photo-${equipment.id}',
       title: equipment.title,
       subtitle: categoryLabel,
       priceText: '${AppFormatters.formatPkr(equipment.ratePerDay)} ${l10n.perDay}',

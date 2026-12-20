@@ -100,11 +100,23 @@ class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
       _ => const ProfileScreen(shellMode: ActiveAppMode.owner),
     };
 
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 180),
-        switchInCurve: Curves.easeOut,
-        switchOutCurve: Curves.easeIn,
+        duration:
+            disableAnimations ? Duration.zero : const Duration(milliseconds: 220),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (child, animation) {
+          if (disableAnimations) return child;
+          return FadeTransition(
+            opacity: animation,
+            child: ScaleTransition(
+              scale: Tween<double>(begin: 0.97, end: 1.0).animate(animation),
+              child: child,
+            ),
+          );
+        },
         child: KeyedSubtree(
           key: ValueKey<int>(_currentIndex),
           child: activePage,
@@ -246,11 +258,23 @@ class _RenterShellScreenState extends ConsumerState<RenterShellScreen> {
       _ => const ProfileScreen(shellMode: ActiveAppMode.renter),
     };
 
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 180),
-        switchInCurve: Curves.easeOut,
-        switchOutCurve: Curves.easeIn,
+        duration:
+            disableAnimations ? Duration.zero : const Duration(milliseconds: 220),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (child, animation) {
+          if (disableAnimations) return child;
+          return FadeTransition(
+            opacity: animation,
+            child: ScaleTransition(
+              scale: Tween<double>(begin: 0.97, end: 1.0).animate(animation),
+              child: child,
+            ),
+          );
+        },
         child: KeyedSubtree(
           key: ValueKey<int>(_currentIndex),
           child: activePage,

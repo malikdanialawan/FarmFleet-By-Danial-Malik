@@ -30,10 +30,12 @@ abstract final class AppTypography {
   }) {
     final isUrdu = isUrduLocale(locale);
     final fontFamily = fontFamilyForLocale(locale);
-    final headingHeight = isUrdu ? 1.75 : 1.18;
-    final bodyHeight = isUrdu ? 1.85 : 1.5;
-    final labelHeight = isUrdu ? 1.7 : 1.3;
-    final displaySpacing = isUrdu ? 0.0 : -0.6;
+    final headingHeight = isUrdu ? 1.85 : 1.16;
+    final displayHeight = isUrdu ? 1.85 : 1.1;
+    final bodyHeight = isUrdu ? 1.9 : 1.5;
+    final labelHeight = isUrdu ? 1.75 : 1.3;
+    final displayLargeSpacing = isUrdu ? 0.0 : -1.0;
+    final displayMediumSpacing = isUrdu ? 0.0 : -0.8;
     final headlineSpacing = isUrdu ? 0.0 : -0.4;
     final titleSpacing = isUrdu ? 0.0 : -0.2;
     final eyebrowSpacing = isUrdu ? 0.0 : 0.8;
@@ -41,23 +43,23 @@ abstract final class AppTypography {
     return TextTheme(
       displayLarge: TextStyle(
         fontFamily: fontFamily,
-        fontSize: 34,
+        fontSize: 44,
         fontWeight: FontWeight.w800,
-        letterSpacing: displaySpacing,
-        height: headingHeight,
+        letterSpacing: displayLargeSpacing,
+        height: displayHeight,
         color: colors.textPrimary,
       ),
       displayMedium: TextStyle(
         fontFamily: fontFamily,
-        fontSize: 28,
+        fontSize: 36,
         fontWeight: FontWeight.w800,
-        letterSpacing: displaySpacing,
-        height: headingHeight,
+        letterSpacing: displayMediumSpacing,
+        height: displayHeight,
         color: colors.textPrimary,
       ),
       displaySmall: TextStyle(
         fontFamily: fontFamily,
-        fontSize: 24,
+        fontSize: 28,
         fontWeight: FontWeight.w800,
         letterSpacing: headlineSpacing,
         height: headingHeight,

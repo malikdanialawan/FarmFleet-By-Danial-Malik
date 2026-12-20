@@ -130,13 +130,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                                       ),
                                     ),
                                     SizedBox(height: spacing.lg),
-                                    Text(
-                                      l10n.appName,
-                                      textAlign: TextAlign.center,
-                                      style: textStyles.displayLarge?.copyWith(
-                                        color: colors.onBrandGreen,
-                                        fontWeight: FontWeight.w800,
-                                      ),
+                                    FarmFleetWordmark(
+                                      fontSize: 40,
+                                      color: colors.onBrandGreen,
+                                      curveColor: colors.accent,
                                     ),
                                     SizedBox(height: spacing.xs),
                                     DecoratedBox(

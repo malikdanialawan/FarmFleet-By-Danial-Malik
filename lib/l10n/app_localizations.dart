@@ -4513,6 +4513,20 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The page you opened does not exist or has moved.'**
   String get notFoundSubtitle;
+
+  String homeHeroHeadline(String season);
+  String get homeHeroSeasonFallback;
+  String greetingMorning(String name);
+  String greetingAfternoon(String name);
+  String greetingEvening(String name);
+  String get greetingMorningDefault;
+  String get greetingAfternoonDefault;
+  String get greetingEveningDefault;
+  String seasonBannerLine(String season);
+  String get emptyBookingsFriendly;
+  String get emptyRequestsFriendly;
+  String get emptyNotificationsFriendly;
+  String get emptyMyMachinesFriendly;
 }
 
 class _AppLocalizationsDelegate

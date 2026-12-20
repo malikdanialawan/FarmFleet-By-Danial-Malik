@@ -192,18 +192,31 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     : StatusPillVariant.info,
                               ),
                               if (appUser?.verified == true)
-                                const BadgePill(
-                                  type: BadgePillType.verified,
+                                TrustBadge(
+                                  kind: TrustBadgeKind.verified,
+                                  label: l10n.badgeVerified,
+                                ),
+                              if ((appUser?.averageRating ?? 0.0) >= 4.5 &&
+                                  (appUser?.completedRentals ?? 0) >= 20)
+                                TrustBadge(
+                                  kind: TrustBadgeKind.topLender,
+                                  label: l10n.badgeTopLender,
                                 ),
                               if (effectivePlan == UserPlan.pro)
-                                const BadgePill(type: BadgePillType.pro)
+                                TrustBadge(
+                                  kind: TrustBadgeKind.pro,
+                                  label: l10n.badgePro,
+                                )
                               else if (effectivePlan == UserPlan.plus)
-                                const BadgePill(type: BadgePillType.plus),
+                                TrustBadge(
+                                  kind: TrustBadgeKind.plus,
+                                  label: l10n.badgePlus,
+                                ),
                             ],
                           ),
                           SizedBox(height: spacing.lg),
 
-                          // Stat row
+                          // Stat row with TrustRing
                           Row(
                             children: <Widget>[
                               Expanded(
@@ -215,15 +228,53 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               ),
                               SizedBox(width: spacing.sm),
                               Expanded(
-                                child: StatTile(
-                                  value: ratingStr,
-                                  label: l10n.sortRating,
-                                  icon: Icons.star_outline_rounded,
+                                child: AppCard(
+                                  padding: EdgeInsetsDirectional.all(spacing.md),
+                                  child: Row(
+                                    children: <Widget>[
+                                      TrustRing(
+                                        ratingSum: appUser?.ratingSum ?? 0,
+                                        ratingCount: appUser?.ratingCount ?? 0,
+                                        newLabel: l10n.ratingNew,
+                                        size: 48,
+                                      ),
+                                      SizedBox(width: spacing.sm),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: <Widget>[
+                                            Text(
+                                              ratingStr,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: textStyles.titleMedium
+                                                  ?.copyWith(
+                                                fontWeight: FontWeight.w800,
+                                              ),
+                                            ),
+                                            Text(
+                                              l10n.sortRating,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: textStyles.labelMedium
+                                                  ?.copyWith(
+                                                color: colors.textMuted,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ],
                           ),
-                          SizedBox(height: spacing.xl),
+                          SizedBox(height: spacing.md),
+                          FurrowDivider(verticalPadding: spacing.xs),
+                          SizedBox(height: spacing.md),
 
                           SectionHeader(title: l10n.profileSectionAccount),
                           SizedBox(height: spacing.sm),
@@ -306,7 +357,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 : null,
                             onTap: () => context.push(widget.plansRoute),
                           ),
-                          SizedBox(height: spacing.xl),
+                          SizedBox(height: spacing.md),
+                          FurrowDivider(verticalPadding: spacing.xs),
+                          SizedBox(height: spacing.md),
 
                           SectionHeader(title: l10n.profileSectionPreferences),
                           SizedBox(height: spacing.sm),
@@ -434,6 +487,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           ActionTile(
                             icon: Icons.info_outline_rounded,
                             title: l10n.aboutTitle,
+                            trailing: const FarmFleetWordmark(fontSize: 15),
                             onTap: () => context.push('/settings/about'),
                           ),
                           SizedBox(height: spacing.lg),

@@ -22,8 +22,8 @@ class BookingTimelineStep {
 }
 
 /// Vertical booking stepper: green filled dots, ochre current, grey upcoming,
-/// thin connecting line.
-class BookingTimeline extends StatelessWidget {
+/// thin connecting line with animated fill to the current step and subtle pulse.
+class BookingTimeline extends StatefulWidget {
   const BookingTimeline({
     required this.steps,
     super.key,
@@ -32,11 +32,58 @@ class BookingTimeline extends StatelessWidget {
   final List<BookingTimelineStep> steps;
 
   @override
+  State<BookingTimeline> createState() => _BookingTimelineState();
+}
+
+class _BookingTimelineState extends State<BookingTimeline>
+    with TickerProviderStateMixin {
+  late final AnimationController _fillController;
+  late final AnimationController _pulseController;
+
+  @override
+  void initState() {
+    super.initState();
+    _fillController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    );
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1100),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _fillController.value = 1.0;
+      _pulseController.stop();
+    } else {
+      if (_fillController.value == 0.0 && !_fillController.isAnimating) {
+        _fillController.forward();
+      }
+      if (!_pulseController.isAnimating) {
+        _pulseController.repeat(reverse: true);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _fillController.dispose();
+    _pulseController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final spacing = context.spacing;
     final sizes = context.sizes;
     final textStyles = context.textStyles;
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final steps = widget.steps;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -51,12 +98,32 @@ class BookingTimeline extends StatelessWidget {
           BookingTimelineStepState.cancelled => colors.warning,
         };
 
-        final Color lineColor =
-            step.state == BookingTimelineStepState.completed
-                ? colors.success
-                : colors.borderSubtle;
-
+        final bool isCompletedLine =
+            step.state == BookingTimelineStepState.completed;
+        final bool isCurrent = step.state == BookingTimelineStepState.current;
         final bool isFilled = step.state != BookingTimelineStepState.upcoming;
+
+        final dotWidget = DecoratedBox(
+          decoration: BoxDecoration(
+            color: isFilled ? dotColor : colors.surface,
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: dotColor,
+              width: isCurrent ? 3 : 2,
+            ),
+          ),
+          child: SizedBox(
+            width: isCurrent ? 16 : 14,
+            height: isCurrent ? 16 : 14,
+            child: step.state == BookingTimelineStepState.completed
+                ? Icon(
+                    Icons.check_rounded,
+                    size: 10,
+                    color: colors.onSuccess,
+                  )
+                : null,
+          ),
+        );
 
         return IntrinsicHeight(
           child: Row(
@@ -67,39 +134,43 @@ class BookingTimeline extends StatelessWidget {
                 child: Column(
                   children: <Widget>[
                     SizedBox(height: spacing.xs),
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: isFilled ? dotColor : colors.surface,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: dotColor,
-                          width: step.state == BookingTimelineStepState.current
-                              ? 3
-                              : 2,
-                        ),
-                      ),
-                      child: SizedBox(
-                        width: step.state == BookingTimelineStepState.current
-                            ? 16
-                            : 14,
-                        height: step.state == BookingTimelineStepState.current
-                            ? 16
-                            : 14,
-                        child: step.state == BookingTimelineStepState.completed
-                            ? Icon(
-                                Icons.check_rounded,
-                                size: 10,
-                                color: colors.onSuccess,
-                              )
-                            : null,
-                      ),
-                    ),
+                    if (isCurrent && !disableAnimations)
+                      AnimatedBuilder(
+                        animation: _pulseController,
+                        builder: (context, child) {
+                          final scale = 1.0 + (_pulseController.value * 0.14);
+                          return Transform.scale(scale: scale, child: child);
+                        },
+                        child: dotWidget,
+                      )
+                    else
+                      dotWidget,
                     if (!isLast)
                       Expanded(
                         child: Center(
                           child: SizedBox(
                             width: 2,
-                            child: ColoredBox(color: lineColor),
+                            child: isCompletedLine
+                                ? Stack(
+                                    fit: StackFit.expand,
+                                    children: <Widget>[
+                                      ColoredBox(color: colors.borderSubtle),
+                                      AnimatedBuilder(
+                                        animation: _fillController,
+                                        builder: (context, child) {
+                                          final t = Curves.easeOutCubic
+                                              .transform(_fillController.value);
+                                          return FractionallySizedBox(
+                                            alignment: Alignment.topCenter,
+                                            heightFactor: t,
+                                            child: child,
+                                          );
+                                        },
+                                        child: ColoredBox(color: colors.success),
+                                      ),
+                                    ],
+                                  )
+                                : ColoredBox(color: colors.borderSubtle),
                           ),
                         ),
                       ),

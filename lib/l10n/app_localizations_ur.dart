@@ -2475,4 +2475,48 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get notFoundSubtitle =>
       'جو صفحہ آپ نے کھولا وہ موجود نہیں یا منتقل ہو چکا ہے۔';
+
+  @override
+  String homeHeroHeadline(String season) =>
+      'اس *$season* میں آپ کو کون سی مشین چاہیے؟';
+
+  @override
+  String get homeHeroSeasonFallback => 'سیزن';
+
+  @override
+  String greetingMorning(String name) => 'صبح بخیر، $name';
+
+  @override
+  String greetingAfternoon(String name) => 'دوپہر بخیر، $name';
+
+  @override
+  String greetingEvening(String name) => 'شام بخیر، $name';
+
+  @override
+  String get greetingMorningDefault => 'صبح بخیر';
+
+  @override
+  String get greetingAfternoonDefault => 'دوپہر بخیر';
+
+  @override
+  String get greetingEveningDefault => 'شام بخیر';
+
+  @override
+  String seasonBannerLine(String season) => '$season جاری ہے۔ وقت پر بکنگ کریں۔';
+
+  @override
+  String get emptyBookingsFriendly =>
+      'ابھی کوئی بکنگ نہیں۔ ضرورت پڑنے پر قریبی ٹریکٹر یا ہارویسٹر تلاش کریں۔';
+
+  @override
+  String get emptyRequestsFriendly =>
+      'ابھی کوئی درخواست نہیں۔ مشین شامل کرنے پر قریبی کسان آپ سے رابطہ کریں گے۔';
+
+  @override
+  String get emptyNotificationsFriendly =>
+      'کوئی نئی اطلاع نہیں۔ بکنگ کی خبریں اور الرٹ یہاں آئیں گے۔';
+
+  @override
+  String get emptyMyMachinesFriendly =>
+      'ابھی کوئی مشین شامل نہیں۔ کمائی شروع کرنے کے لیے اپنا ٹریکٹر یا ہارویسٹر شامل کریں۔';
 }

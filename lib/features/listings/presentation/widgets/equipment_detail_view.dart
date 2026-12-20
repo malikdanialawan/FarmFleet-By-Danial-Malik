@@ -216,32 +216,70 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
                                 onTap: widget.enableGalleryZoom
                                     ? () => _openZoomGallery(photos, index)
                                     : null,
-                                child: CachedNetworkImage(
-                                  imageUrl: photos[index],
-                                  fit: BoxFit.cover,
-                                  placeholder: (context, _) => ColoredBox(
-                                    color: colors.skeletonBase,
-                                    child: Align(
-                                      alignment: AlignmentDirectional.center,
-                                      child: SizedBox(
-                                        width: sizes.progressSize,
-                                        height: sizes.progressSize,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: sizes.progressStroke,
-                                          color: colors.primary,
+                                child: index == 0
+                                    ? Hero(
+                                        tag: 'equip-photo-${eq.id}',
+                                        child: CachedNetworkImage(
+                                          imageUrl: photos[index],
+                                          fit: BoxFit.cover,
+                                          placeholder: (context, _) =>
+                                              ColoredBox(
+                                            color: colors.skeletonBase,
+                                            child: Align(
+                                              alignment:
+                                                  AlignmentDirectional.center,
+                                              child: SizedBox(
+                                                width: sizes.progressSize,
+                                                height: sizes.progressSize,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  strokeWidth:
+                                                      sizes.progressStroke,
+                                                  color: colors.primary,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          errorWidget: (context, _, _) =>
+                                              ColoredBox(
+                                            color: colors.surfaceSubtle,
+                                            child: Icon(
+                                              Icons.broken_image_outlined,
+                                              size: sizes.iconXl,
+                                              color: colors.textMuted,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    : CachedNetworkImage(
+                                        imageUrl: photos[index],
+                                        fit: BoxFit.cover,
+                                        placeholder: (context, _) => ColoredBox(
+                                          color: colors.skeletonBase,
+                                          child: Align(
+                                            alignment:
+                                                AlignmentDirectional.center,
+                                            child: SizedBox(
+                                              width: sizes.progressSize,
+                                              height: sizes.progressSize,
+                                              child: CircularProgressIndicator(
+                                                strokeWidth:
+                                                    sizes.progressStroke,
+                                                color: colors.primary,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        errorWidget: (context, _, _) =>
+                                            ColoredBox(
+                                          color: colors.surfaceSubtle,
+                                          child: Icon(
+                                            Icons.broken_image_outlined,
+                                            size: sizes.iconXl,
+                                            color: colors.textMuted,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  ),
-                                  errorWidget: (context, _, _) => ColoredBox(
-                                    color: colors.surfaceSubtle,
-                                    child: Icon(
-                                      Icons.broken_image_outlined,
-                                      size: sizes.iconXl,
-                                      color: colors.textMuted,
-                                    ),
-                                  ),
-                                ),
                               );
                             },
                           ),
@@ -374,15 +412,18 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
                         ),
                       ),
                       SizedBox(height: spacing.xs),
-                      PriceText(
-                        amount: eq.ratePerDay,
-                        unitLabel: l10n.perDay,
-                        style: textStyles.headlineMedium?.copyWith(
-                          color: colors.accent,
-                          fontWeight: FontWeight.w800,
-                        ),
-                        unitStyle: textStyles.bodyMedium?.copyWith(
-                          color: colors.heroTextMuted,
+                      CountUpNumber(
+                        target: eq.ratePerDay.round(),
+                        builder: (context, animatedRate) => PriceText(
+                          amount: animatedRate,
+                          unitLabel: l10n.perDay,
+                          style: textStyles.displayMedium?.copyWith(
+                            color: colors.accent,
+                            fontWeight: FontWeight.w800,
+                          ),
+                          unitStyle: textStyles.bodyMedium?.copyWith(
+                            color: colors.heroTextMuted,
+                          ),
                         ),
                       ),
                       if ((eq.ratePerAcre != null && eq.ratePerAcre! > 0) ||
@@ -507,7 +548,9 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
             ],
           ),
         ),
-        SizedBox(height: spacing.lg),
+        SizedBox(height: spacing.md),
+        FurrowDivider(verticalPadding: spacing.xs),
+        SizedBox(height: spacing.md),
 
         // Description
         AppCard(
@@ -620,22 +663,53 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
                         ],
                       ),
                     ),
-                    if (widget.onOwnerTap != null)
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        size: sizes.iconLg,
-                        color: colors.textMuted,
-                      ),
-                  ],
-                ),
+                      if (owner != null) ...<Widget>[
+                        SizedBox(width: spacing.sm),
+                        TrustRing(
+                          ratingSum: owner.ratingSum,
+                          ratingCount: owner.ratingCount,
+                          newLabel: l10n.ratingNew,
+                          size: 48,
+                        ),
+                      ],
+                      if (widget.onOwnerTap != null)
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          size: sizes.iconLg,
+                          color: colors.textMuted,
+                        ),
+                    ],
+                  ),
                 if (ownerBadges.isNotEmpty) ...<Widget>[
                   SizedBox(height: spacing.md),
                   Wrap(
                     spacing: spacing.xs,
                     runSpacing: spacing.xs,
-                    children: ownerBadges
-                        .map((type) => BadgePill(type: type))
-                        .toList(growable: false),
+                    children: ownerBadges.map((type) {
+                      final (TrustBadgeKind kind, String label) = switch (type) {
+                        BadgePillType.verified => (
+                            TrustBadgeKind.verified,
+                            l10n.badgeVerified,
+                          ),
+                        BadgePillType.topLender => (
+                            TrustBadgeKind.topLender,
+                            l10n.badgeTopLender,
+                          ),
+                        BadgePillType.plus => (
+                            TrustBadgeKind.plus,
+                            l10n.badgePlus,
+                          ),
+                        BadgePillType.pro => (
+                            TrustBadgeKind.pro,
+                            l10n.badgePro,
+                          ),
+                        BadgePillType.featured => (
+                            TrustBadgeKind.verified,
+                            l10n.badgeFeatured,
+                          ),
+                      };
+                      return TrustBadge(kind: kind, label: label);
+                    }).toList(growable: false),
                   ),
                 ],
               ],

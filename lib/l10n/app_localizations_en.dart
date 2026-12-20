@@ -2478,4 +2478,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notFoundSubtitle =>
       'The page you opened does not exist or has moved.';
+
+  @override
+  String homeHeroHeadline(String season) => 'What do you need this *$season*?';
+
+  @override
+  String get homeHeroSeasonFallback => 'season';
+
+  @override
+  String greetingMorning(String name) => 'Good morning, $name';
+
+  @override
+  String greetingAfternoon(String name) => 'Good afternoon, $name';
+
+  @override
+  String greetingEvening(String name) => 'Good evening, $name';
+
+  @override
+  String get greetingMorningDefault => 'Good morning';
+
+  @override
+  String get greetingAfternoonDefault => 'Good afternoon';
+
+  @override
+  String get greetingEveningDefault => 'Good evening';
+
+  @override
+  String seasonBannerLine(String season) => '$season is on. Book early.';
+
+  @override
+  String get emptyBookingsFriendly =>
+      'No bookings yet. Find a tractor or harvester nearby when you need one.';
+
+  @override
+  String get emptyRequestsFriendly =>
+      'No requests yet. Farmers nearby will see your machines once listed.';
+
+  @override
+  String get emptyNotificationsFriendly =>
+      'All caught up. Booking updates and alerts will appear here.';
+
+  @override
+  String get emptyMyMachinesFriendly =>
+      'No machines listed yet. Add your tractor or harvester to start earning.';
 }

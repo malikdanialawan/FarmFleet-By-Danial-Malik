@@ -16,6 +16,7 @@ class AppButton extends StatefulWidget {
     required this.onPressed,
     this.variant = AppButtonVariant.primary,
     this.isLoading = false,
+    this.showSuccess = false,
     this.icon,
     this.trailingArrow = false,
     this.isExpanded = false,
@@ -26,6 +27,7 @@ class AppButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.isLoading = false,
+    this.showSuccess = false,
     this.icon,
     this.trailingArrow = false,
     this.isExpanded = false,
@@ -36,6 +38,7 @@ class AppButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.isLoading = false,
+    this.showSuccess = false,
     this.icon,
     this.trailingArrow = false,
     this.isExpanded = false,
@@ -46,6 +49,7 @@ class AppButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.isLoading = false,
+    this.showSuccess = false,
     this.icon,
     this.trailingArrow = false,
     this.isExpanded = false,
@@ -56,6 +60,7 @@ class AppButton extends StatefulWidget {
   final VoidCallback? onPressed;
   final AppButtonVariant variant;
   final bool isLoading;
+  final bool showSuccess;
   final IconData? icon;
   final bool trailingArrow;
   final bool isExpanded;
@@ -139,7 +144,9 @@ class _AppButtonState extends State<AppButton> {
     };
 
     final Widget child;
-    if (widget.isLoading) {
+    if (widget.showSuccess) {
+      child = _AnimatedCheckMark(color: foregroundColor, size: sizes.iconMd);
+    } else if (widget.isLoading) {
       child = Semantics(
         label: l10n.loading,
         child: SizedBox(
@@ -246,5 +253,84 @@ class _AppButtonState extends State<AppButton> {
         ),
       ),
     );
+  }
+}
+
+class _AnimatedCheckMark extends StatelessWidget {
+  const _AnimatedCheckMark({
+    required this.color,
+    required this.size,
+  });
+
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    if (disableAnimations) {
+      return Icon(Icons.check_rounded, size: size, color: color);
+    }
+
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeOutCubic,
+      builder: (context, progress, _) {
+        return RepaintBoundary(
+          child: CustomPaint(
+            size: Size.square(size),
+            painter: _CheckMarkPainter(progress: progress, color: color),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CheckMarkPainter extends CustomPainter {
+  const _CheckMarkPainter({
+    required this.progress,
+    required this.color,
+  });
+
+  final double progress;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.4
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    final p1 = Offset(size.width * 0.18, size.height * 0.52);
+    final p2 = Offset(size.width * 0.42, size.height * 0.74);
+    final p3 = Offset(size.width * 0.82, size.height * 0.28);
+
+    final path = Path()..moveTo(p1.dx, p1.dy);
+    if (progress <= 0.45) {
+      final t = (progress / 0.45).clamp(0.0, 1.0);
+      path.lineTo(
+        p1.dx + (p2.dx - p1.dx) * t,
+        p1.dy + (p2.dy - p1.dy) * t,
+      );
+    } else {
+      final t = ((progress - 0.45) / 0.55).clamp(0.0, 1.0);
+      path
+        ..lineTo(p2.dx, p2.dy)
+        ..lineTo(
+          p2.dx + (p3.dx - p2.dx) * t,
+          p2.dy + (p3.dy - p2.dy) * t,
+        );
+    }
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _CheckMarkPainter oldDelegate) {
+    return oldDelegate.progress != progress || oldDelegate.color != color;
   }
 }

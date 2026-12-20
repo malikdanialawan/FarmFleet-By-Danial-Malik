@@ -219,6 +219,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ? l10n.registerSubtitle
                   : l10n.loginSubtitle,
               bottomPadding: spacing.xxl + spacing.xl,
+              trailing: FarmFleetWordmark(
+                fontSize: 18,
+                color: colors.heroText,
+                curveColor: colors.accent,
+              ),
               leading: DecoratedBox(
                 decoration: BoxDecoration(
                   color: colors.accent,

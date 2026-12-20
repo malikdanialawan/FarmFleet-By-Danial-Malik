@@ -307,18 +307,17 @@ class _OwnerBookingsTabListState extends ConsumerState<_OwnerBookingsTabList> {
     }
     if (_paged.items.isEmpty) {
       return EmptyState(
-        icon: Icons.assignment_outlined,
+        icon: Icons.assignment_rounded,
         title: widget.enableQuickActions
             ? l10n.emptyRequestsTitle
             : l10n.emptyBookingsTitle,
         message: widget.enableQuickActions
-            ? l10n.emptyRequestsMessage
-            : l10n.emptyBookingsMessage,
+            ? l10n.emptyRequestsFriendly
+            : l10n.emptyBookingsFriendly,
       );
     }
 
-    return RefreshIndicator(
-      color: colors.primary,
+    return FurrowRefreshIndicator(
       onRefresh: _loadFirst,
       child: ListView.separated(
         padding: EdgeInsetsDirectional.all(spacing.lg),

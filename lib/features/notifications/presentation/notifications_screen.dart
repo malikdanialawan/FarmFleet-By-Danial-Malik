@@ -258,7 +258,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     return EmptyState(
                       icon: Icons.notifications_none_rounded,
                       title: l10n.emptyNotificationsTitle,
-                      message: l10n.emptyNotificationsMessage,
+                      message: l10n.emptyNotificationsFriendly,
                     );
                   }
 
@@ -266,8 +266,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                       combined.length >= NotificationRepository.maxRealtimeLimit &&
                       _hasMoreOlder;
 
-                  return RefreshIndicator(
-                    color: colors.primary,
+                  return FurrowRefreshIndicator(
                     onRefresh: () async {
                       _olderItems.clear();
                       _initialCursorFetched = false;
