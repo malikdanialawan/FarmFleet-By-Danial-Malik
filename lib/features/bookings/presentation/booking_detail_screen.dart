@@ -10,6 +10,7 @@ import 'package:farmfleet/features/auth/presentation/widgets/inline_alert_banner
 import 'package:farmfleet/features/bookings/domain/booking.dart';
 import 'package:farmfleet/features/bookings/presentation/booking_payment_section.dart';
 import 'package:farmfleet/features/bookings/presentation/booking_ui_helpers.dart';
+import 'package:farmfleet/features/bookings/presentation/dispute_form_sheet.dart';
 import 'package:farmfleet/features/reviews/presentation/booking_review_section.dart';
 import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -603,6 +604,18 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                         l10n: l10n,
                         spacing: spacing,
                       ),
+                      if (isOwner || isRenter) ...<Widget>[
+                        SizedBox(height: spacing.md),
+                        AppButton.secondary(
+                          label: l10n.somethingsWrongAction,
+                          icon: Icons.report_problem_outlined,
+                          isExpanded: true,
+                          onPressed: () => showDisputeFormSheet(
+                            context: context,
+                            bookingId: booking.id,
+                          ),
+                        ),
+                      ],
                       SizedBox(height: spacing.xl),
                     ],
                   ),

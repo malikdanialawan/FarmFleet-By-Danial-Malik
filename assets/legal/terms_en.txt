@@ -1,0 +1,23 @@
+[PLACEHOLDER - LEGAL REVIEW REQUIRED]
+
+FarmFleet Terms of Service (Draft Placeholder)
+
+This document is placeholder text provided for development and testing purposes only. It MUST be reviewed and replaced by qualified legal counsel before public launch in Pakistan.
+
+1. Marketplace Role
+FarmFleet is an online marketplace connecting owners and renters of agricultural machinery in Pakistan. FarmFleet does not own, operate, insure, or guarantee any machinery listed on the platform.
+
+2. Bookings & Payments
+Renters and owners agree on rental dates, rates, operator fees, transport, and any security deposits directly. FarmFleet does not hold escrow funds or security deposits.
+
+3. Plans & Commissions
+Owners may subscribe to Plus or Pro plans or feature listings via manual payment proof review. Applicable platform commissions are tracked per completed booking.
+
+4. Safety & Disputes
+Both parties must inspect machinery before handover and upon return. Any issues may be reported via the in-app dispute form for administrative review.
+
+5. Account Conduct
+Fraudulent listings, abusive behavior, or false payment proofs may result in account suspension.
+
+6. Contact
+For questions about these terms, contact FarmFleet Support via WhatsApp from Settings.

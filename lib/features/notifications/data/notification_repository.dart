@@ -113,13 +113,39 @@ class NotificationRepository {
     await _notificationsRef(uid).doc(notificationId).delete();
   }
 
+  /// Returns whether [targetUid] has enabled notifications for [type]
+  /// in `users/{targetUid}.notificationPrefs` (defaults to `true`).
+  Future<bool> isAllowedForUser({
+    required String targetUid,
+    required NotificationType type,
+  }) async {
+    final key = type.prefKey;
+    if (key == null) return true;
+    try {
+      final doc = await _firestore.collection('users').doc(targetUid).get();
+      final prefs = doc.data()?['notificationPrefs'];
+      if (prefs is Map) {
+        return prefs[key] as bool? ?? true;
+      }
+      return true;
+    } catch (_) {
+      return true;
+    }
+  }
+
   /// Writes a self-targeted `plan_expiry` notification permitted by `notifCreateOk`.
-  Future<NotificationItem> createPlanExpiryReminder({
+  Future<NotificationItem?> createPlanExpiryReminder({
     required String uid,
     required String title,
     required String body,
     String deepLink = '/plans',
   }) async {
+    final allowed = await isAllowedForUser(
+      targetUid: uid,
+      type: NotificationType.planExpiry,
+    );
+    if (!allowed) return null;
+
     final docRef = _notificationsRef(uid).doc();
     final item = NotificationItem(
       id: docRef.id,

@@ -80,6 +80,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.navProfile),
+        actions: <Widget>[
+          IconButton(
+            tooltip: l10n.settingsTitle,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => context.push('/settings'),
+          ),
+        ],
       ),
       body: SafeArea(
         child: userAsync.when(
@@ -353,7 +360,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           ],
                         ),
                       ),
-                      SizedBox(height: spacing.xl),
+                      SizedBox(height: spacing.md),
+
+                      AppButton.secondary(
+                        label: l10n.settingsTitle,
+                        icon: Icons.settings_outlined,
+                        isExpanded: true,
+                        onPressed: () => context.push('/settings'),
+                      ),
+                      SizedBox(height: spacing.md),
 
                       AppButton.secondary(
                         label: l10n.logoutAction,

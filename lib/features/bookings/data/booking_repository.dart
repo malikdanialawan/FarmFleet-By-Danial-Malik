@@ -34,7 +34,22 @@ class BookingRepository {
 
   static String _bookingDeepLink(String bookingId) => '/bookings/$bookingId';
 
-  void _enqueueCounterpartyNotification({
+  Future<bool> _isNotifAllowed(String targetUid, NotificationType type) async {
+    final key = type.prefKey;
+    if (key == null) return true;
+    try {
+      final snap = await _usersRef.doc(targetUid).get();
+      final prefs = snap.data()?['notificationPrefs'];
+      if (prefs is Map) {
+        return prefs[key] as bool? ?? true;
+      }
+      return true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  Future<void> _enqueueCounterpartyNotification({
     required WriteBatch batch,
     required String fromUid,
     required String targetUid,
@@ -42,7 +57,10 @@ class BookingRepository {
     required NotificationType type,
     required String title,
     required String body,
-  }) {
+  }) async {
+    if (!await _isNotifAllowed(targetUid, type)) {
+      return;
+    }
     final rawTitle = title.trim();
     final rawBody = body.trim();
     final trimmedTitle =
@@ -251,7 +269,7 @@ class BookingRepository {
 
     final batch = _firestore.batch();
     batch.set(bookingRef, booking.toMap(forCreate: true));
-    _enqueueCounterpartyNotification(
+    await _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: renterId,
       targetUid: equipment.ownerId,
@@ -283,7 +301,7 @@ class BookingRepository {
       'cancelledAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
     });
-    _enqueueCounterpartyNotification(
+    await _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: renterId,
       targetUid: ownerId,
@@ -339,7 +357,7 @@ class BookingRepository {
         },
       );
     }
-    _enqueueCounterpartyNotification(
+    await _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: ownerId,
       targetUid: renterId,
@@ -375,7 +393,7 @@ class BookingRepository {
       'rejectedAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
     });
-    _enqueueCounterpartyNotification(
+    await _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: ownerId,
       targetUid: renterId,
@@ -412,7 +430,7 @@ class BookingRepository {
       'cancelledAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
     });
-    _enqueueCounterpartyNotification(
+    await _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: ownerId,
       targetUid: renterId,
@@ -441,7 +459,7 @@ class BookingRepository {
         'pickupPhotos': List<String>.from(pickupPhotos),
       'updatedAt': FieldValue.serverTimestamp(),
     });
-    _enqueueCounterpartyNotification(
+    await _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: ownerId,
       targetUid: renterId,
@@ -470,7 +488,7 @@ class BookingRepository {
         'returnPhotos': List<String>.from(returnPhotos),
       'updatedAt': FieldValue.serverTimestamp(),
     });
-    _enqueueCounterpartyNotification(
+    await _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: ownerId,
       targetUid: renterId,
@@ -510,7 +528,7 @@ class BookingRepository {
     batch.update(_usersRef.doc(renterId), completedPatch);
     batch.update(_usersRef.doc(ownerId), completedPatch);
 
-    _enqueueCounterpartyNotification(
+    await _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: renterId,
       targetUid: ownerId,
@@ -563,7 +581,7 @@ class BookingRepository {
       'paymentMarkedAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
     });
-    _enqueueCounterpartyNotification(
+    await _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: renterId,
       targetUid: ownerId,
@@ -589,7 +607,7 @@ class BookingRepository {
       'receivedAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
     });
-    _enqueueCounterpartyNotification(
+    await _enqueueCounterpartyNotification(
       batch: batch,
       fromUid: ownerId,
       targetUid: renterId,

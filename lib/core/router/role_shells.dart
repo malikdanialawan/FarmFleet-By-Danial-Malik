@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:farmfleet/core/router/app_mode_provider.dart';
 import 'package:farmfleet/core/services/local_notification_service.dart';
 import 'package:farmfleet/core/widgets/widgets.dart';
+import 'package:farmfleet/features/auth/domain/app_user.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
 import 'package:farmfleet/features/bookings/presentation/owner_requests_screen.dart';
 import 'package:farmfleet/features/bookings/presentation/renter_bookings_screen.dart';
@@ -76,6 +77,8 @@ class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
     final l10n = AppLocalizations.of(context);
     final unreadCount = ref.watch(unreadNotificationsCountProvider);
     final uid = ref.watch(authStateProvider).value?.uid;
+    final isAdmin =
+        ref.watch(currentUserDocProvider).value?.role == UserRole.admin;
 
     ref.listen<AsyncValue<List<NotificationItem>>>(
       recentNotificationsStreamProvider,
@@ -102,6 +105,10 @@ class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
       bottomNavigationBar: AppBottomNavBar(
         currentIndex: _currentIndex,
         onTap: (index) {
+          if (isAdmin && index == 5) {
+            context.go('/admin');
+            return;
+          }
           setState(() {
             _currentIndex = index;
           });
@@ -133,6 +140,12 @@ class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
             selectedIcon: Icons.person_rounded,
             label: l10n.navProfile,
           ),
+          if (isAdmin)
+            AppBottomNavItem(
+              icon: Icons.admin_panel_settings_outlined,
+              selectedIcon: Icons.admin_panel_settings_rounded,
+              label: l10n.navAdmin,
+            ),
         ],
       ),
     );
@@ -196,6 +209,8 @@ class _RenterShellScreenState extends ConsumerState<RenterShellScreen> {
     final l10n = AppLocalizations.of(context);
     final unreadCount = ref.watch(unreadNotificationsCountProvider);
     final uid = ref.watch(authStateProvider).value?.uid;
+    final isAdmin =
+        ref.watch(currentUserDocProvider).value?.role == UserRole.admin;
 
     ref.listen<AsyncValue<List<NotificationItem>>>(
       recentNotificationsStreamProvider,
@@ -228,6 +243,10 @@ class _RenterShellScreenState extends ConsumerState<RenterShellScreen> {
       bottomNavigationBar: AppBottomNavBar(
         currentIndex: _currentIndex,
         onTap: (index) {
+          if (isAdmin && index == 5) {
+            context.go('/admin');
+            return;
+          }
           setState(() {
             _currentIndex = index;
           });
@@ -259,6 +278,12 @@ class _RenterShellScreenState extends ConsumerState<RenterShellScreen> {
             selectedIcon: Icons.person_rounded,
             label: l10n.navProfile,
           ),
+          if (isAdmin)
+            AppBottomNavItem(
+              icon: Icons.admin_panel_settings_outlined,
+              selectedIcon: Icons.admin_panel_settings_rounded,
+              label: l10n.navAdmin,
+            ),
         ],
       ),
     );

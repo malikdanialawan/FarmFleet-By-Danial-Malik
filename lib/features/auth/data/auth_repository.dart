@@ -328,6 +328,70 @@ class AuthRepository {
     });
   }
 
+  /// Updates client-editable profile fields (`name`, `city`, `photoUrl`).
+  Future<void> updateProfile({
+    required String uid,
+    required String name,
+    required String city,
+    String? photoUrl,
+  }) async {
+    final payload = <String, dynamic>{
+      'name': name.trim(),
+      'city': city.trim(),
+      if (photoUrl != null) 'photoUrl': photoUrl.trim(),
+    };
+    await _usersRef.doc(uid).update(payload);
+  }
+
+  /// Deletes `users/{uid}/private/contact`, all `users/{uid}/notifications`
+  /// in paginated batches, and `users/{uid}`.
+  Future<void> deleteUserFirestoreData(String uid) async {
+    // 1. Delete private contact doc.
+    try {
+      await _privateContactRef(uid).delete();
+    } catch (_) {
+      // Ignore if already absent.
+    }
+
+    // 2. Delete notifications in pages of 15.
+    final notifsRef = _usersRef.doc(uid).collection('notifications');
+    while (true) {
+      final snap = await notifsRef.limit(15).get();
+      if (snap.docs.isEmpty) break;
+      final batch = _firestore.batch();
+      for (final doc in snap.docs) {
+        batch.delete(doc.reference);
+      }
+      await batch.commit();
+      if (snap.docs.length < 15) break;
+    }
+
+    // 3. Delete user document.
+    await _usersRef.doc(uid).delete();
+  }
+
+  /// Re-authenticates the signed-in email/phone user with their password.
+  Future<void> reauthenticateWithPassword(String password) async {
+    final user = _firebaseAuth.currentUser;
+    final email = user?.email;
+    if (user == null || email == null || email.isEmpty) {
+      throw const AuthFailure(AuthErrorCode.unknown);
+    }
+    final credential = EmailAuthProvider.credential(
+      email: email,
+      password: password,
+    );
+    await user.reauthenticateWithCredential(credential);
+  }
+
+  /// Deletes the Firebase Auth account. May throw `FirebaseAuthException`
+  /// with code `requires-recent-login`.
+  Future<void> deleteCurrentAuthUser() async {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) return;
+    await user.delete();
+  }
+
   /// Promotes a renter's `accountType` to `'owner'` (or `'both'` if they
   /// already have bookings as a renter) the first time they publish a machine.
   ///

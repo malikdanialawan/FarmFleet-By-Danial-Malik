@@ -1999,4 +1999,480 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get earnTotalOwed => 'کل واجب الادا کمیشن';
+
+  @override
+  String get cancel => 'منسوخ';
+
+  @override
+  String get planPlusName => 'پلس';
+
+  @override
+  String get planProName => 'پرو';
+
+  @override
+  String get save => 'محفوظ کریں';
+
+  @override
+  String get confirm => 'تصدیق کریں';
+
+  @override
+  String get deleteAction => 'حذف کریں';
+
+  @override
+  String get profileNameError => 'کم از کم 2 حروف کا نام درج کریں';
+
+  @override
+  String get navAdmin => 'ایڈمن';
+
+  @override
+  String get goHomeAction => 'ہوم پر جائیں';
+
+  @override
+  String get adminPanelTitle => 'ایڈمن پینل';
+
+  @override
+  String get adminOverviewTitle => 'جائزہ';
+
+  @override
+  String get adminApproxNote =>
+      'اعداد و شمار تقریباً ہیں اور صفحہ وار ریکارڈ پر مبنی ہیں۔';
+
+  @override
+  String get adminMetricUsers => 'صارفین (تقریباً)';
+
+  @override
+  String get adminMetricActiveMachines => 'فعال مشینیں (تقریباً)';
+
+  @override
+  String get adminMetricBookingsMonth => 'اس ماہ کی بکنگز (تقریباً)';
+
+  @override
+  String get adminMetricGmvMonth => 'اس ماہ کا جی ایم وی (تقریباً)';
+
+  @override
+  String get adminToolsSection => 'انتظام';
+
+  @override
+  String get adminPaymentRequests => 'ادائیگی کی درخواستیں';
+
+  @override
+  String get adminUsers => 'صارفین';
+
+  @override
+  String get adminListings => 'لسٹنگز';
+
+  @override
+  String get adminBookings => 'بکنگز';
+
+  @override
+  String get adminCommissions => 'کمیشن لیجر';
+
+  @override
+  String get adminReports => 'رپورٹس';
+
+  @override
+  String get adminDisputes => 'تنازعات';
+
+  @override
+  String get adminBroadcast => 'براڈکاسٹ';
+
+  @override
+  String get adminConfig => 'ایپ سیٹنگز';
+
+  @override
+  String get adminAccessDenied => 'ایڈمن رسائی درکار ہے';
+
+  @override
+  String get adminAccessDeniedSubtitle =>
+      'آپ کو یہ حصہ دیکھنے کی اجازت نہیں ہے۔';
+
+  @override
+  String get adminSavedMessage => 'محفوظ ہو گیا۔';
+
+  @override
+  String get adminNoPendingPayments => 'کوئی زیر جائزہ ادائیگی درخواست نہیں۔';
+
+  @override
+  String get adminUserIdLabel => 'صارف آئی ڈی';
+
+  @override
+  String get adminEquipmentIdLabel => 'مشین آئی ڈی';
+
+  @override
+  String get adminApproveAction => 'منظور کریں';
+
+  @override
+  String get adminRejectPaymentTitle => 'ادائیگی درخواست مسترد کریں';
+
+  @override
+  String get adminNoteRequiredLabel => 'ایڈمن نوٹ (لازمی)';
+
+  @override
+  String get adminPaymentApprovedNotifTitle => 'پلان فعال ہو گیا';
+
+  @override
+  String adminPaymentApprovedNotifBody(String plan, String date) {
+    return 'آپ کی $plan درخواست $date تک منظور ہو گئی ہے۔';
+  }
+
+  @override
+  String get adminPaymentRejectedNotifTitle => 'ادائیگی درخواست مسترد';
+
+  @override
+  String adminPaymentRejectedNotifBody(String note) {
+    return 'وجہ: $note';
+  }
+
+  @override
+  String get adminSearchLoadedUsers =>
+      'لوڈ شدہ صارفین میں نام، شہر یا آئی ڈی سے تلاش کریں';
+
+  @override
+  String get adminNoResults => 'کوئی ریکارڈ نہیں ملا۔';
+
+  @override
+  String get adminSuspendedBadge => 'معطل';
+
+  @override
+  String get adminVerifiedToggle => 'تصدیق شدہ بیج';
+
+  @override
+  String get adminManualPlanTitle => 'دستی پلان فعال کریں';
+
+  @override
+  String get adminPlanExpiryLabel => 'اختتامی تاریخ';
+
+  @override
+  String get adminSuspendAction => 'صارف معطل کریں';
+
+  @override
+  String get adminUnsuspendAction => 'معطلی ختم کریں';
+
+  @override
+  String get adminSuspensionNoteRequired => 'معطلی کی وجہ (لازمی)';
+
+  @override
+  String get adminFilterAll => 'سب';
+
+  @override
+  String get adminPauseListingAction => 'نوٹ کے ساتھ روکیں';
+
+  @override
+  String get adminArchiveAction => 'آرکائیو کریں';
+
+  @override
+  String get adminMonthlyRevenueTitle => 'ماہانہ آمدنی کا اندازہ';
+
+  @override
+  String adminMonthlyRevenueBreakdown(String plans, String commissions) {
+    return 'پلانز: $plans · ادا شدہ کمیشن: $commissions';
+  }
+
+  @override
+  String get adminNoUnpaidCommissions => 'کوئی واجب الادا کمیشن باقی نہیں۔';
+
+  @override
+  String get adminMarkPaidAction => 'ادا شدہ نشان زد کریں';
+
+  @override
+  String get adminHideReviewAction => 'ریویو چھپائیں';
+
+  @override
+  String get adminDismissAction => 'خارج کریں';
+
+  @override
+  String get adminResolveAction => 'حل کریں';
+
+  @override
+  String adminBroadcastWarning(int max) {
+    return 'زیادہ سے زیادہ $max فعال صارفین کو نوٹیفکیشن بھیجتا ہے۔ احتیاط سے استعمال کریں۔';
+  }
+
+  @override
+  String get adminBroadcastTitleLabel => 'نوٹیفکیشن کا عنوان';
+
+  @override
+  String get adminBroadcastBodyLabel => 'پیغام کا متن';
+
+  @override
+  String get adminBroadcastSendAction => 'براڈکاسٹ بھیجیں';
+
+  @override
+  String adminBroadcastSent(int count) {
+    return '$count صارفین کو براڈکاسٹ بھیج دیا گیا۔';
+  }
+
+  @override
+  String get adminConfigAppSection => 'ایپ ترتیبات';
+
+  @override
+  String get adminApprovalModeLabel => 'لسٹنگ منظوری لازمی کریں';
+
+  @override
+  String get adminMinVersionLabel => 'کم از کم ورژن (مثلاً 1.0.0)';
+
+  @override
+  String get adminLatestVersionLabel => 'تازہ ترین ورژن (مثلاً 1.0.0)';
+
+  @override
+  String get adminConfigPaymentSection => 'ادائیگی کے اکاؤنٹس';
+
+  @override
+  String get adminInvoiceFooterLabel => 'انوائس فوٹر';
+
+  @override
+  String get adminConfigCategoriesSection => 'اقسام';
+
+  @override
+  String get adminAddCategoryAction => 'قسم شامل کریں';
+
+  @override
+  String get adminConfigSeasonsSection => 'موسم';
+
+  @override
+  String get adminAddSeasonAction => 'موسم شامل کریں';
+
+  @override
+  String get somethingsWrongAction => 'کوئی مسئلہ ہے';
+
+  @override
+  String get disputeFormTitle => 'مسئلہ رپورٹ کریں';
+
+  @override
+  String get disputeFormSubtitle =>
+      'بتائیں اس بکنگ میں کیا مسئلہ ہوا۔ ایڈمن اس کا جائزہ لے گا۔';
+
+  @override
+  String get disputeReasonLabel => 'وجہ';
+
+  @override
+  String get disputeReasonNoShow => 'مشین یا کرایہ دار نہیں آیا';
+
+  @override
+  String get disputeReasonDamage => 'مشین کو نقصان یا خرابی';
+
+  @override
+  String get disputeReasonPayment => 'ادائیگی کا اختلاف';
+
+  @override
+  String get disputeReasonNotAsDescribed => 'مشین تفصیل کے مطابق نہیں تھی';
+
+  @override
+  String get disputeReasonOther => 'دیگر';
+
+  @override
+  String get disputeDescriptionLabel =>
+      'تفصیل (اختیاری، زیادہ سے زیادہ 500 حروف)';
+
+  @override
+  String get disputeSubmitAction => 'تنازعہ جمع کریں';
+
+  @override
+  String get disputeSubmittedMessage => 'تنازعہ جائزے کے لیے جمع کر دیا گیا۔';
+
+  @override
+  String get settingsTitle => 'سیٹنگز';
+
+  @override
+  String get settingsEditProfile => 'پروفائل ترمیم کریں';
+
+  @override
+  String get settingsThemeLabel => 'ظاہری شکل';
+
+  @override
+  String get themeSystem => 'سسٹم';
+
+  @override
+  String get settingsLowDataMode => 'کم ڈیٹا موڈ';
+
+  @override
+  String get settingsLowDataSubtitle =>
+      'لسٹنگز دیکھتے وقت کم موبائل ڈیٹا استعمال کریں۔';
+
+  @override
+  String get settingsNotifPrefsTitle => 'نوٹیفکیشنز';
+
+  @override
+  String get notifPrefBooking => 'بکنگ اپڈیٹس';
+
+  @override
+  String get notifPrefPayment => 'ادائیگی اپڈیٹس';
+
+  @override
+  String get notifPrefReview => 'نئے ریویوز';
+
+  @override
+  String get notifPrefPlan => 'پلان اور اختتام کی اطلاع';
+
+  @override
+  String get settingsSupportSection => 'مدد اور قانونی معلومات';
+
+  @override
+  String get helpCenterTitle => 'ہیلپ سینٹر';
+
+  @override
+  String get feedbackTitle => 'فیڈبیک بھیجیں';
+
+  @override
+  String get privacyPolicyTitle => 'پرائیویسی پالیسی';
+
+  @override
+  String get termsTitle => 'شرائطِ استعمال';
+
+  @override
+  String get aboutTitle => 'فارم فلیٹ کے بارے میں';
+
+  @override
+  String get settingsDeleteAccount => 'اکاؤنٹ حذف کریں';
+
+  @override
+  String get deleteAccountWarning =>
+      'یہ آپ کی پروفائل، رابطہ معلومات، نوٹیفکیشنز اور لاگ ان اکاؤنٹ مستقل طور پر حذف کر دے گا۔ تصدیق کے لیے DELETE لکھیں۔';
+
+  @override
+  String get deleteAccountTypePrompt => 'DELETE لکھیں';
+
+  @override
+  String get reauthTitle => 'اپنا پاس ورڈ درج کریں';
+
+  @override
+  String get reauthSubtitle =>
+      'حفاظت کے لیے اکاؤنٹ حذف کرنے سے پہلے اپنا پاس ورڈ دوبارہ درج کریں۔';
+
+  @override
+  String get profileUpdatedMessage => 'پروفائل اپڈیٹ ہو گئی۔';
+
+  @override
+  String get helpHowItWorksTitle => 'فارم فلیٹ کیسے کام کرتا ہے';
+
+  @override
+  String get helpStep1 =>
+      '1. اپنے شہر میں مشینیں دیکھیں یا قسم اور نرخ کے مطابق تلاش کریں۔';
+
+  @override
+  String get helpStep2 =>
+      '2. تاریخ، نرخ اور آپریٹر کے ساتھ بکنگ درخواست بھیجیں۔';
+
+  @override
+  String get helpStep3 =>
+      '3. مالک کے قبول کرنے کے بعد فون نمبر ظاہر ہو جاتے ہیں۔';
+
+  @override
+  String get helpStep4 =>
+      '4. کام مکمل ہونے پر واپسی کی تصدیق کریں اور ریویو دیں۔';
+
+  @override
+  String get helpFaqTitle => 'اکثر پوچھے جانے والے سوالات';
+
+  @override
+  String get faqQ1 => 'کیا فارم فلیٹ ادائیگی یا ڈپازٹ اپنے پاس رکھتا ہے؟';
+
+  @override
+  String get faqA1 =>
+      'نہیں۔ کرایہ دار براہِ راست نقد، جاز کیش، ایزی پیسہ یا بینک کے ذریعے مالک کو ادائیگی کرتے ہیں۔ سیکیورٹی ڈپازٹ دونوں فریقین آپس میں طے کرتے ہیں۔';
+
+  @override
+  String get faqQ2 => 'مجھے دوسرے فریق کا فون نمبر کب نظر آئے گا؟';
+
+  @override
+  String get faqA2 =>
+      'فون نمبر صرف مالک کی طرف سے بکنگ قبول ہونے کے بعد شیئر کیے جاتے ہیں۔';
+
+  @override
+  String get faqQ3 => 'میں اپنی زرعی مشینری کیسے شامل کروں؟';
+
+  @override
+  String get faqA3 =>
+      'پروفائل کھولیں، مالک موڈ پر جائیں اور مشین شامل کریں پر ٹیپ کریں۔';
+
+  @override
+  String get faqQ4 => 'اگر مشین خراب ہو جائے یا کوئی نہ آئے تو کیا کریں؟';
+
+  @override
+  String get faqA4 =>
+      'بکنگ کی تفصیل کھولیں اور کوئی مسئلہ ہے پر ٹیپ کر کے ایڈمن جائزے کے لیے تنازعہ جمع کریں۔';
+
+  @override
+  String get helpSafetyTitle => 'حفاظتی ہدایات';
+
+  @override
+  String get helpSafetyBody =>
+      'حوالگی اور واپسی کے وقت مشین کا معائنہ کریں اور تصاویر لیں۔ کام شروع کرنے سے پہلے آپریٹر فیس، ایندھن اور ٹرانسپورٹ طے کر لیں۔ بات چیت فارم فلیٹ چیٹ میں رکھیں۔';
+
+  @override
+  String get helpDisputePolicyTitle => 'تنازعہ اور نقصان کی پالیسی';
+
+  @override
+  String get helpDisputePolicyBody =>
+      'استعمال سے پہلے اور بعد میں مشین کی جانچ دونوں فریقین کی ذمہ داری ہے۔ اختلاف کی صورت میں بکنگ اسکرین سے واضح تفصیل کے ساتھ تنازعہ جمع کریں۔ ایڈمن جائزہ لے کر خلاف ورزی پر اکاؤنٹ معطل کر سکتے ہیں۔';
+
+  @override
+  String get helpPlansWorkTitle => 'پلانز کیسے کام کرتے ہیں';
+
+  @override
+  String get helpPlansWorkBody =>
+      'فری پلان میں 3 مشینیں (5% کمیشن)، پلس میں 15 مشینیں (3% کمیشن) اور پرو میں 200 مشینیں (1% کمیشن) شامل ہیں۔ جاز کیش، ایزی پیسہ یا بینک سے ادائیگی کر کے ٹرانزیکشن آئی ڈی جمع کریں۔';
+
+  @override
+  String aboutVersionBuild(String version, String build) {
+    return 'ورژن $version (بلڈ $build)';
+  }
+
+  @override
+  String get aboutDescription =>
+      'فارم فلیٹ پاکستان بھر میں زرعی مشینری کے مالکان اور کرایہ داروں کو سادہ اور باعزت بکنگ ٹولز کے ذریعے جوڑتا ہے۔';
+
+  @override
+  String get aboutCreditsTitle => 'کریڈٹس';
+
+  @override
+  String get aboutCreditsBody =>
+      'فلٹر، ریورپوڈ، فائربیس اور کلاؤڈنری کے ساتھ تیار کردہ۔ فونٹس: مینروپ اور نوٹو نستعلیق اردو۔';
+
+  @override
+  String get legalPlaceholderNotice =>
+      'عارضی متن: عوامی اجرا سے پہلے قانونی جائزہ ضروری ہے۔';
+
+  @override
+  String get feedbackCategoryLabel => 'قسم';
+
+  @override
+  String get feedbackCatGeneral => 'عمومی رائے';
+
+  @override
+  String get feedbackCatBug => 'خرابی کی اطلاع';
+
+  @override
+  String get feedbackCatFeature => 'نئی سہولت کی تجویز';
+
+  @override
+  String get feedbackMessageLabel => 'آپ کا پیغام';
+
+  @override
+  String get feedbackSubmitAction => 'فیڈبیک بھیجیں';
+
+  @override
+  String get feedbackSentMessage => 'آپ کے فیڈبیک کا شکریہ۔';
+
+  @override
+  String get forceUpdateTitle => 'اپڈیٹ ضروری ہے';
+
+  @override
+  String get forceUpdateSubtitle =>
+      'جاری رکھنے کے لیے فارم فلیٹ کا نیا ورژن انسٹال کریں۔';
+
+  @override
+  String forceUpdateVersionNote(String current, String requiredVersion) {
+    return 'موجودہ: $current · درکار: $requiredVersion';
+  }
+
+  @override
+  String get forceUpdateAction => 'ابھی اپڈیٹ کریں';
+
+  @override
+  String get notFoundTitle => 'صفحہ نہیں ملا';
+
+  @override
+  String get notFoundSubtitle =>
+      'جو صفحہ آپ نے کھولا وہ موجود نہیں یا منتقل ہو چکا ہے۔';
 }

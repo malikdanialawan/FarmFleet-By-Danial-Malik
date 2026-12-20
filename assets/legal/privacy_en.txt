@@ -1,0 +1,23 @@
+[PLACEHOLDER - LEGAL REVIEW REQUIRED]
+
+FarmFleet Privacy Policy (Draft Placeholder)
+
+This document is placeholder text provided for development and testing purposes only. It MUST be reviewed and replaced by qualified legal counsel before public launch in Pakistan.
+
+1. Information We Collect
+We collect your name, city, optional profile photo, and contact details (phone number and/or email address stored in a private subcollection). We also store listings, bookings, messages, reviews, payment proofs, disputes, and feedback you submit.
+
+2. How We Use Information
+We use your information to connect farm machinery owners and renters, process booking workflows, display approximate distances, send in-app and local notifications, and maintain platform safety.
+
+3. Contact Sharing
+Phone numbers are shared between a renter and an owner only after a booking is accepted.
+
+4. Data Storage and Images
+App data is stored in Firebase Cloud Firestore. Uploaded photos are compressed on your device and stored on Cloudinary.
+
+5. Your Choices & Account Deletion
+You can edit your profile, manage notification preferences, or permanently delete your account from Settings at any time.
+
+6. Contact
+For privacy questions, contact FarmFleet Support via WhatsApp from the Settings screen.

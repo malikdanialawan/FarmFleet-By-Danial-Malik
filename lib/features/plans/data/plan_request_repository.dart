@@ -151,20 +151,33 @@ class PlanRequestRepository {
       }
     }
 
-    final notifRef = _usersRef
-        .doc(request.userId)
-        .collection('notifications')
-        .doc();
-    final notif = NotificationItem(
-      id: notifRef.id,
-      fromUid: adminUid,
-      title: notificationTitle.trim(),
-      body: notificationBody.trim(),
-      type: approve ? NotificationType.planActive : NotificationType.planRejected,
-      deepLink: '/plans',
-      read: false,
-    );
-    batch.set(notifRef, notif.toMap(forCreate: true));
+    var allowPlanNotif = true;
+    try {
+      final targetDoc = await _usersRef.doc(request.userId).get();
+      final prefs = targetDoc.data()?['notificationPrefs'];
+      if (prefs is Map) {
+        allowPlanNotif = prefs['plan'] as bool? ?? true;
+      }
+    } catch (_) {}
+
+    if (allowPlanNotif) {
+      final notifRef = _usersRef
+          .doc(request.userId)
+          .collection('notifications')
+          .doc();
+      final notif = NotificationItem(
+        id: notifRef.id,
+        fromUid: adminUid,
+        title: notificationTitle.trim(),
+        body: notificationBody.trim(),
+        type: approve
+            ? NotificationType.planActive
+            : NotificationType.planRejected,
+        deepLink: '/plans',
+        read: false,
+      );
+      batch.set(notifRef, notif.toMap(forCreate: true));
+    }
 
     await batch.commit();
   }

@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:farmfleet/core/l10n/locale_provider.dart';
 import 'package:farmfleet/core/router/app_router.dart';
 import 'package:farmfleet/core/theme/theme.dart';
+import 'package:farmfleet/core/widgets/offline_banner.dart';
 import 'package:farmfleet/firebase_options.dart';
 import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -71,6 +72,22 @@ class FarmFleetApp extends ConsumerWidget {
       darkTheme: AppTheme.dark(locale),
       themeMode: themeMode,
       routerConfig: router,
+      builder: (context, child) {
+        final isOffline = ref.watch(isOfflineProvider);
+        return Column(
+          children: <Widget>[
+            if (isOffline)
+              SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 12, 6),
+                  child: const OfflineBanner(),
+                ),
+              ),
+            Expanded(child: child ?? const SizedBox.shrink()),
+          ],
+        );
+      },
     );
   }
 }

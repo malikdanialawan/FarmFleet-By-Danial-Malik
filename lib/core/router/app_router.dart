@@ -1,7 +1,14 @@
 import 'package:farmfleet/core/router/app_mode_provider.dart';
-import 'package:farmfleet/core/router/placeholder_screens.dart';
 import 'package:farmfleet/core/router/role_shells.dart';
 import 'package:farmfleet/core/widgets/dev_components_screen.dart';
+import 'package:farmfleet/core/widgets/system_screens.dart';
+import 'package:farmfleet/features/admin/presentation/admin_commissions_screen.dart';
+import 'package:farmfleet/features/admin/presentation/admin_config_screen.dart';
+import 'package:farmfleet/features/admin/presentation/admin_home_screen.dart';
+import 'package:farmfleet/features/admin/presentation/admin_listings_bookings_screen.dart';
+import 'package:farmfleet/features/admin/presentation/admin_moderation_screen.dart';
+import 'package:farmfleet/features/admin/presentation/admin_payments_screen.dart';
+import 'package:farmfleet/features/admin/presentation/admin_users_screen.dart';
 import 'package:farmfleet/features/auth/domain/app_user.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
 import 'package:farmfleet/features/auth/presentation/forgot_password_screen.dart';
@@ -20,6 +27,10 @@ import 'package:farmfleet/features/listings/presentation/machine_wizard_screen.d
 import 'package:farmfleet/features/plans/domain/payment_request.dart';
 import 'package:farmfleet/features/plans/presentation/plans_screen.dart';
 import 'package:farmfleet/features/profile/presentation/owner_public_profile_screen.dart';
+import 'package:farmfleet/features/settings/presentation/edit_profile_screen.dart';
+import 'package:farmfleet/features/settings/presentation/info_pages.dart';
+import 'package:farmfleet/features/settings/presentation/settings_providers.dart';
+import 'package:farmfleet/features/settings/presentation/settings_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -43,6 +54,8 @@ abstract final class AppRoutes {
   static const String bookingDetail = '/bookings/:id';
   static const String plans = '/plans';
   static const String adminHome = '/admin';
+  static const String settings = '/settings';
+  static const String forceUpdate = '/force-update';
   static const String devComponents = '/dev/components';
 }
 
@@ -66,6 +79,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   ref.listen<AsyncValue<AppUser?>>(currentUserDocProvider, (_, _) {
     refreshNotifier.notify();
   });
+  ref.listen<bool>(forceUpdateRequiredProvider, (_, _) {
+    refreshNotifier.notify();
+  });
 
   const authGateRoutes = <String>{
     AppRoutes.splash,
@@ -80,8 +96,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: AppRoutes.splash,
     refreshListenable: refreshNotifier,
+    errorBuilder: (context, state) => const NotFoundScreen(),
     redirect: (context, state) {
       final location = state.matchedLocation;
+      final forceUpdate = ref.read(forceUpdateRequiredProvider);
+      if (forceUpdate) {
+        return location == AppRoutes.forceUpdate
+            ? null
+            : AppRoutes.forceUpdate;
+      }
+      if (location == AppRoutes.forceUpdate) {
+        return AppRoutes.splash;
+      }
+
       final authState = ref.read(authStateProvider);
       final userDocState = ref.read(currentUserDocProvider);
       final onboarding = ref.read(onboardingProvider);
@@ -153,18 +180,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : AppRoutes.profileSetup;
       }
 
-      // Role routing: admin -> admin home; otherwise -> active mode shell.
+      // Role routing: admin -> admin home on auth gate; non-admin blocked from /admin*.
       if (appUser.role == UserRole.admin) {
-        if (authGateRoutes.contains(location) ||
-            location == AppRoutes.renterHome ||
-            location == AppRoutes.ownerHome) {
+        if (authGateRoutes.contains(location)) {
           return AppRoutes.adminHome;
         }
         return null;
       }
 
       if (authGateRoutes.contains(location) ||
-          location == AppRoutes.adminHome) {
+          location == AppRoutes.adminHome ||
+          location.startsWith('${AppRoutes.adminHome}/')) {
         final activeMode = ref.read(appModeProvider);
         return activeMode == ActiveAppMode.owner
             ? AppRoutes.ownerHome
@@ -330,8 +356,83 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const PlanRequestsScreen(),
       ),
       GoRoute(
+        path: AppRoutes.forceUpdate,
+        builder: (context, state) => const ForceUpdateScreen(),
+      ),
+      GoRoute(
         path: AppRoutes.adminHome,
-        builder: (context, state) => const AdminHomePlaceholderScreen(),
+        builder: (context, state) => const AdminHomeScreen(),
+      ),
+      GoRoute(
+        path: '/admin/payments',
+        builder: (context, state) => const AdminPaymentsScreen(),
+      ),
+      GoRoute(
+        path: '/admin/users',
+        builder: (context, state) => const AdminUsersScreen(),
+      ),
+      GoRoute(
+        path: '/admin/users/:uid',
+        builder: (context, state) =>
+            AdminUserDetailScreen(uid: state.pathParameters['uid'] ?? ''),
+      ),
+      GoRoute(
+        path: '/admin/listings',
+        builder: (context, state) => const AdminListingsScreen(),
+      ),
+      GoRoute(
+        path: '/admin/bookings',
+        builder: (context, state) => const AdminBookingsScreen(),
+      ),
+      GoRoute(
+        path: '/admin/commissions',
+        builder: (context, state) => const AdminCommissionsScreen(),
+      ),
+      GoRoute(
+        path: '/admin/reports',
+        builder: (context, state) => const AdminReportsScreen(),
+      ),
+      GoRoute(
+        path: '/admin/disputes',
+        builder: (context, state) => const AdminDisputesScreen(),
+      ),
+      GoRoute(
+        path: '/admin/broadcast',
+        builder: (context, state) => const AdminBroadcastScreen(),
+      ),
+      GoRoute(
+        path: '/admin/config',
+        builder: (context, state) => const AdminConfigScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/settings/profile',
+        builder: (context, state) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: '/settings/help',
+        builder: (context, state) => const HelpCenterScreen(),
+      ),
+      GoRoute(
+        path: '/settings/about',
+        builder: (context, state) => const AboutScreen(),
+      ),
+      GoRoute(
+        path: '/settings/privacy',
+        builder: (context, state) =>
+            const LegalDocumentScreen(docType: LegalDocType.privacy),
+      ),
+      GoRoute(
+        path: '/settings/terms',
+        builder: (context, state) =>
+            const LegalDocumentScreen(docType: LegalDocType.terms),
+      ),
+      GoRoute(
+        path: '/settings/feedback',
+        builder: (context, state) => const FeedbackScreen(),
       ),
       GoRoute(
         path: AppRoutes.devComponents,

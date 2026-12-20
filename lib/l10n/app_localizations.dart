@@ -3637,6 +3637,882 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total commission owed'**
   String get earnTotalOwed;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @planPlusName.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus'**
+  String get planPlusName;
+
+  /// No description provided for @planProName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get planProName;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAction;
+
+  /// No description provided for @profileNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name with at least 2 characters'**
+  String get profileNameError;
+
+  /// No description provided for @navAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get navAdmin;
+
+  /// No description provided for @goHomeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go home'**
+  String get goHomeAction;
+
+  /// No description provided for @adminPanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin panel'**
+  String get adminPanelTitle;
+
+  /// No description provided for @adminOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get adminOverviewTitle;
+
+  /// No description provided for @adminApproxNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts are approximate, based on paginated reads.'**
+  String get adminApproxNote;
+
+  /// No description provided for @adminMetricUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users (approx.)'**
+  String get adminMetricUsers;
+
+  /// No description provided for @adminMetricActiveMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'Active machines (approx.)'**
+  String get adminMetricActiveMachines;
+
+  /// No description provided for @adminMetricBookingsMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings this month (approx.)'**
+  String get adminMetricBookingsMonth;
+
+  /// No description provided for @adminMetricGmvMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'GMV this month (approx.)'**
+  String get adminMetricGmvMonth;
+
+  /// No description provided for @adminToolsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Management'**
+  String get adminToolsSection;
+
+  /// No description provided for @adminPaymentRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment requests'**
+  String get adminPaymentRequests;
+
+  /// No description provided for @adminUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get adminUsers;
+
+  /// No description provided for @adminListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Listings'**
+  String get adminListings;
+
+  /// No description provided for @adminBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get adminBookings;
+
+  /// No description provided for @adminCommissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission ledger'**
+  String get adminCommissions;
+
+  /// No description provided for @adminReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get adminReports;
+
+  /// No description provided for @adminDisputes.
+  ///
+  /// In en, this message translates to:
+  /// **'Disputes'**
+  String get adminDisputes;
+
+  /// No description provided for @adminBroadcast.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast'**
+  String get adminBroadcast;
+
+  /// No description provided for @adminConfig.
+  ///
+  /// In en, this message translates to:
+  /// **'App config'**
+  String get adminConfig;
+
+  /// No description provided for @adminAccessDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin access required'**
+  String get adminAccessDenied;
+
+  /// No description provided for @adminAccessDeniedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to view this area.'**
+  String get adminAccessDeniedSubtitle;
+
+  /// No description provided for @adminSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get adminSavedMessage;
+
+  /// No description provided for @adminNoPendingPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending payment requests.'**
+  String get adminNoPendingPayments;
+
+  /// No description provided for @adminUserIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'User ID'**
+  String get adminUserIdLabel;
+
+  /// No description provided for @adminEquipmentIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine ID'**
+  String get adminEquipmentIdLabel;
+
+  /// No description provided for @adminApproveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get adminApproveAction;
+
+  /// No description provided for @adminRejectPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject payment request'**
+  String get adminRejectPaymentTitle;
+
+  /// No description provided for @adminNoteRequiredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin note (required)'**
+  String get adminNoteRequiredLabel;
+
+  /// No description provided for @adminPaymentApprovedNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan activated'**
+  String get adminPaymentApprovedNotifTitle;
+
+  /// No description provided for @adminPaymentApprovedNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plan} request is approved until {date}.'**
+  String adminPaymentApprovedNotifBody(String plan, String date);
+
+  /// No description provided for @adminPaymentRejectedNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment request rejected'**
+  String get adminPaymentRejectedNotifTitle;
+
+  /// No description provided for @adminPaymentRejectedNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {note}'**
+  String adminPaymentRejectedNotifBody(String note);
+
+  /// No description provided for @adminSearchLoadedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter loaded users by name, city, or ID'**
+  String get adminSearchLoadedUsers;
+
+  /// No description provided for @adminNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found.'**
+  String get adminNoResults;
+
+  /// No description provided for @adminSuspendedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get adminSuspendedBadge;
+
+  /// No description provided for @adminVerifiedToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified badge'**
+  String get adminVerifiedToggle;
+
+  /// No description provided for @adminManualPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual plan activation'**
+  String get adminManualPlanTitle;
+
+  /// No description provided for @adminPlanExpiryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get adminPlanExpiryLabel;
+
+  /// No description provided for @adminSuspendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend user'**
+  String get adminSuspendAction;
+
+  /// No description provided for @adminUnsuspendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsuspend user'**
+  String get adminUnsuspendAction;
+
+  /// No description provided for @adminSuspensionNoteRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspension reason (required)'**
+  String get adminSuspensionNoteRequired;
+
+  /// No description provided for @adminFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adminFilterAll;
+
+  /// No description provided for @adminPauseListingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause with note'**
+  String get adminPauseListingAction;
+
+  /// No description provided for @adminArchiveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get adminArchiveAction;
+
+  /// No description provided for @adminMonthlyRevenueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly revenue estimate'**
+  String get adminMonthlyRevenueTitle;
+
+  /// No description provided for @adminMonthlyRevenueBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans: {plans} · Paid commissions: {commissions}'**
+  String adminMonthlyRevenueBreakdown(String plans, String commissions);
+
+  /// No description provided for @adminNoUnpaidCommissions.
+  ///
+  /// In en, this message translates to:
+  /// **'No unpaid completed commissions.'**
+  String get adminNoUnpaidCommissions;
+
+  /// No description provided for @adminMarkPaidAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get adminMarkPaidAction;
+
+  /// No description provided for @adminHideReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide review'**
+  String get adminHideReviewAction;
+
+  /// No description provided for @adminDismissAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get adminDismissAction;
+
+  /// No description provided for @adminResolveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve'**
+  String get adminResolveAction;
+
+  /// No description provided for @adminBroadcastWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends a notification to up to {max} active users. Use carefully.'**
+  String adminBroadcastWarning(int max);
+
+  /// No description provided for @adminBroadcastTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification title'**
+  String get adminBroadcastTitleLabel;
+
+  /// No description provided for @adminBroadcastBodyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Message body'**
+  String get adminBroadcastBodyLabel;
+
+  /// No description provided for @adminBroadcastSendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send broadcast'**
+  String get adminBroadcastSendAction;
+
+  /// No description provided for @adminBroadcastSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast sent to {count} users.'**
+  String adminBroadcastSent(int count);
+
+  /// No description provided for @adminConfigAppSection.
+  ///
+  /// In en, this message translates to:
+  /// **'App settings'**
+  String get adminConfigAppSection;
+
+  /// No description provided for @adminApprovalModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Require listing approval'**
+  String get adminApprovalModeLabel;
+
+  /// No description provided for @adminMinVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum version (e.g. 1.0.0)'**
+  String get adminMinVersionLabel;
+
+  /// No description provided for @adminLatestVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest version (e.g. 1.0.0)'**
+  String get adminLatestVersionLabel;
+
+  /// No description provided for @adminConfigPaymentSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment accounts'**
+  String get adminConfigPaymentSection;
+
+  /// No description provided for @adminInvoiceFooterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice footer'**
+  String get adminInvoiceFooterLabel;
+
+  /// No description provided for @adminConfigCategoriesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get adminConfigCategoriesSection;
+
+  /// No description provided for @adminAddCategoryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get adminAddCategoryAction;
+
+  /// No description provided for @adminConfigSeasonsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons'**
+  String get adminConfigSeasonsSection;
+
+  /// No description provided for @adminAddSeasonAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add season'**
+  String get adminAddSeasonAction;
+
+  /// No description provided for @somethingsWrongAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Something\'s wrong'**
+  String get somethingsWrongAction;
+
+  /// No description provided for @disputeFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get disputeFormTitle;
+
+  /// No description provided for @disputeFormSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what went wrong with this booking. An admin will review it.'**
+  String get disputeFormSubtitle;
+
+  /// No description provided for @disputeReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get disputeReasonLabel;
+
+  /// No description provided for @disputeReasonNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine or renter did not show up'**
+  String get disputeReasonNoShow;
+
+  /// No description provided for @disputeReasonDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine damage or breakdown'**
+  String get disputeReasonDamage;
+
+  /// No description provided for @disputeReasonPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment disagreement'**
+  String get disputeReasonPayment;
+
+  /// No description provided for @disputeReasonNotAsDescribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine not as described'**
+  String get disputeReasonNotAsDescribed;
+
+  /// No description provided for @disputeReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get disputeReasonOther;
+
+  /// No description provided for @disputeDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional, max 500 characters)'**
+  String get disputeDescriptionLabel;
+
+  /// No description provided for @disputeSubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit dispute'**
+  String get disputeSubmitAction;
+
+  /// No description provided for @disputeSubmittedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispute submitted for review.'**
+  String get disputeSubmittedMessage;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get settingsEditProfile;
+
+  /// No description provided for @settingsThemeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsThemeLabel;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @settingsLowDataMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-data mode'**
+  String get settingsLowDataMode;
+
+  /// No description provided for @settingsLowDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use less mobile data when browsing listings.'**
+  String get settingsLowDataSubtitle;
+
+  /// No description provided for @settingsNotifPrefsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifPrefsTitle;
+
+  /// No description provided for @notifPrefBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking updates'**
+  String get notifPrefBooking;
+
+  /// No description provided for @notifPrefPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment updates'**
+  String get notifPrefPayment;
+
+  /// No description provided for @notifPrefReview.
+  ///
+  /// In en, this message translates to:
+  /// **'New reviews'**
+  String get notifPrefReview;
+
+  /// No description provided for @notifPrefPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan and expiry alerts'**
+  String get notifPrefPlan;
+
+  /// No description provided for @settingsSupportSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and legal'**
+  String get settingsSupportSection;
+
+  /// No description provided for @helpCenterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help Center'**
+  String get helpCenterTitle;
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedbackTitle;
+
+  /// No description provided for @privacyPolicyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicyTitle;
+
+  /// No description provided for @termsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsTitle;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About FarmFleet'**
+  String get aboutTitle;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @deleteAccountWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your profile, contact info, notifications, and login account. Type DELETE to confirm.'**
+  String get deleteAccountWarning;
+
+  /// No description provided for @deleteAccountTypePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE'**
+  String get deleteAccountTypePrompt;
+
+  /// No description provided for @reauthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password'**
+  String get reauthTitle;
+
+  /// No description provided for @reauthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For security, enter your password to finish deleting your account.'**
+  String get reauthSubtitle;
+
+  /// No description provided for @profileUpdatedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated.'**
+  String get profileUpdatedMessage;
+
+  /// No description provided for @helpHowItWorksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How FarmFleet works'**
+  String get helpHowItWorksTitle;
+
+  /// No description provided for @helpStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Browse machines in your city or search by category and rate.'**
+  String get helpStep1;
+
+  /// No description provided for @helpStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Send a booking request with dates, rate basis, and optional operator.'**
+  String get helpStep2;
+
+  /// No description provided for @helpStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Once the owner accepts, phone numbers unlock so you can coordinate handover.'**
+  String get helpStep3;
+
+  /// No description provided for @helpStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Confirm return on completion and leave an honest review.'**
+  String get helpStep4;
+
+  /// No description provided for @helpFaqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get helpFaqTitle;
+
+  /// No description provided for @faqQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'Does FarmFleet hold payments or deposits?'**
+  String get faqQ1;
+
+  /// No description provided for @faqA1.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Renters pay owners directly by Cash, JazzCash, Easypaisa, or bank transfer. Security deposits are agreed directly between both parties.'**
+  String get faqA1;
+
+  /// No description provided for @faqQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'When can I see the other person\'s phone number?'**
+  String get faqQ2;
+
+  /// No description provided for @faqA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers are shared only after the owner accepts the booking request.'**
+  String get faqA2;
+
+  /// No description provided for @faqQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I list my own farm machinery?'**
+  String get faqQ3;
+
+  /// No description provided for @faqA3.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Profile and switch to Owner mode, then tap Add machine.'**
+  String get faqA3;
+
+  /// No description provided for @faqQ4.
+  ///
+  /// In en, this message translates to:
+  /// **'What if a machine breaks down or someone does not show up?'**
+  String get faqQ4;
+
+  /// No description provided for @faqA4.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the booking detail screen and tap Something\'s wrong to raise a dispute for admin review.'**
+  String get faqA4;
+
+  /// No description provided for @helpSafetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety tips'**
+  String get helpSafetyTitle;
+
+  /// No description provided for @helpSafetyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the machine and take photos at handover and return. Confirm operator charges, fuel, and transport before work begins. Keep communication inside FarmFleet chat.'**
+  String get helpSafetyBody;
+
+  /// No description provided for @helpDisputePolicyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispute and damage policy'**
+  String get helpDisputePolicyTitle;
+
+  /// No description provided for @helpDisputePolicyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Renters and owners are responsible for inspecting equipment before and after use. If a disagreement occurs, submit a dispute from the booking screen with clear details. Admins review disputes and may suspend accounts that violate platform rules.'**
+  String get helpDisputePolicyBody;
+
+  /// No description provided for @helpPlansWorkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How plans work'**
+  String get helpPlansWorkTitle;
+
+  /// No description provided for @helpPlansWorkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Free owners can list up to 3 machines (5% commission). Plus allows 15 machines (3% commission) and Pro allows 200 machines (1% commission). Pay via JazzCash, Easypaisa, or bank and submit your transaction ID for manual activation.'**
+  String get helpPlansWorkBody;
+
+  /// No description provided for @aboutVersionBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} (build {build})'**
+  String aboutVersionBuild(String version, String build);
+
+  /// No description provided for @aboutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'FarmFleet connects farm machinery owners and renters across Pakistan with simple, respectful booking tools.'**
+  String get aboutDescription;
+
+  /// No description provided for @aboutCreditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get aboutCreditsTitle;
+
+  /// No description provided for @aboutCreditsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Built with Flutter, Riverpod, Firebase, and Cloudinary. Fonts: Manrope and Noto Nastaliq Urdu.'**
+  String get aboutCreditsBody;
+
+  /// No description provided for @legalPlaceholderNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Placeholder text: requires legal review before public launch.'**
+  String get legalPlaceholderNotice;
+
+  /// No description provided for @feedbackCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get feedbackCategoryLabel;
+
+  /// No description provided for @feedbackCatGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General feedback'**
+  String get feedbackCatGeneral;
+
+  /// No description provided for @feedbackCatBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a bug'**
+  String get feedbackCatBug;
+
+  /// No description provided for @feedbackCatFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature suggestion'**
+  String get feedbackCatFeature;
+
+  /// No description provided for @feedbackMessageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get feedbackMessageLabel;
+
+  /// No description provided for @feedbackSubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedbackSubmitAction;
+
+  /// No description provided for @feedbackSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your feedback.'**
+  String get feedbackSentMessage;
+
+  /// No description provided for @forceUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get forceUpdateTitle;
+
+  /// No description provided for @forceUpdateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version of FarmFleet is required to continue.'**
+  String get forceUpdateSubtitle;
+
+  /// No description provided for @forceUpdateVersionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed: {current} · Required: {requiredVersion}'**
+  String forceUpdateVersionNote(String current, String requiredVersion);
+
+  /// No description provided for @forceUpdateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get forceUpdateAction;
+
+  /// No description provided for @notFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get notFoundTitle;
+
+  /// No description provided for @notFoundSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The page you opened does not exist or has moved.'**
+  String get notFoundSubtitle;
 }
 
 class _AppLocalizationsDelegate

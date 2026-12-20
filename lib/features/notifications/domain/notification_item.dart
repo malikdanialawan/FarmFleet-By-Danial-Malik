@@ -29,6 +29,28 @@ enum NotificationType {
     }
     return NotificationType.broadcast;
   }
+
+  /// Maps this notification type to the corresponding `users/{uid}.notificationPrefs` key,
+  /// or `null` for admin broadcasts which are always delivered.
+  String? get prefKey {
+    return switch (this) {
+      NotificationType.bookingRequest ||
+      NotificationType.bookingAccepted ||
+      NotificationType.bookingRejected ||
+      NotificationType.bookingCancelled ||
+      NotificationType.bookingStarted ||
+      NotificationType.bookingReturned ||
+      NotificationType.bookingCompleted ||
+      NotificationType.requestResponse => 'booking',
+      NotificationType.paymentMarked ||
+      NotificationType.paymentReceived => 'payment',
+      NotificationType.review => 'review',
+      NotificationType.planActive ||
+      NotificationType.planRejected ||
+      NotificationType.planExpiry => 'plan',
+      NotificationType.broadcast => null,
+    };
+  }
 }
 
 @immutable

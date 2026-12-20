@@ -65,21 +65,31 @@ class ReviewRepository {
     });
 
     if (notificationTitle != null && notificationBody != null) {
-      final notifRef = _usersRef
-          .doc(toUserId)
-          .collection('notifications')
-          .doc();
-      final notif = NotificationItem(
-        id: notifRef.id,
-        fromUid: fromUserId,
-        title: notificationTitle.trim(),
-        body: notificationBody.trim(),
-        type: NotificationType.review,
-        bookingId: bookingId,
-        deepLink: '/bookings/$bookingId',
-        read: false,
-      );
-      batch.set(notifRef, notif.toMap(forCreate: true));
+      var allowNotif = true;
+      try {
+        final targetDoc = await _usersRef.doc(toUserId).get();
+        final prefs = targetDoc.data()?['notificationPrefs'];
+        if (prefs is Map) {
+          allowNotif = prefs['review'] as bool? ?? true;
+        }
+      } catch (_) {}
+      if (allowNotif) {
+        final notifRef = _usersRef
+            .doc(toUserId)
+            .collection('notifications')
+            .doc();
+        final notif = NotificationItem(
+          id: notifRef.id,
+          fromUid: fromUserId,
+          title: notificationTitle.trim(),
+          body: notificationBody.trim(),
+          type: NotificationType.review,
+          bookingId: bookingId,
+          deepLink: '/bookings/$bookingId',
+          read: false,
+        );
+        batch.set(notifRef, notif.toMap(forCreate: true));
+      }
     }
 
     await batch.commit();

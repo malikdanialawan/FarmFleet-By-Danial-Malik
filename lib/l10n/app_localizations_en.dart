@@ -2001,4 +2001,481 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get earnTotalOwed => 'Total commission owed';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get planPlusName => 'Plus';
+
+  @override
+  String get planProName => 'Pro';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String get profileNameError => 'Enter a name with at least 2 characters';
+
+  @override
+  String get navAdmin => 'Admin';
+
+  @override
+  String get goHomeAction => 'Go home';
+
+  @override
+  String get adminPanelTitle => 'Admin panel';
+
+  @override
+  String get adminOverviewTitle => 'Overview';
+
+  @override
+  String get adminApproxNote =>
+      'Counts are approximate, based on paginated reads.';
+
+  @override
+  String get adminMetricUsers => 'Users (approx.)';
+
+  @override
+  String get adminMetricActiveMachines => 'Active machines (approx.)';
+
+  @override
+  String get adminMetricBookingsMonth => 'Bookings this month (approx.)';
+
+  @override
+  String get adminMetricGmvMonth => 'GMV this month (approx.)';
+
+  @override
+  String get adminToolsSection => 'Management';
+
+  @override
+  String get adminPaymentRequests => 'Payment requests';
+
+  @override
+  String get adminUsers => 'Users';
+
+  @override
+  String get adminListings => 'Listings';
+
+  @override
+  String get adminBookings => 'Bookings';
+
+  @override
+  String get adminCommissions => 'Commission ledger';
+
+  @override
+  String get adminReports => 'Reports';
+
+  @override
+  String get adminDisputes => 'Disputes';
+
+  @override
+  String get adminBroadcast => 'Broadcast';
+
+  @override
+  String get adminConfig => 'App config';
+
+  @override
+  String get adminAccessDenied => 'Admin access required';
+
+  @override
+  String get adminAccessDeniedSubtitle =>
+      'You do not have permission to view this area.';
+
+  @override
+  String get adminSavedMessage => 'Saved.';
+
+  @override
+  String get adminNoPendingPayments => 'No pending payment requests.';
+
+  @override
+  String get adminUserIdLabel => 'User ID';
+
+  @override
+  String get adminEquipmentIdLabel => 'Machine ID';
+
+  @override
+  String get adminApproveAction => 'Approve';
+
+  @override
+  String get adminRejectPaymentTitle => 'Reject payment request';
+
+  @override
+  String get adminNoteRequiredLabel => 'Admin note (required)';
+
+  @override
+  String get adminPaymentApprovedNotifTitle => 'Plan activated';
+
+  @override
+  String adminPaymentApprovedNotifBody(String plan, String date) {
+    return 'Your $plan request is approved until $date.';
+  }
+
+  @override
+  String get adminPaymentRejectedNotifTitle => 'Payment request rejected';
+
+  @override
+  String adminPaymentRejectedNotifBody(String note) {
+    return 'Reason: $note';
+  }
+
+  @override
+  String get adminSearchLoadedUsers =>
+      'Filter loaded users by name, city, or ID';
+
+  @override
+  String get adminNoResults => 'No items found.';
+
+  @override
+  String get adminSuspendedBadge => 'Suspended';
+
+  @override
+  String get adminVerifiedToggle => 'Verified badge';
+
+  @override
+  String get adminManualPlanTitle => 'Manual plan activation';
+
+  @override
+  String get adminPlanExpiryLabel => 'Expiry date';
+
+  @override
+  String get adminSuspendAction => 'Suspend user';
+
+  @override
+  String get adminUnsuspendAction => 'Unsuspend user';
+
+  @override
+  String get adminSuspensionNoteRequired => 'Suspension reason (required)';
+
+  @override
+  String get adminFilterAll => 'All';
+
+  @override
+  String get adminPauseListingAction => 'Pause with note';
+
+  @override
+  String get adminArchiveAction => 'Archive';
+
+  @override
+  String get adminMonthlyRevenueTitle => 'Monthly revenue estimate';
+
+  @override
+  String adminMonthlyRevenueBreakdown(String plans, String commissions) {
+    return 'Plans: $plans · Paid commissions: $commissions';
+  }
+
+  @override
+  String get adminNoUnpaidCommissions => 'No unpaid completed commissions.';
+
+  @override
+  String get adminMarkPaidAction => 'Mark paid';
+
+  @override
+  String get adminHideReviewAction => 'Hide review';
+
+  @override
+  String get adminDismissAction => 'Dismiss';
+
+  @override
+  String get adminResolveAction => 'Resolve';
+
+  @override
+  String adminBroadcastWarning(int max) {
+    return 'Sends a notification to up to $max active users. Use carefully.';
+  }
+
+  @override
+  String get adminBroadcastTitleLabel => 'Notification title';
+
+  @override
+  String get adminBroadcastBodyLabel => 'Message body';
+
+  @override
+  String get adminBroadcastSendAction => 'Send broadcast';
+
+  @override
+  String adminBroadcastSent(int count) {
+    return 'Broadcast sent to $count users.';
+  }
+
+  @override
+  String get adminConfigAppSection => 'App settings';
+
+  @override
+  String get adminApprovalModeLabel => 'Require listing approval';
+
+  @override
+  String get adminMinVersionLabel => 'Minimum version (e.g. 1.0.0)';
+
+  @override
+  String get adminLatestVersionLabel => 'Latest version (e.g. 1.0.0)';
+
+  @override
+  String get adminConfigPaymentSection => 'Payment accounts';
+
+  @override
+  String get adminInvoiceFooterLabel => 'Invoice footer';
+
+  @override
+  String get adminConfigCategoriesSection => 'Categories';
+
+  @override
+  String get adminAddCategoryAction => 'Add category';
+
+  @override
+  String get adminConfigSeasonsSection => 'Seasons';
+
+  @override
+  String get adminAddSeasonAction => 'Add season';
+
+  @override
+  String get somethingsWrongAction => 'Something\'s wrong';
+
+  @override
+  String get disputeFormTitle => 'Report a problem';
+
+  @override
+  String get disputeFormSubtitle =>
+      'Tell us what went wrong with this booking. An admin will review it.';
+
+  @override
+  String get disputeReasonLabel => 'Reason';
+
+  @override
+  String get disputeReasonNoShow => 'Machine or renter did not show up';
+
+  @override
+  String get disputeReasonDamage => 'Machine damage or breakdown';
+
+  @override
+  String get disputeReasonPayment => 'Payment disagreement';
+
+  @override
+  String get disputeReasonNotAsDescribed => 'Machine not as described';
+
+  @override
+  String get disputeReasonOther => 'Other';
+
+  @override
+  String get disputeDescriptionLabel =>
+      'Details (optional, max 500 characters)';
+
+  @override
+  String get disputeSubmitAction => 'Submit dispute';
+
+  @override
+  String get disputeSubmittedMessage => 'Dispute submitted for review.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsEditProfile => 'Edit profile';
+
+  @override
+  String get settingsThemeLabel => 'Appearance';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get settingsLowDataMode => 'Low-data mode';
+
+  @override
+  String get settingsLowDataSubtitle =>
+      'Use less mobile data when browsing listings.';
+
+  @override
+  String get settingsNotifPrefsTitle => 'Notifications';
+
+  @override
+  String get notifPrefBooking => 'Booking updates';
+
+  @override
+  String get notifPrefPayment => 'Payment updates';
+
+  @override
+  String get notifPrefReview => 'New reviews';
+
+  @override
+  String get notifPrefPlan => 'Plan and expiry alerts';
+
+  @override
+  String get settingsSupportSection => 'Help and legal';
+
+  @override
+  String get helpCenterTitle => 'Help Center';
+
+  @override
+  String get feedbackTitle => 'Send feedback';
+
+  @override
+  String get privacyPolicyTitle => 'Privacy Policy';
+
+  @override
+  String get termsTitle => 'Terms of Service';
+
+  @override
+  String get aboutTitle => 'About FarmFleet';
+
+  @override
+  String get settingsDeleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountWarning =>
+      'This permanently deletes your profile, contact info, notifications, and login account. Type DELETE to confirm.';
+
+  @override
+  String get deleteAccountTypePrompt => 'Type DELETE';
+
+  @override
+  String get reauthTitle => 'Confirm your password';
+
+  @override
+  String get reauthSubtitle =>
+      'For security, enter your password to finish deleting your account.';
+
+  @override
+  String get profileUpdatedMessage => 'Profile updated.';
+
+  @override
+  String get helpHowItWorksTitle => 'How FarmFleet works';
+
+  @override
+  String get helpStep1 =>
+      '1. Browse machines in your city or search by category and rate.';
+
+  @override
+  String get helpStep2 =>
+      '2. Send a booking request with dates, rate basis, and optional operator.';
+
+  @override
+  String get helpStep3 =>
+      '3. Once the owner accepts, phone numbers unlock so you can coordinate handover.';
+
+  @override
+  String get helpStep4 =>
+      '4. Confirm return on completion and leave an honest review.';
+
+  @override
+  String get helpFaqTitle => 'Frequently asked questions';
+
+  @override
+  String get faqQ1 => 'Does FarmFleet hold payments or deposits?';
+
+  @override
+  String get faqA1 =>
+      'No. Renters pay owners directly by Cash, JazzCash, Easypaisa, or bank transfer. Security deposits are agreed directly between both parties.';
+
+  @override
+  String get faqQ2 => 'When can I see the other person\'s phone number?';
+
+  @override
+  String get faqA2 =>
+      'Phone numbers are shared only after the owner accepts the booking request.';
+
+  @override
+  String get faqQ3 => 'How do I list my own farm machinery?';
+
+  @override
+  String get faqA3 =>
+      'Open Profile and switch to Owner mode, then tap Add machine.';
+
+  @override
+  String get faqQ4 =>
+      'What if a machine breaks down or someone does not show up?';
+
+  @override
+  String get faqA4 =>
+      'Open the booking detail screen and tap Something\'s wrong to raise a dispute for admin review.';
+
+  @override
+  String get helpSafetyTitle => 'Safety tips';
+
+  @override
+  String get helpSafetyBody =>
+      'Inspect the machine and take photos at handover and return. Confirm operator charges, fuel, and transport before work begins. Keep communication inside FarmFleet chat.';
+
+  @override
+  String get helpDisputePolicyTitle => 'Dispute and damage policy';
+
+  @override
+  String get helpDisputePolicyBody =>
+      'Renters and owners are responsible for inspecting equipment before and after use. If a disagreement occurs, submit a dispute from the booking screen with clear details. Admins review disputes and may suspend accounts that violate platform rules.';
+
+  @override
+  String get helpPlansWorkTitle => 'How plans work';
+
+  @override
+  String get helpPlansWorkBody =>
+      'Free owners can list up to 3 machines (5% commission). Plus allows 15 machines (3% commission) and Pro allows 200 machines (1% commission). Pay via JazzCash, Easypaisa, or bank and submit your transaction ID for manual activation.';
+
+  @override
+  String aboutVersionBuild(String version, String build) {
+    return 'Version $version (build $build)';
+  }
+
+  @override
+  String get aboutDescription =>
+      'FarmFleet connects farm machinery owners and renters across Pakistan with simple, respectful booking tools.';
+
+  @override
+  String get aboutCreditsTitle => 'Credits';
+
+  @override
+  String get aboutCreditsBody =>
+      'Built with Flutter, Riverpod, Firebase, and Cloudinary. Fonts: Manrope and Noto Nastaliq Urdu.';
+
+  @override
+  String get legalPlaceholderNotice =>
+      'Placeholder text: requires legal review before public launch.';
+
+  @override
+  String get feedbackCategoryLabel => 'Category';
+
+  @override
+  String get feedbackCatGeneral => 'General feedback';
+
+  @override
+  String get feedbackCatBug => 'Report a bug';
+
+  @override
+  String get feedbackCatFeature => 'Feature suggestion';
+
+  @override
+  String get feedbackMessageLabel => 'Your message';
+
+  @override
+  String get feedbackSubmitAction => 'Send feedback';
+
+  @override
+  String get feedbackSentMessage => 'Thank you for your feedback.';
+
+  @override
+  String get forceUpdateTitle => 'Update required';
+
+  @override
+  String get forceUpdateSubtitle =>
+      'A newer version of FarmFleet is required to continue.';
+
+  @override
+  String forceUpdateVersionNote(String current, String requiredVersion) {
+    return 'Installed: $current · Required: $requiredVersion';
+  }
+
+  @override
+  String get forceUpdateAction => 'Update now';
+
+  @override
+  String get notFoundTitle => 'Page not found';
+
+  @override
+  String get notFoundSubtitle =>
+      'The page you opened does not exist or has moved.';
 }
