@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:farmfleet/core/config/cities.dart';
 import 'package:farmfleet/core/l10n/locale_provider.dart';
+import 'package:farmfleet/core/services/image_service.dart';
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:farmfleet/core/widgets/widgets.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
@@ -10,7 +11,6 @@ import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 
 class ProfileSetupScreen extends ConsumerStatefulWidget {
   const ProfileSetupScreen({
@@ -26,7 +26,6 @@ class ProfileSetupScreen extends ConsumerStatefulWidget {
 
 class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   final TextEditingController _nameController = TextEditingController();
-  final ImagePicker _imagePicker = ImagePicker();
 
   String? _selectedCityEn;
   Uint8List? _pickedPhotoBytes;
@@ -66,17 +65,20 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
       _bannerError = null;
     });
     try {
-      final file = await _imagePicker.pickImage(
-        source: ImageSource.gallery,
-        maxWidth: 1080,
-        maxHeight: 1080,
-        imageQuality: 85,
-      );
+      final file = await ref
+          .read(imageServiceProvider)
+          .pickAndCompress(AppImageSource.gallery);
       if (file == null) return;
       final bytes = await file.readAsBytes();
       if (mounted) {
         setState(() {
           _pickedPhotoBytes = bytes;
+        });
+      }
+    } on ImageServiceException catch (e) {
+      if (mounted) {
+        setState(() {
+          _bannerError = e.localize(l10n);
         });
       }
     } catch (_) {

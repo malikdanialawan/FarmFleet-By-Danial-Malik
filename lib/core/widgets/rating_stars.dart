@@ -9,7 +9,20 @@ class RatingStars extends StatelessWidget {
     this.starSize,
     this.showValue = false,
     super.key,
-  }) : onRatingChanged = null;
+  })  : onRatingChanged = null,
+        isUnrated = false;
+
+  /// Displays `ratingSum / ratingCount`, or localized `"New"` when [ratingCount] is 0.
+  const RatingStars.fromCounts({
+    required int ratingSum,
+    required int ratingCount,
+    this.maxStars = 5,
+    this.starSize,
+    this.showValue = true,
+    super.key,
+  })  : rating = ratingCount > 0 ? ratingSum / ratingCount : 0.0,
+        onRatingChanged = null,
+        isUnrated = ratingCount <= 0;
 
   const RatingStars.input({
     required int rating,
@@ -18,12 +31,14 @@ class RatingStars extends StatelessWidget {
     this.starSize,
     super.key,
   })  : rating = rating * 1.0,
-        showValue = false;
+        showValue = false,
+        isUnrated = false;
 
   final double rating;
   final int maxStars;
   final double? starSize;
   final bool showValue;
+  final bool isUnrated;
   final ValueChanged<int>? onRatingChanged;
 
   bool get isInteractive => onRatingChanged != null;
@@ -119,11 +134,17 @@ class RatingStars extends StatelessWidget {
         }),
         if (showValue) ...<Widget>[
           SizedBox(width: spacing.xs),
-          Text(
-            clamped.toStringAsFixed(1),
-            textDirection: TextDirection.ltr,
-            style: textStyles.titleSmall,
-          ),
+          if (isUnrated)
+            Text(
+              AppLocalizations.of(context).ratingNew,
+              style: textStyles.titleSmall?.copyWith(color: colors.textMuted),
+            )
+          else
+            Text(
+              clamped.toStringAsFixed(1),
+              textDirection: TextDirection.ltr,
+              style: textStyles.titleSmall,
+            ),
         ],
       ],
     );

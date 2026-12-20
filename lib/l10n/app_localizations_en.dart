@@ -488,4 +488,598 @@ class AppLocalizationsEn extends AppLocalizations {
   String signedInAsSummary(String name, String city) {
     return '$name · $city';
   }
+
+  @override
+  String get ratingNew => 'New';
+
+  @override
+  String get perDay => '/ day';
+
+  @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navMyMachines => 'My machines';
+
+  @override
+  String get navRequests => 'Requests';
+
+  @override
+  String get navEarnings => 'Earnings';
+
+  @override
+  String get switchToOwnerMode => 'Switch to Owner mode';
+
+  @override
+  String get switchToRenterMode => 'Switch to Renter mode';
+
+  @override
+  String get ownerModeSubtitle =>
+      'List your farm machinery and manage incoming bookings.';
+
+  @override
+  String get renterModeSubtitle =>
+      'Browse and rent farm machines in your district.';
+
+  @override
+  String get currentModeOwner => 'Owner mode';
+
+  @override
+  String get currentModeRenter => 'Renter mode';
+
+  @override
+  String get profileSectionAccount => 'Account & mode';
+
+  @override
+  String get profileSectionPreferences => 'Preferences';
+
+  @override
+  String get currentPlanLabel => 'Current plan';
+
+  @override
+  String get planFree => 'Free';
+
+  @override
+  String get managePlanAction => 'View plans';
+
+  @override
+  String get plansScreenTitle => 'Subscription plans';
+
+  @override
+  String get plansPlaceholderMessage =>
+      'Upgrade to Plus (up to 15 machines, 5 photos) or Pro (up to 200 machines, 8 photos) to unlock more machine slots and listing duplication.';
+
+  @override
+  String get placeholderComingSoon => 'This section will be available soon.';
+
+  @override
+  String get ownerDashboardPlaceholderBody =>
+      'Track active rentals, upcoming pickups, and machine utilization here.';
+
+  @override
+  String get ownerRequestsPlaceholderBody =>
+      'Respond to open machine requests posted by nearby farmers.';
+
+  @override
+  String get ownerEarningsPlaceholderBody =>
+      'Review rental payouts and commission summaries here.';
+
+  @override
+  String machinesSlotUsage(int used, int limit) {
+    return '$used of $limit machines used';
+  }
+
+  @override
+  String get archivedSlotHelper =>
+      'Archived machines still use a slot until deleted.';
+
+  @override
+  String get addFirstMachineTitle => 'Add your first machine';
+
+  @override
+  String get statusDraft => 'Draft';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusArchived => 'Archived';
+
+  @override
+  String viewsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count views',
+      one: '1 view',
+      zero: '0 views',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get availableLabel => 'Available';
+
+  @override
+  String get machineMenuTooltip => 'Machine actions';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get actionPause => 'Pause';
+
+  @override
+  String get actionResume => 'Resume';
+
+  @override
+  String get actionArchive => 'Archive';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionDuplicate => 'Duplicate';
+
+  @override
+  String get loadMoreAction => 'Load more';
+
+  @override
+  String get archiveConfirmTitle => 'Archive machine?';
+
+  @override
+  String get archiveConfirmMessage =>
+      'Renters will no longer see this machine in search. Archived machines still count toward your plan slot limit.';
+
+  @override
+  String get deleteConfirmTitle => 'Delete machine?';
+
+  @override
+  String get deleteConfirmMessage =>
+      'This permanently removes the listing and frees its slot. This cannot be undone.';
+
+  @override
+  String get deleteBlockedActiveBooking =>
+      'Cannot delete this machine while it has a requested, accepted, ongoing, or pending-return booking.';
+
+  @override
+  String get resumePendingApprovalNote =>
+      'Admin approval is required before this machine becomes active. Its status remains pending.';
+
+  @override
+  String get actionFailedError =>
+      'Could not complete this action. Check your connection and try again.';
+
+  @override
+  String get upgradeLimitTitle => 'Machine limit reached';
+
+  @override
+  String upgradeLimitMessage(int limit, String plan) {
+    return 'You have used all $limit machine slots on your $plan plan. Upgrade your plan to add more machines or delete an unused listing.';
+  }
+
+  @override
+  String get planLimitReachedError => 'Your plan limit was reached';
+
+  @override
+  String get editMachineTitle => 'Edit machine';
+
+  @override
+  String get duplicateMachineTitle => 'Duplicate machine';
+
+  @override
+  String get discardDraftAction => 'Discard draft';
+
+  @override
+  String get discardDraftConfirmTitle => 'Discard saved draft?';
+
+  @override
+  String get discardDraftConfirmMessage =>
+      'All unsaved progress in this form will be cleared.';
+
+  @override
+  String get draftRestoredBanner => 'Restored your unfinished machine draft.';
+
+  @override
+  String get draftSavedLocallyMessage =>
+      'Draft saved on this device. You can publish once you are back online.';
+
+  @override
+  String get draftSavedSuccessMessage => 'Machine saved as draft.';
+
+  @override
+  String get machinePublishedSuccessMessage => 'Machine published.';
+
+  @override
+  String get machinePendingApprovalMessage =>
+      'Machine submitted and is pending admin approval.';
+
+  @override
+  String get changesSavedSuccessMessage => 'Changes saved.';
+
+  @override
+  String get backAction => 'Back';
+
+  @override
+  String get publishAction => 'Publish';
+
+  @override
+  String get saveAsDraftAction => 'Save as draft';
+
+  @override
+  String get saveChangesAction => 'Save changes';
+
+  @override
+  String wizardStepProgress(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get step1Title => 'Basics';
+
+  @override
+  String get step1Subtitle =>
+      'Choose the machine category and give a clear title.';
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get categoryError => 'Select a machine category';
+
+  @override
+  String get catTractorEn => 'Tractor';
+
+  @override
+  String get catTractorUr => 'ٹریکٹر';
+
+  @override
+  String get catHarvesterEn => 'Harvester';
+
+  @override
+  String get catHarvesterUr => 'ہارویسٹر';
+
+  @override
+  String get catTrolleyEn => 'Trolley';
+
+  @override
+  String get catTrolleyUr => 'ٹرالی';
+
+  @override
+  String get catRotavatorEn => 'Rotavator';
+
+  @override
+  String get catRotavatorUr => 'روٹاویٹر';
+
+  @override
+  String get catThresherEn => 'Thresher';
+
+  @override
+  String get catThresherUr => 'تھریشر';
+
+  @override
+  String get catSprayerEn => 'Sprayer';
+
+  @override
+  String get catSprayerUr => 'سپرے مشین';
+
+  @override
+  String get catOtherEn => 'Other';
+
+  @override
+  String get catOtherUr => 'دیگر';
+
+  @override
+  String get machineTitleLabel => 'Machine title';
+
+  @override
+  String get machineTitleHint => 'Massey Ferguson 385 (85 HP)';
+
+  @override
+  String get machineTitleError => 'Enter a title between 2 and 60 characters';
+
+  @override
+  String get machineDescriptionLabel => 'Description (optional)';
+
+  @override
+  String get machineDescriptionHint =>
+      'Condition, attachments included, and work area details';
+
+  @override
+  String get machineDescriptionError =>
+      'Description must be 500 characters or fewer';
+
+  @override
+  String charCounter(int current, int max) {
+    return '$current / $max';
+  }
+
+  @override
+  String get step2Title => 'Pricing';
+
+  @override
+  String get step2Subtitle =>
+      'Set your daily rate and optional per-acre, hourly, or operator charges.';
+
+  @override
+  String get ratePerDayLabel => 'Rate per day (PKR)';
+
+  @override
+  String get ratePerDayHint => '8000';
+
+  @override
+  String get ratePerDayError =>
+      'Enter a daily rate between Rs. 100 and Rs. 500,000';
+
+  @override
+  String get ratePerAcreLabel => 'Rate per acre (optional, PKR)';
+
+  @override
+  String get ratePerAcreHint => '3000';
+
+  @override
+  String get ratePerHourLabel => 'Rate per hour (optional, PKR)';
+
+  @override
+  String get ratePerHourHint => '2500';
+
+  @override
+  String get optionalRateError =>
+      'Enter a valid amount between Rs. 1 and Rs. 500,000, or leave empty';
+
+  @override
+  String get comesWithOperatorLabel => 'Comes with operator';
+
+  @override
+  String get comesWithOperatorSubtitle =>
+      'Provide a trained driver or operator with the machine.';
+
+  @override
+  String get operatorFeePerDayLabel => 'Operator fee per day (PKR)';
+
+  @override
+  String get operatorFeePerDayHint => '1500 (0 if included)';
+
+  @override
+  String get operatorFeeError =>
+      'Enter a valid amount between Rs. 0 and Rs. 500,000';
+
+  @override
+  String get depositAmountLabel => 'Security deposit (optional, PKR)';
+
+  @override
+  String get depositAmountHint => '5000';
+
+  @override
+  String get depositAgreementNote =>
+      'Deposit is agreed directly between owner and renter. FarmFleet does not collect or hold deposits.';
+
+  @override
+  String get pricePreviewHeading => 'Price preview';
+
+  @override
+  String get editActiveBookingRateLockedNote =>
+      'An active booking exists on this machine. The booked rate is locked on that booking and changes will not affect it.';
+
+  @override
+  String get step3Title => 'Location';
+
+  @override
+  String get step3Subtitle =>
+      'Select the district or city where this machine is based.';
+
+  @override
+  String get useMyLocationAction => 'Use my location';
+
+  @override
+  String get locatingLabel => 'Getting location...';
+
+  @override
+  String gpsCoordinatesActiveNote(String lat, String lng) {
+    return 'Exact GPS location saved ($lat, $lng).';
+  }
+
+  @override
+  String cityCentroidNote(String city) {
+    return 'Using $city center coordinates.';
+  }
+
+  @override
+  String get locationFallbackMessage =>
+      'Location access unavailable. Using the selected city center coordinates instead.';
+
+  @override
+  String get step4Title => 'Photos';
+
+  @override
+  String get step4Subtitle =>
+      'Add clear photos of your machine. Drag tiles to reorder; the first photo is the cover.';
+
+  @override
+  String photosCountUsage(int count, int limit) {
+    return '$count of $limit photos';
+  }
+
+  @override
+  String get photoSourceCamera => 'Take photo';
+
+  @override
+  String get photoSourceGallery => 'Choose from gallery';
+
+  @override
+  String get coverPhotoBadge => 'Cover';
+
+  @override
+  String get photoUploadingLabel => 'Uploading...';
+
+  @override
+  String get removePhotoSemantic => 'Remove photo';
+
+  @override
+  String get photoRequiredToPublishHint =>
+      'At least one uploaded photo is required before publishing. You can still continue and save a draft.';
+
+  @override
+  String get photoRequiredToPublishError =>
+      'Upload at least one photo before publishing, or save as draft.';
+
+  @override
+  String get photoUploadInProgressHint =>
+      'Wait for photo upload to finish before continuing.';
+
+  @override
+  String photoLimitUpgradeHint(String plan, int limit) {
+    return 'Your $plan plan includes up to $limit photos per machine. Upgrade your plan for more photo slots.';
+  }
+
+  @override
+  String photoExcessPlanNote(int count, int limit) {
+    return 'This listing keeps $count existing photos from a previous plan. To reorder or modify photos on your current plan, reduce to at most $limit photos.';
+  }
+
+  @override
+  String get offlinePhotoUploadBlocked =>
+      'Photo uploads are disabled while offline. You can still edit details and save a draft on this device.';
+
+  @override
+  String get imageErrorPermission =>
+      'Camera or photo permission was denied. Enable access in device settings to add photos.';
+
+  @override
+  String get imageErrorTimeout =>
+      'Photo upload timed out. Check your connection and tap retry.';
+
+  @override
+  String get imageErrorCompress =>
+      'Could not process this image. Try another photo.';
+
+  @override
+  String get imageErrorUpload => 'Photo upload failed. Tap retry to try again.';
+
+  @override
+  String get step5Title => 'Details & availability';
+
+  @override
+  String get step5Subtitle =>
+      'Add optional specifications and mark dates when this machine is unavailable.';
+
+  @override
+  String get specHpLabel => 'Horsepower (HP, optional)';
+
+  @override
+  String get specHpHint => '85';
+
+  @override
+  String get specHpError => 'Enter horsepower between 1 and 2000';
+
+  @override
+  String get specModelYearLabel => 'Model year (optional)';
+
+  @override
+  String get specModelYearHint => '2022';
+
+  @override
+  String specModelYearError(int maxYear) {
+    return 'Enter a 4-digit year between 1960 and $maxYear';
+  }
+
+  @override
+  String get specFuelLabel => 'Fuel type';
+
+  @override
+  String get fuelDiesel => 'Diesel';
+
+  @override
+  String get fuelPetrol => 'Petrol';
+
+  @override
+  String get fuelElectric => 'Electric';
+
+  @override
+  String get fuelNone => 'None';
+
+  @override
+  String get availableForBookingTitle => 'Available for booking';
+
+  @override
+  String get availableForBookingSubtitle =>
+      'Turn off temporarily if the machine is undergoing maintenance.';
+
+  @override
+  String get blockedDatesSectionTitle => 'Blocked dates';
+
+  @override
+  String get blockedDatesSectionSubtitle =>
+      'Renters cannot book dates within these ranges.';
+
+  @override
+  String get addBlockedDatesAction => 'Add blocked dates';
+
+  @override
+  String get noBlockedDatesText => 'No blocked date ranges added.';
+
+  @override
+  String dateRangeChipLabel(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get step6Title => 'Preview';
+
+  @override
+  String get step6Subtitle =>
+      'Review how nearby farmers will see your listing.';
+
+  @override
+  String galleryCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get noPhotosPlaceholder => 'No photos added yet';
+
+  @override
+  String get detailRatesHeading => 'Rental rates';
+
+  @override
+  String get operatorIncludedNote =>
+      'Comes with operator (included in daily rate)';
+
+  @override
+  String operatorWithFeeNote(String fee) {
+    return 'Operator available (+$fee / day)';
+  }
+
+  @override
+  String get operatorNotIncludedNote => 'Machine only (operator not included)';
+
+  @override
+  String depositDisplayLabel(String amount) {
+    return 'Security deposit: $amount';
+  }
+
+  @override
+  String get detailSpecsHeading => 'Specifications';
+
+  @override
+  String specChipHp(int hp) {
+    return '$hp HP';
+  }
+
+  @override
+  String specChipYear(int year) {
+    return 'Model $year';
+  }
+
+  @override
+  String get detailDescriptionHeading => 'Description';
+
+  @override
+  String get noDescriptionProvided => 'No additional description provided.';
+
+  @override
+  String get listedByHeading => 'Listed by';
+
+  @override
+  String get untitledDraftLabel => 'Untitled draft';
 }

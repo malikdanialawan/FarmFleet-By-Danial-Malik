@@ -1,4 +1,6 @@
+import 'package:farmfleet/core/router/app_mode_provider.dart';
 import 'package:farmfleet/core/router/placeholder_screens.dart';
+import 'package:farmfleet/core/router/role_shells.dart';
 import 'package:farmfleet/core/widgets/dev_components_screen.dart';
 import 'package:farmfleet/features/auth/domain/app_user.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
@@ -10,6 +12,8 @@ import 'package:farmfleet/features/auth/presentation/profile_setup_screen.dart';
 import 'package:farmfleet/features/auth/presentation/splash_screen.dart';
 import 'package:farmfleet/features/auth/presentation/suspended_account_screen.dart';
 import 'package:farmfleet/features/auth/presentation/welcome_screen.dart';
+import 'package:farmfleet/features/listings/presentation/machine_wizard_screen.dart';
+import 'package:farmfleet/features/plans/presentation/plans_placeholder_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +29,9 @@ abstract final class AppRoutes {
   static const String suspended = '/suspended';
   static const String renterHome = '/renter';
   static const String ownerHome = '/owner';
+  static const String ownerAddMachine = '/owner/machines/new';
+  static const String ownerEditMachine = '/owner/machines/:id/edit';
+  static const String plans = '/plans';
   static const String adminHome = '/admin';
   static const String devComponents = '/dev/components';
 }
@@ -136,10 +143,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : AppRoutes.profileSetup;
       }
 
-      // Role routing: admin -> admin home; otherwise -> renter home.
+      // Role routing: admin -> admin home; otherwise -> active mode shell.
       if (appUser.role == UserRole.admin) {
         if (authGateRoutes.contains(location) ||
-            location == AppRoutes.renterHome) {
+            location == AppRoutes.renterHome ||
+            location == AppRoutes.ownerHome) {
           return AppRoutes.adminHome;
         }
         return null;
@@ -147,7 +155,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
       if (authGateRoutes.contains(location) ||
           location == AppRoutes.adminHome) {
-        return AppRoutes.renterHome;
+        final activeMode = ref.read(appModeProvider);
+        return activeMode == ActiveAppMode.owner
+            ? AppRoutes.ownerHome
+            : AppRoutes.renterHome;
       }
 
       return null;
@@ -193,11 +204,55 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.renterHome,
-        builder: (context, state) => const RenterHomePlaceholderScreen(),
+        builder: (context, state) => const RenterShellScreen(),
       ),
       GoRoute(
         path: AppRoutes.ownerHome,
-        builder: (context, state) => const OwnerHomePlaceholderScreen(),
+        builder: (context, state) {
+          final tabParam = state.uri.queryParameters['tab'];
+          final initialTab = switch (tabParam) {
+            'machines' => 1,
+            'requests' => 2,
+            'earnings' => 3,
+            'profile' => 4,
+            _ => 0,
+          };
+          return OwnerShellScreen(initialTab: initialTab);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.ownerAddMachine,
+        builder: (context, state) {
+          final args = state.extra is MachineWizardArgs
+              ? state.extra as MachineWizardArgs
+              : null;
+          return MachineWizardScreen(
+            mode: args?.mode ?? MachineWizardMode.create,
+            initialEquipment: args?.equipment,
+            plansRoute: AppRoutes.plans,
+            fallbackExitRoute: '${AppRoutes.ownerHome}?tab=machines',
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.ownerEditMachine,
+        builder: (context, state) {
+          final id = state.pathParameters['id'];
+          final args = state.extra is MachineWizardArgs
+              ? state.extra as MachineWizardArgs
+              : null;
+          return MachineWizardScreen(
+            mode: MachineWizardMode.edit,
+            editEquipmentId: id,
+            initialEquipment: args?.equipment,
+            plansRoute: AppRoutes.plans,
+            fallbackExitRoute: '${AppRoutes.ownerHome}?tab=machines',
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.plans,
+        builder: (context, state) => const PlansPlaceholderScreen(),
       ),
       GoRoute(
         path: AppRoutes.adminHome,

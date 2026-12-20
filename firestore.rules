@@ -1,71 +1,74 @@
 rules_version = '2';
-
-// ===============================================================
-// Assumed Data Model
-// ===============================================================
-//
-// Collection: users/{uid}
-// Public user profile (NEVER stores phone number).
-// Fields:
-//   - uid: string (required, immutable, matches uid)
-//   - name: string (required, <= 120 chars)
-//   - email: string (required, <= 254 chars; empty for phone accounts)
-//   - city: string (required, <= 80 chars)
-//   - photoUrl: string (required, <= 1000 chars)
-//   - accountType: string ('renter' | 'owner' | 'both')
-//   - role: string ('renter' on create, immutable by client)
-//   - plan: string ('free' on create, immutable by client)
-//   - planExpiry: timestamp | null (null on create, immutable by client)
-//   - isActive: bool (true on create, immutable by client)
-//   - rating: number (0 on create, immutable by client)
-//   - ratingCount: number (0 on create, immutable by client)
-//   - completedRentals: number (0 on create, immutable by client)
-//   - verified: bool (false on create, immutable by client)
-//   - authMethod: string ('phone' | 'email', immutable by client)
-//   - createdAt: timestamp (required, immutable by client)
-//   - suspensionNote: string | null (admin-only, immutable by client)
-//
-// Subcollection: users/{uid}/private/contact
-// Owner-only contact PII.
-// Fields:
-//   - phone: string (required, <= 20 chars, normalised 923XXXXXXXXX)
-//   - updatedAt: timestamp (required)
-// ===============================================================
-
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function signedIn() {
-      return request.auth != null;
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isSelf(u) { return signedIn() && request.auth.uid == u; }
+    function userData(u) {
+      return get(/databases/$(database)/documents/users/$(u)).data;
+    }
+    function isAdmin() { return signedIn() && userData(uid()).role == 'admin'; }
+    function isActiveUser() { return signedIn() && userData(uid()).isActive == true; }
+    function effPlan(u) {
+      return (u.plan in ['plus', 'pro'] && u.planExpiry != null && u.planExpiry > request.time)
+        ? u.plan : 'free';
+    }
+    function commissionRateFor(plan) {
+      return plan == 'pro' ? 0.01 : (plan == 'plus' ? 0.03 : 0.05);
+    }
+    function photoLimit(plan) { return plan == 'pro' ? 8 : (plan == 'plus' ? 5 : 3); }
+    function slotLimit(plan) { return plan == 'pro' ? 200 : (plan == 'plus' ? 15 : 3); }
+    function bookingData(id) {
+      return get(/databases/$(database)/documents/bookings/$(id)).data;
+    }
+    function bookingAfter(id) {
+      return getAfter(/databases/$(database)/documents/bookings/$(id)).data;
+    }
+    function isParty(b, u) { return b.renterId == u || b.ownerId == u; }
+    function approvalOn() {
+      return exists(/databases/$(database)/documents/config/app)
+        && get(/databases/$(database)/documents/config/app).data.get('approvalMode', false) == true;
     }
 
-    function isSelf(uid) {
-      return signedIn() && request.auth.uid == uid;
+    // ---------- users ----------
+    function lockedUserKeys() {
+      return ['role', 'plan', 'planExpiry', 'isActive', 'rating', 'ratingCount',
+              'ratingSum', 'completedRentals', 'suspensionNote', 'verified',
+              'lastReviewId', 'lastCountedBooking', 'createdAt'];
     }
 
-    function isValidUserEditableFields(data) {
-      return data.name is string && data.name.size() <= 120
-        && data.email is string && data.email.size() <= 254
-        && data.city is string && data.city.size() <= 80
-        && data.photoUrl is string && data.photoUrl.size() <= 1000
-        && data.accountType in ['renter', 'owner', 'both'];
+    function ratingUpdate(u) {
+      let ch = request.resource.data.diff(resource.data).affectedKeys();
+      let rid = request.resource.data.lastReviewId;
+      let rv = getAfter(/databases/$(database)/documents/reviews/$(rid)).data;
+      return signedIn()
+        && ch.hasOnly(['ratingSum', 'ratingCount', 'lastReviewId'])
+        && !exists(/databases/$(database)/documents/reviews/$(rid))
+        && existsAfter(/databases/$(database)/documents/reviews/$(rid))
+        && rv.toUserId == u
+        && rv.fromUserId == uid()
+        && request.resource.data.ratingCount == resource.data.get('ratingCount', 0) + 1
+        && request.resource.data.ratingSum == resource.data.get('ratingSum', 0) + rv.rating;
     }
 
-    match /users/{uid} {
+    function completedUpdate(u) {
+      let ch = request.resource.data.diff(resource.data).affectedKeys();
+      let bid = request.resource.data.lastCountedBooking;
+      return signedIn()
+        && ch.hasOnly(['completedRentals', 'lastCountedBooking'])
+        && request.resource.data.completedRentals == resource.data.get('completedRentals', 0) + 1
+        && bookingData(bid).status == 'returned-pending'
+        && bookingAfter(bid).status == 'completed'
+        && isParty(bookingAfter(bid), u)
+        && isParty(bookingAfter(bid), uid());
+    }
+
+    match /users/{userId} {
       allow read: if signedIn();
 
-      allow create: if isSelf(uid)
-        && !('phone' in request.resource.data)
-        && !('commissionRate' in request.resource.data)
-        && !('suspensionNote' in request.resource.data)
-        && request.resource.data.keys().hasOnly([
-          'uid', 'name', 'email', 'city', 'photoUrl', 'accountType',
-          'role', 'plan', 'planExpiry', 'isActive', 'rating',
-          'ratingCount', 'completedRentals', 'verified',
-          'authMethod', 'createdAt'
-        ])
-        && request.resource.data.uid == uid
-        && isValidUserEditableFields(request.resource.data)
+      allow create: if isSelf(userId)
         && request.resource.data.role == 'renter'
         && request.resource.data.plan == 'free'
         && request.resource.data.planExpiry == null
@@ -73,37 +76,307 @@ service cloud.firestore {
         && request.resource.data.rating == 0
         && request.resource.data.ratingCount == 0
         && request.resource.data.completedRentals == 0
-        && request.resource.data.verified == false
-        && request.resource.data.authMethod in ['phone', 'email']
-        && request.resource.data.createdAt is timestamp;
+        && request.resource.data.get('ratingSum', 0) == 0
+        && request.resource.data.get('verified', false) == false
+        && !('lastReviewId' in request.resource.data)
+        && !('lastCountedBooking' in request.resource.data)
+        && request.resource.data.createdAt == request.time;
 
-      allow update: if isSelf(uid)
-        && !('phone' in request.resource.data)
-        && !('commissionRate' in request.resource.data)
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
-          'role', 'plan', 'planExpiry', 'isActive', 'rating',
-          'ratingCount', 'completedRentals', 'suspensionNote', 'verified',
-          'commissionRate', 'phone', 'uid', 'createdAt', 'authMethod'
-        ])
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'name', 'city', 'photoUrl', 'accountType', 'email'
-        ])
-        && isValidUserEditableFields(request.resource.data);
+      allow update: if (isSelf(userId)
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(lockedUserKeys())
+            && request.resource.data.get('accountType', 'renter') in ['renter', 'owner', 'both'])
+        || ratingUpdate(userId)
+        || completedUpdate(userId)
+        || isAdmin();
 
-      allow delete: if isSelf(uid);
+      allow delete: if isSelf(userId) || isAdmin();
 
-      // Phone number lives here, not on the public user document.
       match /private/{docId} {
-        allow read: if isSelf(uid);
-        allow create, update: if isSelf(uid)
-          && docId == 'contact'
-          && request.resource.data.keys().hasOnly(['phone', 'updatedAt'])
-          && request.resource.data.phone is string
-          && request.resource.data.phone.size() >= 10
-          && request.resource.data.phone.size() <= 20
-          && request.resource.data.updatedAt is timestamp;
-        allow delete: if isSelf(uid);
+        allow read: if isSelf(userId) || isAdmin();
+        allow write: if isSelf(userId);
       }
+
+      match /notifications/{nid} {
+        allow read: if isSelf(userId);
+        allow update: if isSelf(userId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+        allow delete: if isSelf(userId);
+        allow create: if isAdmin() || notifCreateOk(userId);
+      }
+    }
+
+    function notifCreateOk(target) {
+      let d = request.resource.data;
+      let common = signedIn()
+        && d.fromUid == uid()
+        && d.read == false
+        && d.createdAt == request.time
+        && d.title is string && d.title.size() <= 80
+        && d.body is string && d.body.size() <= 300;
+      return common && (
+        (target == uid() && d.type == 'plan_expiry')
+        || (target != uid()
+            && d.bookingId is string
+            && isParty(bookingAfter(d.bookingId), target)
+            && isParty(bookingAfter(d.bookingId), uid()))
+        || (target != uid()
+            && d.type == 'request_response'
+            && d.requestId is string
+            && getAfter(/databases/$(database)/documents/machineRequests/$(d.requestId)).data.renterId == target)
+      );
+    }
+
+    // ---------- equipment ----------
+    function eqCreateOk(eqId) {
+      let d = request.resource.data;
+      let plan = effPlan(userData(uid()));
+      let slot = int(eqId.split('_')[1]);
+      return isActiveUser()
+        && d.ownerId == uid()
+        && eqId.matches(uid() + '_[0-9]+')
+        && slot >= 1 && slot <= slotLimit(plan)
+        && d.title is string && d.title.size() >= 2 && d.title.size() <= 60
+        && d.category is string
+        && d.city is string
+        && d.ratePerDay is number && d.ratePerDay >= 100 && d.ratePerDay <= 500000
+        && d.photos is list && d.photos.size() <= photoLimit(plan)
+        && d.get('description', '').size() <= 500
+        && d.isAvailable is bool
+        && d.status in ['draft', 'pending', 'active']
+        && (d.status != 'active' || !approvalOn())
+        && d.approved == !approvalOn()
+        && d.isFeatured == false
+        && d.viewCount == 0
+        && d.createdAt == request.time;
+    }
+
+    function eqOwnerUpdateOk() {
+      let n = request.resource.data;
+      let ch = n.diff(resource.data).affectedKeys();
+      let plan = effPlan(userData(uid()));
+      return isActiveUser()
+        && resource.data.ownerId == uid()
+        && !ch.hasAny(['ownerId', 'isFeatured', 'featuredUntil', 'approved', 'viewCount', 'createdAt'])
+        && (!ch.hasAny(['photos']) || n.photos.size() <= photoLimit(plan))
+        && (!ch.hasAny(['ratePerDay']) || (n.ratePerDay >= 100 && n.ratePerDay <= 500000))
+        && (!ch.hasAny(['status'])
+            || n.status in ['draft', 'pending', 'paused', 'archived']
+            || (n.status == 'active' && (!approvalOn() || resource.data.approved == true)));
+    }
+
+    match /equipment/{eqId} {
+      allow read: if signedIn()
+        && (resource.data.status == 'active' || resource.data.ownerId == uid() || isAdmin());
+      allow create: if eqCreateOk(eqId);
+      allow update: if eqOwnerUpdateOk()
+        || (signedIn()
+            && resource.data.status == 'active'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['viewCount'])
+            && request.resource.data.viewCount == resource.data.viewCount + 1)
+        || isAdmin();
+      allow delete: if (signedIn() && resource.data.ownerId == uid()) || isAdmin();
+    }
+
+    // ---------- bookings ----------
+    function bookingCreateOk() {
+      let b = request.resource.data;
+      let eq = get(/databases/$(database)/documents/equipment/$(b.equipmentId)).data;
+      let rate = commissionRateFor(effPlan(userData(eq.ownerId)));
+      let unit = b.rateBasis == 'day' ? eq.ratePerDay
+        : (b.rateBasis == 'acre' ? eq.get('ratePerAcre', 0) : eq.get('ratePerHour', 0));
+      let opFee = b.get('withOperator', false) == true ? eq.get('operatorFeePerDay', 0) * b.days : 0;
+      return isActiveUser()
+        && b.renterId == uid()
+        && b.ownerId == eq.ownerId
+        && b.renterId != b.ownerId
+        && eq.status == 'active' && eq.isAvailable == true
+        && b.status == 'requested'
+        && b.paymentStatus == 'unpaid'
+        && b.paymentMethod in ['cash', 'jazzcash', 'easypaisa', 'bank']
+        && b.rateBasis in ['day', 'acre', 'hour']
+        && b.quantity > 0
+        && b.days >= 1 && b.days <= 90
+        && b.transportCost >= 0 && b.transportCost <= 100000
+        && math.abs(b.totalCost - (unit * b.quantity + b.transportCost + opFee)) <= 1
+        && b.get('advanceAmount', 0) >= 0
+        && b.get('advanceAmount', 0) <= b.totalCost * 0.5
+        && b.commissionRate == rate
+        && math.abs(b.commissionAmount - b.totalCost * rate) <= 1
+        && b.commissionPaid == false
+        && b.endDate >= b.startDate
+        && b.createdAt == request.time
+        && !('renterPhone' in b) && !('ownerPhone' in b);
+    }
+
+    function bookingUpdateOk() {
+      let b = resource.data;
+      let n = request.resource.data;
+      let ch = n.diff(b).affectedKeys();
+      let me = uid();
+      let isRenter = me == b.renterId;
+      let isOwner = me == b.ownerId;
+      return signedIn() && (
+        (isRenter && b.status == 'requested' && n.status == 'cancelled'
+          && n.cancelledBy == 'renter'
+          && ch.hasOnly(['status', 'cancelledBy', 'cancelReason', 'cancelledAt', 'updatedAt']))
+        || (isOwner && b.status == 'requested' && n.status == 'accepted'
+          && ch.hasOnly(['status', 'acceptedAt', 'ownerPhone', 'updatedAt']))
+        || (isOwner && b.status == 'requested' && n.status == 'rejected'
+          && n.rejectReason.size() > 0
+          && ch.hasOnly(['status', 'rejectReason', 'rejectedAt', 'updatedAt']))
+        || (isOwner && b.status in ['requested', 'accepted'] && n.status == 'cancelled'
+          && n.cancelledBy == 'owner' && n.cancelReason.size() > 0
+          && ch.hasOnly(['status', 'cancelledBy', 'cancelReason', 'cancelledAt', 'updatedAt']))
+        || (isOwner && b.status == 'accepted' && n.status == 'ongoing'
+          && ch.hasOnly(['status', 'startedAt', 'pickupPhotos', 'updatedAt']))
+        || (isOwner && b.status == 'ongoing' && n.status == 'returned-pending'
+          && ch.hasOnly(['status', 'returnedAt', 'returnPhotos', 'updatedAt']))
+        || (isRenter && b.status == 'returned-pending' && n.status == 'completed'
+          && ch.hasOnly(['status', 'completedAt', 'updatedAt']))
+        || (isRenter && b.status in ['accepted', 'ongoing']
+          && ch.hasOnly(['renterPhone', 'updatedAt']))
+        || (isRenter && b.paymentStatus == 'unpaid'
+          && b.status in ['accepted', 'ongoing', 'returned-pending', 'completed']
+          && n.paymentStatus == 'pending'
+          && n.paymentReference.size() <= 40
+          && ch.hasOnly(['paymentStatus', 'paymentReference', 'paidAmount', 'paymentMarkedAt', 'receiptUrl', 'updatedAt']))
+        || (isOwner && b.paymentStatus in ['unpaid', 'pending']
+          && b.status in ['accepted', 'ongoing', 'returned-pending', 'completed']
+          && n.paymentStatus == 'received'
+          && ch.hasOnly(['paymentStatus', 'receivedAt', 'updatedAt']))
+      );
+    }
+
+    match /bookings/{bid} {
+      allow read: if signedIn() && (isParty(resource.data, uid()) || isAdmin());
+      allow create: if bookingCreateOk();
+      allow update: if bookingUpdateOk() || isAdmin();
+      allow delete: if false;
+
+      match /messages/{mid} {
+        allow read: if signedIn() && (isParty(bookingData(bid), uid()) || isAdmin());
+        allow create: if signedIn()
+          && isParty(bookingData(bid), uid())
+          && bookingData(bid).status in ['requested', 'accepted', 'ongoing', 'returned-pending']
+          && request.resource.data.fromUid == uid()
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    // ---------- reviews ----------
+    function reviewCreateOk(rid) {
+      let d = request.resource.data;
+      let b = bookingData(d.bookingId);
+      return signedIn()
+        && rid == d.bookingId + '_' + uid()
+        && d.fromUserId == uid()
+        && isParty(b, uid())
+        && b.status == 'completed'
+        && d.toUserId == (uid() == b.renterId ? b.ownerId : b.renterId)
+        && d.equipmentId == b.equipmentId
+        && d.rating is int && d.rating >= 1 && d.rating <= 5
+        && d.get('comment', '').size() <= 300
+        && d.hidden == false
+        && d.createdAt == request.time;
+    }
+
+    match /reviews/{rid} {
+      allow read: if signedIn() && (resource.data.hidden == false || isAdmin());
+      allow create: if reviewCreateOk(rid);
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- payment requests ----------
+    match /paymentRequests/{id} {
+      allow read: if signedIn() && (resource.data.userId == uid() || isAdmin());
+      allow create: if isActiveUser()
+        && request.resource.data.userId == uid()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requestedPlan in ['plus', 'pro', 'featured']
+        && request.resource.data.amount is int && request.resource.data.amount > 0
+        && request.resource.data.method in ['jazzcash', 'easypaisa', 'bank', 'cash']
+        && request.resource.data.transactionId.size() >= 4
+        && request.resource.data.transactionId.size() <= 40
+        && request.resource.data.reviewedBy == null
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- disputes and reports ----------
+    match /disputes/{id} {
+      allow read: if signedIn()
+        && (resource.data.raisedBy == uid()
+            || isParty(bookingData(resource.data.bookingId), uid())
+            || isAdmin());
+      allow create: if isActiveUser()
+        && request.resource.data.raisedBy == uid()
+        && isParty(bookingData(request.resource.data.bookingId), uid())
+        && request.resource.data.status == 'open'
+        && request.resource.data.reason is string
+        && request.resource.data.get('description', '').size() <= 500
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    match /reports/{id} {
+      allow create: if isActiveUser()
+        && request.resource.data.reporterId == uid()
+        && request.resource.data.type in ['review', 'user', 'listing']
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ---------- machine requests ----------
+    match /machineRequests/{id} {
+      allow read: if signedIn();
+      allow create: if isActiveUser()
+        && request.resource.data.renterId == uid()
+        && request.resource.data.status == 'open'
+        && request.resource.data.category is string
+        && request.resource.data.city is string
+        && request.resource.data.days >= 1 && request.resource.data.days <= 90
+        && request.resource.data.get('note', '').size() <= 300
+        && request.resource.data.createdAt == request.time;
+      allow update: if (signedIn() && resource.data.renterId == uid()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+            && request.resource.data.status in ['closed', 'fulfilled'])
+        || isAdmin();
+      allow delete: if (signedIn() && resource.data.renterId == uid()) || isAdmin();
+
+      match /responses/{rid} {
+        allow read: if signedIn()
+          && (resource.data.responderId == uid()
+              || get(/databases/$(database)/documents/machineRequests/$(id)).data.renterId == uid()
+              || isAdmin());
+        allow create: if isActiveUser()
+          && request.resource.data.responderId == uid()
+          && get(/databases/$(database)/documents/machineRequests/$(id)).data.renterId != uid()
+          && get(/databases/$(database)/documents/machineRequests/$(id)).data.status == 'open'
+          && request.resource.data.message is string
+          && request.resource.data.message.size() <= 300
+          && request.resource.data.createdAt == request.time;
+        allow delete: if (signedIn() && resource.resource.data.responderId == uid()) || isAdmin();
+        allow update: if false;
+      }
+    }
+
+    // ---------- config and feedback ----------
+    match /config/{docId} {
+      allow read: if signedIn() || docId == 'app';
+      allow write: if isAdmin();
+    }
+
+    match /feedback/{id} {
+      allow create: if isActiveUser()
+        && request.resource.data.userId == uid()
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
     }
   }
 }

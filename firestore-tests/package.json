@@ -1,0 +1,14 @@
+{
+  "name": "farmfleet-firestore-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npx -y firebase-tools@13.35.1 emulators:exec --config ../firebase.json --project demo-farmfleet --only firestore \"npx vitest run\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.0",
+    "firebase": "^11.4.0",
+    "vitest": "^3.0.8"
+  }
+}

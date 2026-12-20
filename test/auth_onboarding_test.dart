@@ -93,28 +93,39 @@ void main() {
     expect(AuthValidators.isValidPassword('12345678'), isFalse);
   });
 
-  test('AppUser never writes phone or protected fields in toMap and computes effectivePlan', () {
+  test('AppUser never writes email, phone, or protected fields in toMap and computes rating & effectivePlan', () {
     final createMap = AppUser.initialCreateMap(
       uid: 'u1',
-      email: '923001234567@farmfleet.app',
       authMethod: AuthMethod.phone,
     );
     expect(createMap.containsKey('phone'), isFalse);
-    expect(createMap['email'], '');
+    expect(createMap.containsKey('email'), isFalse);
+    expect(createMap.containsKey('lastReviewId'), isFalse);
+    expect(createMap.containsKey('lastCountedBooking'), isFalse);
     expect(createMap['role'], 'renter');
     expect(createMap['plan'], 'free');
     expect(createMap['planExpiry'], isNull);
     expect(createMap['isActive'], isTrue);
     expect(createMap['rating'], 0);
     expect(createMap['ratingCount'], 0);
+    expect(createMap['ratingSum'], 0);
     expect(createMap['completedRentals'], 0);
     expect(createMap['verified'], isFalse);
     expect(createMap['city'], '');
+    expect(
+      createMap['notificationPrefs'],
+      <String, bool>{
+        'booking': true,
+        'payment': true,
+        'review': true,
+        'plan': true,
+      },
+    );
 
     final expiredProUser = AppUser(
       uid: 'u1',
       name: 'Tariq',
-      email: '',
+      email: 'tariq@example.com',
       phone: '923001234567',
       city: 'Sahiwal',
       photoUrl: '',
@@ -124,13 +135,28 @@ void main() {
 
     final serialized = expiredProUser.toMap();
     expect(serialized.containsKey('phone'), isFalse);
+    expect(serialized.containsKey('email'), isFalse);
     expect(serialized.containsKey('role'), isFalse);
     expect(serialized.containsKey('plan'), isFalse);
     expect(serialized.containsKey('planExpiry'), isFalse);
     expect(serialized.containsKey('rating'), isFalse);
+    expect(serialized.containsKey('ratingSum'), isFalse);
+    expect(serialized.containsKey('createdAt'), isFalse);
+
+    expect(expiredProUser.displayRating, 'New');
+    expect(
+      expiredProUser.copyWith(ratingSum: 14, ratingCount: 3).displayRating,
+      '4.7',
+    );
 
     expect(
       expiredProUser.effectivePlan(now: DateTime(2025, 1, 1)),
+      UserPlan.free,
+    );
+    expect(
+      expiredProUser
+          .copyWith(clearPlanExpiry: true)
+          .effectivePlan(now: DateTime(2025, 1, 1)),
       UserPlan.free,
     );
     expect(

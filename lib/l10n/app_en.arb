@@ -605,5 +605,804 @@
         "type": "String"
       }
     }
+  },
+  "ratingNew": "New",
+  "@ratingNew": {
+    "description": "Label shown instead of a numeric rating when ratingCount is 0"
+  },
+  "perDay": "/ day",
+  "@perDay": {
+    "description": "Daily rate unit suffix"
+  },
+  "navDashboard": "Dashboard",
+  "@navDashboard": {
+    "description": "Owner bottom navigation label for dashboard tab"
+  },
+  "navMyMachines": "My machines",
+  "@navMyMachines": {
+    "description": "Owner bottom navigation label for my machines tab"
+  },
+  "navRequests": "Requests",
+  "@navRequests": {
+    "description": "Bottom navigation label for requests tab"
+  },
+  "navEarnings": "Earnings",
+  "@navEarnings": {
+    "description": "Owner bottom navigation label for earnings tab"
+  },
+  "switchToOwnerMode": "Switch to Owner mode",
+  "@switchToOwnerMode": {
+    "description": "Action label on profile screen to switch into Owner mode"
+  },
+  "switchToRenterMode": "Switch to Renter mode",
+  "@switchToRenterMode": {
+    "description": "Action label on profile screen to switch into Renter mode"
+  },
+  "ownerModeSubtitle": "List your farm machinery and manage incoming bookings.",
+  "@ownerModeSubtitle": {
+    "description": "Helper description under Switch to Owner mode"
+  },
+  "renterModeSubtitle": "Browse and rent farm machines in your district.",
+  "@renterModeSubtitle": {
+    "description": "Helper description under Switch to Renter mode"
+  },
+  "currentModeOwner": "Owner mode",
+  "@currentModeOwner": {
+    "description": "Label showing current mode is Owner mode"
+  },
+  "currentModeRenter": "Renter mode",
+  "@currentModeRenter": {
+    "description": "Label showing current mode is Renter mode"
+  },
+  "profileSectionAccount": "Account & mode",
+  "@profileSectionAccount": {
+    "description": "Section title on profile screen for mode and plan"
+  },
+  "profileSectionPreferences": "Preferences",
+  "@profileSectionPreferences": {
+    "description": "Section title on profile screen for language and theme"
+  },
+  "currentPlanLabel": "Current plan",
+  "@currentPlanLabel": {
+    "description": "Label for current subscription plan on profile"
+  },
+  "planFree": "Free",
+  "@planFree": {
+    "description": "Free subscription plan display name"
+  },
+  "managePlanAction": "View plans",
+  "@managePlanAction": {
+    "description": "Button label to open plans screen"
+  },
+  "plansScreenTitle": "Subscription plans",
+  "@plansScreenTitle": {
+    "description": "Title of placeholder plans screen"
+  },
+  "plansPlaceholderMessage": "Upgrade to Plus (up to 15 machines, 5 photos) or Pro (up to 200 machines, 8 photos) to unlock more machine slots and listing duplication.",
+  "@plansPlaceholderMessage": {
+    "description": "Informational message on placeholder plans screen"
+  },
+  "placeholderComingSoon": "This section will be available soon.",
+  "@placeholderComingSoon": {
+    "description": "Generic placeholder subtitle for upcoming tabs"
+  },
+  "ownerDashboardPlaceholderBody": "Track active rentals, upcoming pickups, and machine utilization here.",
+  "@ownerDashboardPlaceholderBody": {
+    "description": "Placeholder description on Owner Dashboard tab"
+  },
+  "ownerRequestsPlaceholderBody": "Respond to open machine requests posted by nearby farmers.",
+  "@ownerRequestsPlaceholderBody": {
+    "description": "Placeholder description on Owner Requests tab"
+  },
+  "ownerEarningsPlaceholderBody": "Review rental payouts and commission summaries here.",
+  "@ownerEarningsPlaceholderBody": {
+    "description": "Placeholder description on Owner Earnings tab"
+  },
+  "machinesSlotUsage": "{used} of {limit} machines used",
+  "@machinesSlotUsage": {
+    "description": "Header strip showing machine slots used out of plan limit",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "archivedSlotHelper": "Archived machines still use a slot until deleted.",
+  "@archivedSlotHelper": {
+    "description": "Helper text explaining archived machines count toward plan limit"
+  },
+  "addFirstMachineTitle": "Add your first machine",
+  "@addFirstMachineTitle": {
+    "description": "Empty state title on My machines screen"
+  },
+  "statusDraft": "Draft",
+  "@statusDraft": {
+    "description": "Draft machine status pill label"
+  },
+  "statusActive": "Active",
+  "@statusActive": {
+    "description": "Active machine status pill label"
+  },
+  "statusArchived": "Archived",
+  "@statusArchived": {
+    "description": "Archived machine status pill label"
+  },
+  "viewsCount": "{count, plural, =0{0 views} =1{1 view} other{{count} views}}",
+  "@viewsCount": {
+    "description": "View count label on machine card",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "availableLabel": "Available",
+  "@availableLabel": {
+    "description": "Short label next to availability switch on machine card"
+  },
+  "machineMenuTooltip": "Machine actions",
+  "@machineMenuTooltip": {
+    "description": "Accessibility tooltip for the three-dots menu on machine card"
+  },
+  "actionEdit": "Edit",
+  "@actionEdit": {
+    "description": "Menu action to edit a machine"
+  },
+  "actionPause": "Pause",
+  "@actionPause": {
+    "description": "Menu action to pause an active machine"
+  },
+  "actionResume": "Resume",
+  "@actionResume": {
+    "description": "Menu action to resume a paused machine"
+  },
+  "actionArchive": "Archive",
+  "@actionArchive": {
+    "description": "Menu action to archive a machine"
+  },
+  "actionDelete": "Delete",
+  "@actionDelete": {
+    "description": "Menu action to delete a machine"
+  },
+  "actionDuplicate": "Duplicate",
+  "@actionDuplicate": {
+    "description": "Menu action to duplicate a machine"
+  },
+  "loadMoreAction": "Load more",
+  "@loadMoreAction": {
+    "description": "Button label to load next paginated page"
+  },
+  "archiveConfirmTitle": "Archive machine?",
+  "@archiveConfirmTitle": {
+    "description": "Confirmation dialog title when archiving a machine"
+  },
+  "archiveConfirmMessage": "Renters will no longer see this machine in search. Archived machines still count toward your plan slot limit.",
+  "@archiveConfirmMessage": {
+    "description": "Confirmation dialog body when archiving a machine"
+  },
+  "deleteConfirmTitle": "Delete machine?",
+  "@deleteConfirmTitle": {
+    "description": "Confirmation dialog title when deleting a machine"
+  },
+  "deleteConfirmMessage": "This permanently removes the listing and frees its slot. This cannot be undone.",
+  "@deleteConfirmMessage": {
+    "description": "Confirmation dialog body when deleting a machine"
+  },
+  "deleteBlockedActiveBooking": "Cannot delete this machine while it has a requested, accepted, ongoing, or pending-return booking.",
+  "@deleteBlockedActiveBooking": {
+    "description": "Message shown when deletion is blocked by an active booking"
+  },
+  "resumePendingApprovalNote": "Admin approval is required before this machine becomes active. Its status remains pending.",
+  "@resumePendingApprovalNote": {
+    "description": "Message when trying to activate an unapproved machine under approvalMode"
+  },
+  "actionFailedError": "Could not complete this action. Check your connection and try again.",
+  "@actionFailedError": {
+    "description": "Generic error message when a listing action fails"
+  },
+  "upgradeLimitTitle": "Machine limit reached",
+  "@upgradeLimitTitle": {
+    "description": "Title of upgrade prompt bottom sheet when slot limit is reached"
+  },
+  "upgradeLimitMessage": "You have used all {limit} machine slots on your {plan} plan. Upgrade your plan to add more machines or delete an unused listing.",
+  "@upgradeLimitMessage": {
+    "description": "Body of upgrade prompt bottom sheet",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      },
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "planLimitReachedError": "Your plan limit was reached",
+  "@planLimitReachedError": {
+    "description": "Clear error message when Firestore rejects create/update due to plan limit"
+  },
+  "editMachineTitle": "Edit machine",
+  "@editMachineTitle": {
+    "description": "AppBar title when editing an existing machine"
+  },
+  "duplicateMachineTitle": "Duplicate machine",
+  "@duplicateMachineTitle": {
+    "description": "AppBar title when duplicating a machine"
+  },
+  "discardDraftAction": "Discard draft",
+  "@discardDraftAction": {
+    "description": "Action label to discard saved wizard draft"
+  },
+  "discardDraftConfirmTitle": "Discard saved draft?",
+  "@discardDraftConfirmTitle": {
+    "description": "Confirmation dialog title when discarding wizard draft"
+  },
+  "discardDraftConfirmMessage": "All unsaved progress in this form will be cleared.",
+  "@discardDraftConfirmMessage": {
+    "description": "Confirmation dialog body when discarding wizard draft"
+  },
+  "draftRestoredBanner": "Restored your unfinished machine draft.",
+  "@draftRestoredBanner": {
+    "description": "Info banner when wizard restores a saved draft from shared_preferences"
+  },
+  "draftSavedLocallyMessage": "Draft saved on this device. You can publish once you are back online.",
+  "@draftSavedLocallyMessage": {
+    "description": "Feedback message when saving a draft locally while offline"
+  },
+  "draftSavedSuccessMessage": "Machine saved as draft.",
+  "@draftSavedSuccessMessage": {
+    "description": "Feedback message when draft is saved to Firestore"
+  },
+  "machinePublishedSuccessMessage": "Machine published.",
+  "@machinePublishedSuccessMessage": {
+    "description": "Feedback message when machine is published"
+  },
+  "machinePendingApprovalMessage": "Machine submitted and is pending admin approval.",
+  "@machinePendingApprovalMessage": {
+    "description": "Feedback message when machine is published under approvalMode"
+  },
+  "changesSavedSuccessMessage": "Changes saved.",
+  "@changesSavedSuccessMessage": {
+    "description": "Feedback message when edits to an existing machine are saved"
+  },
+  "backAction": "Back",
+  "@backAction": {
+    "description": "Back button label in stepped wizard"
+  },
+  "publishAction": "Publish",
+  "@publishAction": {
+    "description": "Primary button label to publish listing"
+  },
+  "saveAsDraftAction": "Save as draft",
+  "@saveAsDraftAction": {
+    "description": "Secondary button label to save listing as draft"
+  },
+  "saveChangesAction": "Save changes",
+  "@saveChangesAction": {
+    "description": "Primary button label when saving edits on an existing machine"
+  },
+  "wizardStepProgress": "Step {current} of {total}",
+  "@wizardStepProgress": {
+    "description": "Progress counter in wizard header",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "step1Title": "Basics",
+  "@step1Title": {
+    "description": "Wizard step 1 title"
+  },
+  "step1Subtitle": "Choose the machine category and give a clear title.",
+  "@step1Subtitle": {
+    "description": "Wizard step 1 subtitle"
+  },
+  "categoryLabel": "Category",
+  "@categoryLabel": {
+    "description": "Label above category selector"
+  },
+  "categoryError": "Select a machine category",
+  "@categoryError": {
+    "description": "Validation error when no category is chosen"
+  },
+  "catTractorEn": "Tractor",
+  "@catTractorEn": {
+    "description": "Fallback category Tractor English label"
+  },
+  "catTractorUr": "ٹریکٹر",
+  "@catTractorUr": {
+    "description": "Fallback category Tractor Urdu label"
+  },
+  "catHarvesterEn": "Harvester",
+  "@catHarvesterEn": {
+    "description": "Fallback category Harvester English label"
+  },
+  "catHarvesterUr": "ہارویسٹر",
+  "@catHarvesterUr": {
+    "description": "Fallback category Harvester Urdu label"
+  },
+  "catTrolleyEn": "Trolley",
+  "@catTrolleyEn": {
+    "description": "Fallback category Trolley English label"
+  },
+  "catTrolleyUr": "ٹرالی",
+  "@catTrolleyUr": {
+    "description": "Fallback category Trolley Urdu label"
+  },
+  "catRotavatorEn": "Rotavator",
+  "@catRotavatorEn": {
+    "description": "Fallback category Rotavator English label"
+  },
+  "catRotavatorUr": "روٹاویٹر",
+  "@catRotavatorUr": {
+    "description": "Fallback category Rotavator Urdu label"
+  },
+  "catThresherEn": "Thresher",
+  "@catThresherEn": {
+    "description": "Fallback category Thresher English label"
+  },
+  "catThresherUr": "تھریشر",
+  "@catThresherUr": {
+    "description": "Fallback category Thresher Urdu label"
+  },
+  "catSprayerEn": "Sprayer",
+  "@catSprayerEn": {
+    "description": "Fallback category Sprayer English label"
+  },
+  "catSprayerUr": "سپرے مشین",
+  "@catSprayerUr": {
+    "description": "Fallback category Sprayer Urdu label"
+  },
+  "catOtherEn": "Other",
+  "@catOtherEn": {
+    "description": "Fallback category Other English label"
+  },
+  "catOtherUr": "دیگر",
+  "@catOtherUr": {
+    "description": "Fallback category Other Urdu label"
+  },
+  "machineTitleLabel": "Machine title",
+  "@machineTitleLabel": {
+    "description": "Label above machine title field"
+  },
+  "machineTitleHint": "Massey Ferguson 385 (85 HP)",
+  "@machineTitleHint": {
+    "description": "Hint inside machine title field"
+  },
+  "machineTitleError": "Enter a title between 2 and 60 characters",
+  "@machineTitleError": {
+    "description": "Validation error for machine title length"
+  },
+  "machineDescriptionLabel": "Description (optional)",
+  "@machineDescriptionLabel": {
+    "description": "Label above optional description field"
+  },
+  "machineDescriptionHint": "Condition, attachments included, and work area details",
+  "@machineDescriptionHint": {
+    "description": "Hint inside description field"
+  },
+  "machineDescriptionError": "Description must be 500 characters or fewer",
+  "@machineDescriptionError": {
+    "description": "Validation error for description exceeding 500 characters"
+  },
+  "charCounter": "{current} / {max}",
+  "@charCounter": {
+    "description": "Character count indicator",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "step2Title": "Pricing",
+  "@step2Title": {
+    "description": "Wizard step 2 title"
+  },
+  "step2Subtitle": "Set your daily rate and optional per-acre, hourly, or operator charges.",
+  "@step2Subtitle": {
+    "description": "Wizard step 2 subtitle"
+  },
+  "ratePerDayLabel": "Rate per day (PKR)",
+  "@ratePerDayLabel": {
+    "description": "Label for required daily rental rate"
+  },
+  "ratePerDayHint": "8000",
+  "@ratePerDayHint": {
+    "description": "Hint for daily rental rate"
+  },
+  "ratePerDayError": "Enter a daily rate between Rs. 100 and Rs. 500,000",
+  "@ratePerDayError": {
+    "description": "Validation error when daily rate is out of 100..500000 range"
+  },
+  "ratePerAcreLabel": "Rate per acre (optional, PKR)",
+  "@ratePerAcreLabel": {
+    "description": "Label for optional per-acre rate"
+  },
+  "ratePerAcreHint": "3000",
+  "@ratePerAcreHint": {
+    "description": "Hint for per-acre rate"
+  },
+  "ratePerHourLabel": "Rate per hour (optional, PKR)",
+  "@ratePerHourLabel": {
+    "description": "Label for optional hourly rate"
+  },
+  "ratePerHourHint": "2500",
+  "@ratePerHourHint": {
+    "description": "Hint for hourly rate"
+  },
+  "optionalRateError": "Enter a valid amount between Rs. 1 and Rs. 500,000, or leave empty",
+  "@optionalRateError": {
+    "description": "Validation error for optional rates"
+  },
+  "comesWithOperatorLabel": "Comes with operator",
+  "@comesWithOperatorLabel": {
+    "description": "Switch label for operator availability"
+  },
+  "comesWithOperatorSubtitle": "Provide a trained driver or operator with the machine.",
+  "@comesWithOperatorSubtitle": {
+    "description": "Subtitle under Comes with operator switch"
+  },
+  "operatorFeePerDayLabel": "Operator fee per day (PKR)",
+  "@operatorFeePerDayLabel": {
+    "description": "Label for daily operator fee input"
+  },
+  "operatorFeePerDayHint": "1500 (0 if included)",
+  "@operatorFeePerDayHint": {
+    "description": "Hint for daily operator fee input"
+  },
+  "operatorFeeError": "Enter a valid amount between Rs. 0 and Rs. 500,000",
+  "@operatorFeeError": {
+    "description": "Validation error for operator fee"
+  },
+  "depositAmountLabel": "Security deposit (optional, PKR)",
+  "@depositAmountLabel": {
+    "description": "Label for informational deposit input"
+  },
+  "depositAmountHint": "5000",
+  "@depositAmountHint": {
+    "description": "Hint for deposit input"
+  },
+  "depositAgreementNote": "Deposit is agreed directly between owner and renter. FarmFleet does not collect or hold deposits.",
+  "@depositAgreementNote": {
+    "description": "Informational disclaimer about security deposit"
+  },
+  "pricePreviewHeading": "Price preview",
+  "@pricePreviewHeading": {
+    "description": "Heading for live PriceText preview card in wizard step 2"
+  },
+  "editActiveBookingRateLockedNote": "An active booking exists on this machine. The booked rate is locked on that booking and changes will not affect it.",
+  "@editActiveBookingRateLockedNote": {
+    "description": "Info banner in edit wizard when machine has accepted or ongoing booking"
+  },
+  "step3Title": "Location",
+  "@step3Title": {
+    "description": "Wizard step 3 title"
+  },
+  "step3Subtitle": "Select the district or city where this machine is based.",
+  "@step3Subtitle": {
+    "description": "Wizard step 3 subtitle"
+  },
+  "useMyLocationAction": "Use my location",
+  "@useMyLocationAction": {
+    "description": "Button label to fetch GPS location via Geolocator"
+  },
+  "locatingLabel": "Getting location...",
+  "@locatingLabel": {
+    "description": "Loading label while fetching GPS coordinates"
+  },
+  "gpsCoordinatesActiveNote": "Exact GPS location saved ({lat}, {lng}).",
+  "@gpsCoordinatesActiveNote": {
+    "description": "Note confirming custom GPS coordinates are active",
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "cityCentroidNote": "Using {city} center coordinates.",
+  "@cityCentroidNote": {
+    "description": "Note explaining city centroid coordinates are used",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "locationFallbackMessage": "Location access unavailable. Using the selected city center coordinates instead.",
+  "@locationFallbackMessage": {
+    "description": "Graceful message when location permission is denied or GPS unavailable"
+  },
+  "step4Title": "Photos",
+  "@step4Title": {
+    "description": "Wizard step 4 title"
+  },
+  "step4Subtitle": "Add clear photos of your machine. Drag tiles to reorder; the first photo is the cover.",
+  "@step4Subtitle": {
+    "description": "Wizard step 4 subtitle"
+  },
+  "photosCountUsage": "{count} of {limit} photos",
+  "@photosCountUsage": {
+    "description": "Counter showing uploaded photos vs plan limit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "photoSourceCamera": "Take photo",
+  "@photoSourceCamera": {
+    "description": "Bottom sheet option to capture photo with camera"
+  },
+  "photoSourceGallery": "Choose from gallery",
+  "@photoSourceGallery": {
+    "description": "Bottom sheet option to choose photo from gallery"
+  },
+  "coverPhotoBadge": "Cover",
+  "@coverPhotoBadge": {
+    "description": "Badge shown on the first photo in the grid"
+  },
+  "photoUploadingLabel": "Uploading...",
+  "@photoUploadingLabel": {
+    "description": "Status text on photo tile during upload"
+  },
+  "removePhotoSemantic": "Remove photo",
+  "@removePhotoSemantic": {
+    "description": "Accessibility tooltip for removing a photo"
+  },
+  "photoRequiredToPublishHint": "At least one uploaded photo is required before publishing. You can still continue and save a draft.",
+  "@photoRequiredToPublishHint": {
+    "description": "Info hint when no photo is uploaded yet"
+  },
+  "photoRequiredToPublishError": "Upload at least one photo before publishing, or save as draft.",
+  "@photoRequiredToPublishError": {
+    "description": "Validation error if user taps Publish with 0 uploaded photos"
+  },
+  "photoUploadInProgressHint": "Wait for photo upload to finish before continuing.",
+  "@photoUploadInProgressHint": {
+    "description": "Helper text when Next is disabled during active upload"
+  },
+  "photoLimitUpgradeHint": "Your {plan} plan includes up to {limit} photos per machine. Upgrade your plan for more photo slots.",
+  "@photoLimitUpgradeHint": {
+    "description": "Upgrade hint shown when user reaches plan photo limit",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "photoExcessPlanNote": "This listing keeps {count} existing photos from a previous plan. To reorder or modify photos on your current plan, reduce to at most {limit} photos.",
+  "@photoExcessPlanNote": {
+    "description": "Notice when editing a listing that has more photos than current plan allows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "offlinePhotoUploadBlocked": "Photo uploads are disabled while offline. You can still edit details and save a draft on this device.",
+  "@offlinePhotoUploadBlocked": {
+    "description": "Message shown when attempting to upload photos while offline"
+  },
+  "imageErrorPermission": "Camera or photo permission was denied. Enable access in device settings to add photos.",
+  "@imageErrorPermission": {
+    "description": "Localized error when camera/gallery permission is denied"
+  },
+  "imageErrorTimeout": "Photo upload timed out. Check your connection and tap retry.",
+  "@imageErrorTimeout": {
+    "description": "Localized error when Cloudinary upload times out"
+  },
+  "imageErrorCompress": "Could not process this image. Try another photo.",
+  "@imageErrorCompress": {
+    "description": "Localized error when image compression fails"
+  },
+  "imageErrorUpload": "Photo upload failed. Tap retry to try again.",
+  "@imageErrorUpload": {
+    "description": "Localized error when Cloudinary upload fails"
+  },
+  "step5Title": "Details & availability",
+  "@step5Title": {
+    "description": "Wizard step 5 title"
+  },
+  "step5Subtitle": "Add optional specifications and mark dates when this machine is unavailable.",
+  "@step5Subtitle": {
+    "description": "Wizard step 5 subtitle"
+  },
+  "specHpLabel": "Horsepower (HP, optional)",
+  "@specHpLabel": {
+    "description": "Label for optional horsepower field"
+  },
+  "specHpHint": "85",
+  "@specHpHint": {
+    "description": "Hint for horsepower field"
+  },
+  "specHpError": "Enter horsepower between 1 and 2000",
+  "@specHpError": {
+    "description": "Validation error for horsepower field"
+  },
+  "specModelYearLabel": "Model year (optional)",
+  "@specModelYearLabel": {
+    "description": "Label for optional model year field"
+  },
+  "specModelYearHint": "2022",
+  "@specModelYearHint": {
+    "description": "Hint for model year field"
+  },
+  "specModelYearError": "Enter a 4-digit year between 1960 and {maxYear}",
+  "@specModelYearError": {
+    "description": "Validation error for model year field",
+    "placeholders": {
+      "maxYear": {
+        "type": "int"
+      }
+    }
+  },
+  "specFuelLabel": "Fuel type",
+  "@specFuelLabel": {
+    "description": "Label for fuel type selector"
+  },
+  "fuelDiesel": "Diesel",
+  "@fuelDiesel": {
+    "description": "Diesel fuel option"
+  },
+  "fuelPetrol": "Petrol",
+  "@fuelPetrol": {
+    "description": "Petrol fuel option"
+  },
+  "fuelElectric": "Electric",
+  "@fuelElectric": {
+    "description": "Electric fuel option"
+  },
+  "fuelNone": "None",
+  "@fuelNone": {
+    "description": "No fuel / implement option"
+  },
+  "availableForBookingTitle": "Available for booking",
+  "@availableForBookingTitle": {
+    "description": "Switch title for isAvailable in step 5"
+  },
+  "availableForBookingSubtitle": "Turn off temporarily if the machine is undergoing maintenance.",
+  "@availableForBookingSubtitle": {
+    "description": "Switch subtitle for isAvailable in step 5"
+  },
+  "blockedDatesSectionTitle": "Blocked dates",
+  "@blockedDatesSectionTitle": {
+    "description": "Section title for blocked date ranges"
+  },
+  "blockedDatesSectionSubtitle": "Renters cannot book dates within these ranges.",
+  "@blockedDatesSectionSubtitle": {
+    "description": "Helper subtitle for blocked date ranges"
+  },
+  "addBlockedDatesAction": "Add blocked dates",
+  "@addBlockedDatesAction": {
+    "description": "Button label to pick a blocked date range"
+  },
+  "noBlockedDatesText": "No blocked date ranges added.",
+  "@noBlockedDatesText": {
+    "description": "Empty text when blockedRanges is empty"
+  },
+  "dateRangeChipLabel": "{start} – {end}",
+  "@dateRangeChipLabel": {
+    "description": "Formatted date range chip text",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "step6Title": "Preview",
+  "@step6Title": {
+    "description": "Wizard step 6 title"
+  },
+  "step6Subtitle": "Review how nearby farmers will see your listing.",
+  "@step6Subtitle": {
+    "description": "Wizard step 6 subtitle"
+  },
+  "galleryCounter": "{current} / {total}",
+  "@galleryCounter": {
+    "description": "Photo gallery counter badge",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "noPhotosPlaceholder": "No photos added yet",
+  "@noPhotosPlaceholder": {
+    "description": "Placeholder text in gallery when photos list is empty"
+  },
+  "detailRatesHeading": "Rental rates",
+  "@detailRatesHeading": {
+    "description": "Heading for rental rates card in EquipmentDetailView"
+  },
+  "operatorIncludedNote": "Comes with operator (included in daily rate)",
+  "@operatorIncludedNote": {
+    "description": "Operator note when operatorAvailable is true and fee is 0"
+  },
+  "operatorWithFeeNote": "Operator available (+{fee} / day)",
+  "@operatorWithFeeNote": {
+    "description": "Operator note when operatorAvailable is true with daily fee",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorNotIncludedNote": "Machine only (operator not included)",
+  "@operatorNotIncludedNote": {
+    "description": "Operator note when operatorAvailable is false"
+  },
+  "depositDisplayLabel": "Security deposit: {amount}",
+  "@depositDisplayLabel": {
+    "description": "Formatted security deposit line in EquipmentDetailView",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "detailSpecsHeading": "Specifications",
+  "@detailSpecsHeading": {
+    "description": "Heading for specs section in EquipmentDetailView"
+  },
+  "specChipHp": "{hp} HP",
+  "@specChipHp": {
+    "description": "Horsepower spec chip label",
+    "placeholders": {
+      "hp": {
+        "type": "int"
+      }
+    }
+  },
+  "specChipYear": "Model {year}",
+  "@specChipYear": {
+    "description": "Model year spec chip label",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "detailDescriptionHeading": "Description",
+  "@detailDescriptionHeading": {
+    "description": "Heading for description section in EquipmentDetailView"
+  },
+  "noDescriptionProvided": "No additional description provided.",
+  "@noDescriptionProvided": {
+    "description": "Fallback text when listing description is empty"
+  },
+  "listedByHeading": "Listed by",
+  "@listedByHeading": {
+    "description": "Heading for owner row in EquipmentDetailView"
+  },
+  "untitledDraftLabel": "Untitled draft",
+  "@untitledDraftLabel": {
+    "description": "Fallback title if a draft has an empty title"
   }
 }

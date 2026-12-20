@@ -979,6 +979,1032 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} · {city}'**
   String signedInAsSummary(String name, String city);
+
+  /// Label shown instead of a numeric rating when ratingCount is 0
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get ratingNew;
+
+  /// Daily rate unit suffix
+  ///
+  /// In en, this message translates to:
+  /// **'/ day'**
+  String get perDay;
+
+  /// Owner bottom navigation label for dashboard tab
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get navDashboard;
+
+  /// Owner bottom navigation label for my machines tab
+  ///
+  /// In en, this message translates to:
+  /// **'My machines'**
+  String get navMyMachines;
+
+  /// Bottom navigation label for requests tab
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get navRequests;
+
+  /// Owner bottom navigation label for earnings tab
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get navEarnings;
+
+  /// Action label on profile screen to switch into Owner mode
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Owner mode'**
+  String get switchToOwnerMode;
+
+  /// Action label on profile screen to switch into Renter mode
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Renter mode'**
+  String get switchToRenterMode;
+
+  /// Helper description under Switch to Owner mode
+  ///
+  /// In en, this message translates to:
+  /// **'List your farm machinery and manage incoming bookings.'**
+  String get ownerModeSubtitle;
+
+  /// Helper description under Switch to Renter mode
+  ///
+  /// In en, this message translates to:
+  /// **'Browse and rent farm machines in your district.'**
+  String get renterModeSubtitle;
+
+  /// Label showing current mode is Owner mode
+  ///
+  /// In en, this message translates to:
+  /// **'Owner mode'**
+  String get currentModeOwner;
+
+  /// Label showing current mode is Renter mode
+  ///
+  /// In en, this message translates to:
+  /// **'Renter mode'**
+  String get currentModeRenter;
+
+  /// Section title on profile screen for mode and plan
+  ///
+  /// In en, this message translates to:
+  /// **'Account & mode'**
+  String get profileSectionAccount;
+
+  /// Section title on profile screen for language and theme
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get profileSectionPreferences;
+
+  /// Label for current subscription plan on profile
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get currentPlanLabel;
+
+  /// Free subscription plan display name
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get planFree;
+
+  /// Button label to open plans screen
+  ///
+  /// In en, this message translates to:
+  /// **'View plans'**
+  String get managePlanAction;
+
+  /// Title of placeholder plans screen
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription plans'**
+  String get plansScreenTitle;
+
+  /// Informational message on placeholder plans screen
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Plus (up to 15 machines, 5 photos) or Pro (up to 200 machines, 8 photos) to unlock more machine slots and listing duplication.'**
+  String get plansPlaceholderMessage;
+
+  /// Generic placeholder subtitle for upcoming tabs
+  ///
+  /// In en, this message translates to:
+  /// **'This section will be available soon.'**
+  String get placeholderComingSoon;
+
+  /// Placeholder description on Owner Dashboard tab
+  ///
+  /// In en, this message translates to:
+  /// **'Track active rentals, upcoming pickups, and machine utilization here.'**
+  String get ownerDashboardPlaceholderBody;
+
+  /// Placeholder description on Owner Requests tab
+  ///
+  /// In en, this message translates to:
+  /// **'Respond to open machine requests posted by nearby farmers.'**
+  String get ownerRequestsPlaceholderBody;
+
+  /// Placeholder description on Owner Earnings tab
+  ///
+  /// In en, this message translates to:
+  /// **'Review rental payouts and commission summaries here.'**
+  String get ownerEarningsPlaceholderBody;
+
+  /// Header strip showing machine slots used out of plan limit
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit} machines used'**
+  String machinesSlotUsage(int used, int limit);
+
+  /// Helper text explaining archived machines count toward plan limit
+  ///
+  /// In en, this message translates to:
+  /// **'Archived machines still use a slot until deleted.'**
+  String get archivedSlotHelper;
+
+  /// Empty state title on My machines screen
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first machine'**
+  String get addFirstMachineTitle;
+
+  /// Draft machine status pill label
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get statusDraft;
+
+  /// Active machine status pill label
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// Archived machine status pill label
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get statusArchived;
+
+  /// View count label on machine card
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 views} =1{1 view} other{{count} views}}'**
+  String viewsCount(int count);
+
+  /// Short label next to availability switch on machine card
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availableLabel;
+
+  /// Accessibility tooltip for the three-dots menu on machine card
+  ///
+  /// In en, this message translates to:
+  /// **'Machine actions'**
+  String get machineMenuTooltip;
+
+  /// Menu action to edit a machine
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// Menu action to pause an active machine
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get actionPause;
+
+  /// Menu action to resume a paused machine
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get actionResume;
+
+  /// Menu action to archive a machine
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get actionArchive;
+
+  /// Menu action to delete a machine
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// Menu action to duplicate a machine
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get actionDuplicate;
+
+  /// Button label to load next paginated page
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get loadMoreAction;
+
+  /// Confirmation dialog title when archiving a machine
+  ///
+  /// In en, this message translates to:
+  /// **'Archive machine?'**
+  String get archiveConfirmTitle;
+
+  /// Confirmation dialog body when archiving a machine
+  ///
+  /// In en, this message translates to:
+  /// **'Renters will no longer see this machine in search. Archived machines still count toward your plan slot limit.'**
+  String get archiveConfirmMessage;
+
+  /// Confirmation dialog title when deleting a machine
+  ///
+  /// In en, this message translates to:
+  /// **'Delete machine?'**
+  String get deleteConfirmTitle;
+
+  /// Confirmation dialog body when deleting a machine
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes the listing and frees its slot. This cannot be undone.'**
+  String get deleteConfirmMessage;
+
+  /// Message shown when deletion is blocked by an active booking
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot delete this machine while it has a requested, accepted, ongoing, or pending-return booking.'**
+  String get deleteBlockedActiveBooking;
+
+  /// Message when trying to activate an unapproved machine under approvalMode
+  ///
+  /// In en, this message translates to:
+  /// **'Admin approval is required before this machine becomes active. Its status remains pending.'**
+  String get resumePendingApprovalNote;
+
+  /// Generic error message when a listing action fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete this action. Check your connection and try again.'**
+  String get actionFailedError;
+
+  /// Title of upgrade prompt bottom sheet when slot limit is reached
+  ///
+  /// In en, this message translates to:
+  /// **'Machine limit reached'**
+  String get upgradeLimitTitle;
+
+  /// Body of upgrade prompt bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'You have used all {limit} machine slots on your {plan} plan. Upgrade your plan to add more machines or delete an unused listing.'**
+  String upgradeLimitMessage(int limit, String plan);
+
+  /// Clear error message when Firestore rejects create/update due to plan limit
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan limit was reached'**
+  String get planLimitReachedError;
+
+  /// AppBar title when editing an existing machine
+  ///
+  /// In en, this message translates to:
+  /// **'Edit machine'**
+  String get editMachineTitle;
+
+  /// AppBar title when duplicating a machine
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate machine'**
+  String get duplicateMachineTitle;
+
+  /// Action label to discard saved wizard draft
+  ///
+  /// In en, this message translates to:
+  /// **'Discard draft'**
+  String get discardDraftAction;
+
+  /// Confirmation dialog title when discarding wizard draft
+  ///
+  /// In en, this message translates to:
+  /// **'Discard saved draft?'**
+  String get discardDraftConfirmTitle;
+
+  /// Confirmation dialog body when discarding wizard draft
+  ///
+  /// In en, this message translates to:
+  /// **'All unsaved progress in this form will be cleared.'**
+  String get discardDraftConfirmMessage;
+
+  /// Info banner when wizard restores a saved draft from shared_preferences
+  ///
+  /// In en, this message translates to:
+  /// **'Restored your unfinished machine draft.'**
+  String get draftRestoredBanner;
+
+  /// Feedback message when saving a draft locally while offline
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved on this device. You can publish once you are back online.'**
+  String get draftSavedLocallyMessage;
+
+  /// Feedback message when draft is saved to Firestore
+  ///
+  /// In en, this message translates to:
+  /// **'Machine saved as draft.'**
+  String get draftSavedSuccessMessage;
+
+  /// Feedback message when machine is published
+  ///
+  /// In en, this message translates to:
+  /// **'Machine published.'**
+  String get machinePublishedSuccessMessage;
+
+  /// Feedback message when machine is published under approvalMode
+  ///
+  /// In en, this message translates to:
+  /// **'Machine submitted and is pending admin approval.'**
+  String get machinePendingApprovalMessage;
+
+  /// Feedback message when edits to an existing machine are saved
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved.'**
+  String get changesSavedSuccessMessage;
+
+  /// Back button label in stepped wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backAction;
+
+  /// Primary button label to publish listing
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get publishAction;
+
+  /// Secondary button label to save listing as draft
+  ///
+  /// In en, this message translates to:
+  /// **'Save as draft'**
+  String get saveAsDraftAction;
+
+  /// Primary button label when saving edits on an existing machine
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChangesAction;
+
+  /// Progress counter in wizard header
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String wizardStepProgress(int current, int total);
+
+  /// Wizard step 1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Basics'**
+  String get step1Title;
+
+  /// Wizard step 1 subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the machine category and give a clear title.'**
+  String get step1Subtitle;
+
+  /// Label above category selector
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryLabel;
+
+  /// Validation error when no category is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Select a machine category'**
+  String get categoryError;
+
+  /// Fallback category Tractor English label
+  ///
+  /// In en, this message translates to:
+  /// **'Tractor'**
+  String get catTractorEn;
+
+  /// Fallback category Tractor Urdu label
+  ///
+  /// In en, this message translates to:
+  /// **'ٹریکٹر'**
+  String get catTractorUr;
+
+  /// Fallback category Harvester English label
+  ///
+  /// In en, this message translates to:
+  /// **'Harvester'**
+  String get catHarvesterEn;
+
+  /// Fallback category Harvester Urdu label
+  ///
+  /// In en, this message translates to:
+  /// **'ہارویسٹر'**
+  String get catHarvesterUr;
+
+  /// Fallback category Trolley English label
+  ///
+  /// In en, this message translates to:
+  /// **'Trolley'**
+  String get catTrolleyEn;
+
+  /// Fallback category Trolley Urdu label
+  ///
+  /// In en, this message translates to:
+  /// **'ٹرالی'**
+  String get catTrolleyUr;
+
+  /// Fallback category Rotavator English label
+  ///
+  /// In en, this message translates to:
+  /// **'Rotavator'**
+  String get catRotavatorEn;
+
+  /// Fallback category Rotavator Urdu label
+  ///
+  /// In en, this message translates to:
+  /// **'روٹاویٹر'**
+  String get catRotavatorUr;
+
+  /// Fallback category Thresher English label
+  ///
+  /// In en, this message translates to:
+  /// **'Thresher'**
+  String get catThresherEn;
+
+  /// Fallback category Thresher Urdu label
+  ///
+  /// In en, this message translates to:
+  /// **'تھریشر'**
+  String get catThresherUr;
+
+  /// Fallback category Sprayer English label
+  ///
+  /// In en, this message translates to:
+  /// **'Sprayer'**
+  String get catSprayerEn;
+
+  /// Fallback category Sprayer Urdu label
+  ///
+  /// In en, this message translates to:
+  /// **'سپرے مشین'**
+  String get catSprayerUr;
+
+  /// Fallback category Other English label
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get catOtherEn;
+
+  /// Fallback category Other Urdu label
+  ///
+  /// In en, this message translates to:
+  /// **'دیگر'**
+  String get catOtherUr;
+
+  /// Label above machine title field
+  ///
+  /// In en, this message translates to:
+  /// **'Machine title'**
+  String get machineTitleLabel;
+
+  /// Hint inside machine title field
+  ///
+  /// In en, this message translates to:
+  /// **'Massey Ferguson 385 (85 HP)'**
+  String get machineTitleHint;
+
+  /// Validation error for machine title length
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title between 2 and 60 characters'**
+  String get machineTitleError;
+
+  /// Label above optional description field
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get machineDescriptionLabel;
+
+  /// Hint inside description field
+  ///
+  /// In en, this message translates to:
+  /// **'Condition, attachments included, and work area details'**
+  String get machineDescriptionHint;
+
+  /// Validation error for description exceeding 500 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Description must be 500 characters or fewer'**
+  String get machineDescriptionError;
+
+  /// Character count indicator
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {max}'**
+  String charCounter(int current, int max);
+
+  /// Wizard step 2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Pricing'**
+  String get step2Title;
+
+  /// Wizard step 2 subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Set your daily rate and optional per-acre, hourly, or operator charges.'**
+  String get step2Subtitle;
+
+  /// Label for required daily rental rate
+  ///
+  /// In en, this message translates to:
+  /// **'Rate per day (PKR)'**
+  String get ratePerDayLabel;
+
+  /// Hint for daily rental rate
+  ///
+  /// In en, this message translates to:
+  /// **'8000'**
+  String get ratePerDayHint;
+
+  /// Validation error when daily rate is out of 100..500000 range
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a daily rate between Rs. 100 and Rs. 500,000'**
+  String get ratePerDayError;
+
+  /// Label for optional per-acre rate
+  ///
+  /// In en, this message translates to:
+  /// **'Rate per acre (optional, PKR)'**
+  String get ratePerAcreLabel;
+
+  /// Hint for per-acre rate
+  ///
+  /// In en, this message translates to:
+  /// **'3000'**
+  String get ratePerAcreHint;
+
+  /// Label for optional hourly rate
+  ///
+  /// In en, this message translates to:
+  /// **'Rate per hour (optional, PKR)'**
+  String get ratePerHourLabel;
+
+  /// Hint for hourly rate
+  ///
+  /// In en, this message translates to:
+  /// **'2500'**
+  String get ratePerHourHint;
+
+  /// Validation error for optional rates
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount between Rs. 1 and Rs. 500,000, or leave empty'**
+  String get optionalRateError;
+
+  /// Switch label for operator availability
+  ///
+  /// In en, this message translates to:
+  /// **'Comes with operator'**
+  String get comesWithOperatorLabel;
+
+  /// Subtitle under Comes with operator switch
+  ///
+  /// In en, this message translates to:
+  /// **'Provide a trained driver or operator with the machine.'**
+  String get comesWithOperatorSubtitle;
+
+  /// Label for daily operator fee input
+  ///
+  /// In en, this message translates to:
+  /// **'Operator fee per day (PKR)'**
+  String get operatorFeePerDayLabel;
+
+  /// Hint for daily operator fee input
+  ///
+  /// In en, this message translates to:
+  /// **'1500 (0 if included)'**
+  String get operatorFeePerDayHint;
+
+  /// Validation error for operator fee
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount between Rs. 0 and Rs. 500,000'**
+  String get operatorFeeError;
+
+  /// Label for informational deposit input
+  ///
+  /// In en, this message translates to:
+  /// **'Security deposit (optional, PKR)'**
+  String get depositAmountLabel;
+
+  /// Hint for deposit input
+  ///
+  /// In en, this message translates to:
+  /// **'5000'**
+  String get depositAmountHint;
+
+  /// Informational disclaimer about security deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit is agreed directly between owner and renter. FarmFleet does not collect or hold deposits.'**
+  String get depositAgreementNote;
+
+  /// Heading for live PriceText preview card in wizard step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Price preview'**
+  String get pricePreviewHeading;
+
+  /// Info banner in edit wizard when machine has accepted or ongoing booking
+  ///
+  /// In en, this message translates to:
+  /// **'An active booking exists on this machine. The booked rate is locked on that booking and changes will not affect it.'**
+  String get editActiveBookingRateLockedNote;
+
+  /// Wizard step 3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get step3Title;
+
+  /// Wizard step 3 subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Select the district or city where this machine is based.'**
+  String get step3Subtitle;
+
+  /// Button label to fetch GPS location via Geolocator
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get useMyLocationAction;
+
+  /// Loading label while fetching GPS coordinates
+  ///
+  /// In en, this message translates to:
+  /// **'Getting location...'**
+  String get locatingLabel;
+
+  /// Note confirming custom GPS coordinates are active
+  ///
+  /// In en, this message translates to:
+  /// **'Exact GPS location saved ({lat}, {lng}).'**
+  String gpsCoordinatesActiveNote(String lat, String lng);
+
+  /// Note explaining city centroid coordinates are used
+  ///
+  /// In en, this message translates to:
+  /// **'Using {city} center coordinates.'**
+  String cityCentroidNote(String city);
+
+  /// Graceful message when location permission is denied or GPS unavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Location access unavailable. Using the selected city center coordinates instead.'**
+  String get locationFallbackMessage;
+
+  /// Wizard step 4 title
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get step4Title;
+
+  /// Wizard step 4 subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Add clear photos of your machine. Drag tiles to reorder; the first photo is the cover.'**
+  String get step4Subtitle;
+
+  /// Counter showing uploaded photos vs plan limit
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {limit} photos'**
+  String photosCountUsage(int count, int limit);
+
+  /// Bottom sheet option to capture photo with camera
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get photoSourceCamera;
+
+  /// Bottom sheet option to choose photo from gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get photoSourceGallery;
+
+  /// Badge shown on the first photo in the grid
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get coverPhotoBadge;
+
+  /// Status text on photo tile during upload
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading...'**
+  String get photoUploadingLabel;
+
+  /// Accessibility tooltip for removing a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhotoSemantic;
+
+  /// Info hint when no photo is uploaded yet
+  ///
+  /// In en, this message translates to:
+  /// **'At least one uploaded photo is required before publishing. You can still continue and save a draft.'**
+  String get photoRequiredToPublishHint;
+
+  /// Validation error if user taps Publish with 0 uploaded photos
+  ///
+  /// In en, this message translates to:
+  /// **'Upload at least one photo before publishing, or save as draft.'**
+  String get photoRequiredToPublishError;
+
+  /// Helper text when Next is disabled during active upload
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for photo upload to finish before continuing.'**
+  String get photoUploadInProgressHint;
+
+  /// Upgrade hint shown when user reaches plan photo limit
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plan} plan includes up to {limit} photos per machine. Upgrade your plan for more photo slots.'**
+  String photoLimitUpgradeHint(String plan, int limit);
+
+  /// Notice when editing a listing that has more photos than current plan allows
+  ///
+  /// In en, this message translates to:
+  /// **'This listing keeps {count} existing photos from a previous plan. To reorder or modify photos on your current plan, reduce to at most {limit} photos.'**
+  String photoExcessPlanNote(int count, int limit);
+
+  /// Message shown when attempting to upload photos while offline
+  ///
+  /// In en, this message translates to:
+  /// **'Photo uploads are disabled while offline. You can still edit details and save a draft on this device.'**
+  String get offlinePhotoUploadBlocked;
+
+  /// Localized error when camera/gallery permission is denied
+  ///
+  /// In en, this message translates to:
+  /// **'Camera or photo permission was denied. Enable access in device settings to add photos.'**
+  String get imageErrorPermission;
+
+  /// Localized error when Cloudinary upload times out
+  ///
+  /// In en, this message translates to:
+  /// **'Photo upload timed out. Check your connection and tap retry.'**
+  String get imageErrorTimeout;
+
+  /// Localized error when image compression fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not process this image. Try another photo.'**
+  String get imageErrorCompress;
+
+  /// Localized error when Cloudinary upload fails
+  ///
+  /// In en, this message translates to:
+  /// **'Photo upload failed. Tap retry to try again.'**
+  String get imageErrorUpload;
+
+  /// Wizard step 5 title
+  ///
+  /// In en, this message translates to:
+  /// **'Details & availability'**
+  String get step5Title;
+
+  /// Wizard step 5 subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Add optional specifications and mark dates when this machine is unavailable.'**
+  String get step5Subtitle;
+
+  /// Label for optional horsepower field
+  ///
+  /// In en, this message translates to:
+  /// **'Horsepower (HP, optional)'**
+  String get specHpLabel;
+
+  /// Hint for horsepower field
+  ///
+  /// In en, this message translates to:
+  /// **'85'**
+  String get specHpHint;
+
+  /// Validation error for horsepower field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter horsepower between 1 and 2000'**
+  String get specHpError;
+
+  /// Label for optional model year field
+  ///
+  /// In en, this message translates to:
+  /// **'Model year (optional)'**
+  String get specModelYearLabel;
+
+  /// Hint for model year field
+  ///
+  /// In en, this message translates to:
+  /// **'2022'**
+  String get specModelYearHint;
+
+  /// Validation error for model year field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 4-digit year between 1960 and {maxYear}'**
+  String specModelYearError(int maxYear);
+
+  /// Label for fuel type selector
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel type'**
+  String get specFuelLabel;
+
+  /// Diesel fuel option
+  ///
+  /// In en, this message translates to:
+  /// **'Diesel'**
+  String get fuelDiesel;
+
+  /// Petrol fuel option
+  ///
+  /// In en, this message translates to:
+  /// **'Petrol'**
+  String get fuelPetrol;
+
+  /// Electric fuel option
+  ///
+  /// In en, this message translates to:
+  /// **'Electric'**
+  String get fuelElectric;
+
+  /// No fuel / implement option
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get fuelNone;
+
+  /// Switch title for isAvailable in step 5
+  ///
+  /// In en, this message translates to:
+  /// **'Available for booking'**
+  String get availableForBookingTitle;
+
+  /// Switch subtitle for isAvailable in step 5
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off temporarily if the machine is undergoing maintenance.'**
+  String get availableForBookingSubtitle;
+
+  /// Section title for blocked date ranges
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked dates'**
+  String get blockedDatesSectionTitle;
+
+  /// Helper subtitle for blocked date ranges
+  ///
+  /// In en, this message translates to:
+  /// **'Renters cannot book dates within these ranges.'**
+  String get blockedDatesSectionSubtitle;
+
+  /// Button label to pick a blocked date range
+  ///
+  /// In en, this message translates to:
+  /// **'Add blocked dates'**
+  String get addBlockedDatesAction;
+
+  /// Empty text when blockedRanges is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No blocked date ranges added.'**
+  String get noBlockedDatesText;
+
+  /// Formatted date range chip text
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String dateRangeChipLabel(String start, String end);
+
+  /// Wizard step 6 title
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get step6Title;
+
+  /// Wizard step 6 subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Review how nearby farmers will see your listing.'**
+  String get step6Subtitle;
+
+  /// Photo gallery counter badge
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total}'**
+  String galleryCounter(int current, int total);
+
+  /// Placeholder text in gallery when photos list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No photos added yet'**
+  String get noPhotosPlaceholder;
+
+  /// Heading for rental rates card in EquipmentDetailView
+  ///
+  /// In en, this message translates to:
+  /// **'Rental rates'**
+  String get detailRatesHeading;
+
+  /// Operator note when operatorAvailable is true and fee is 0
+  ///
+  /// In en, this message translates to:
+  /// **'Comes with operator (included in daily rate)'**
+  String get operatorIncludedNote;
+
+  /// Operator note when operatorAvailable is true with daily fee
+  ///
+  /// In en, this message translates to:
+  /// **'Operator available (+{fee} / day)'**
+  String operatorWithFeeNote(String fee);
+
+  /// Operator note when operatorAvailable is false
+  ///
+  /// In en, this message translates to:
+  /// **'Machine only (operator not included)'**
+  String get operatorNotIncludedNote;
+
+  /// Formatted security deposit line in EquipmentDetailView
+  ///
+  /// In en, this message translates to:
+  /// **'Security deposit: {amount}'**
+  String depositDisplayLabel(String amount);
+
+  /// Heading for specs section in EquipmentDetailView
+  ///
+  /// In en, this message translates to:
+  /// **'Specifications'**
+  String get detailSpecsHeading;
+
+  /// Horsepower spec chip label
+  ///
+  /// In en, this message translates to:
+  /// **'{hp} HP'**
+  String specChipHp(int hp);
+
+  /// Model year spec chip label
+  ///
+  /// In en, this message translates to:
+  /// **'Model {year}'**
+  String specChipYear(int year);
+
+  /// Heading for description section in EquipmentDetailView
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get detailDescriptionHeading;
+
+  /// Fallback text when listing description is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No additional description provided.'**
+  String get noDescriptionProvided;
+
+  /// Heading for owner row in EquipmentDetailView
+  ///
+  /// In en, this message translates to:
+  /// **'Listed by'**
+  String get listedByHeading;
+
+  /// Fallback title if a draft has an empty title
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled draft'**
+  String get untitledDraftLabel;
 }
 
 class _AppLocalizationsDelegate

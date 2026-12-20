@@ -35,3 +35,9 @@ Dark: bg #0F1A13, ochre as the single accent.
 Fonts: Manrope (Latin), Noto Nastaliq Urdu (Urdu), bundled as assets, not downloaded at runtime.
 Style: 12px radius, flat cards with 1px borders, no heavy shadows, no gradients, no glassmorphism,
 no emoji as icons. Plain, respectful tone: "Add machine", not "Create listing".
+
+DATA LAYER & FIRESTORE RULES
+- `firestore.rules` is the source of truth; change code, not rules, unless I approve.
+- Equipment slot-ID rule: equipment document IDs must be `"{uid}_{slot}"` where `slot` is the lowest free 1-based integer among the owner's existing equipment IDs (max slots: Free 3, Plus 15, Pro 200).
+- Notification-in-same-batch rule: every booking creation/state transition (and machine request response) must write its counterparty notification in the SAME `WriteBatch`.
+- Additional allowed real-time listener (alongside user doc, own notifications limit 20, and current booking detail): the open booking's `messages` subcollection (`limit 50`) while the chat screen is open.

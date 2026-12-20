@@ -21,6 +21,9 @@ class AuthRepository {
   CollectionReference<Map<String, dynamic>> get _usersRef =>
       _firestore.collection('users');
 
+  DocumentReference<Map<String, dynamic>> _privateContactRef(String uid) =>
+      _usersRef.doc(uid).collection('private').doc('contact');
+
   Stream<User?> authStateChanges() => _firebaseAuth.authStateChanges();
 
   /// Real-time snapshot listener on the signed-in user's own document only.
@@ -31,6 +34,41 @@ class AuthRepository {
       }
       return AppUser.fromFirestore(snapshot);
     });
+  }
+
+  /// Reads `users/{uid}/private/contact` (accessible only to self or admin).
+  Future<UserPrivateContact?> getPrivateContact(String uid) async {
+    final snapshot = await _privateContactRef(uid).get();
+    if (!snapshot.exists) {
+      return null;
+    }
+    return UserPrivateContact.fromFirestore(snapshot);
+  }
+
+  /// Updates `users/{uid}/private/contact` with `email` and/or `phone`.
+  Future<void> updatePrivateContact({
+    required String uid,
+    String? email,
+    String? phone,
+  }) async {
+    final payload = <String, dynamic>{
+      'updatedAt': FieldValue.serverTimestamp(),
+    };
+    if (email != null) {
+      final trimmed = email.trim();
+      payload['email'] = AuthValidators.isHiddenPhoneEmail(trimmed)
+          ? ''
+          : trimmed;
+    }
+    if (phone != null) {
+      final trimmedPhone = phone.trim();
+      if (trimmedPhone.isNotEmpty) {
+        payload['phone'] = trimmedPhone;
+      } else {
+        payload['phone'] = FieldValue.delete();
+      }
+    }
+    await _privateContactRef(uid).set(payload, SetOptions(merge: true));
   }
 
   Future<UserCredential> registerWithPhone({
@@ -200,8 +238,8 @@ class AuthRepository {
     await _firebaseAuth.signOut();
   }
 
-  /// Ensures `users/{uid}` exists with required initial defaults if a prior
-  /// registration session was interrupted before Firestore batch commit.
+  /// Ensures `users/{uid}` and `users/{uid}/private/contact` exist with
+  /// required initial defaults if a prior registration session was interrupted.
   Future<void> ensureUserDocument(
     User firebaseUser, {
     String? normalizedPhoneHint,
@@ -241,14 +279,14 @@ class AuthRepository {
       final currentUser = _firebaseAuth.currentUser;
       final authEmail = (currentUser?.email ?? '').trim();
       final isPhoneAccount = AuthValidators.isHiddenPhoneEmail(authEmail);
-      await docRef.set(
-        AppUser.initialCreateMap(
-          uid: uid,
-          email: isPhoneAccount ? '' : authEmail,
-          authMethod: isPhoneAccount ? AuthMethod.phone : AuthMethod.email,
-          name: trimmedName,
-          city: trimmedCity,
-        ),
+      final derivedPhone = isPhoneAccount ? authEmail.split('@').first : null;
+      await _createInitialUserDocsBatch(
+        uid: uid,
+        email: isPhoneAccount ? '' : authEmail,
+        authMethod: isPhoneAccount ? AuthMethod.phone : AuthMethod.email,
+        normalizedPhone: derivedPhone,
+        name: trimmedName,
+        city: trimmedCity,
       );
       return;
     }
@@ -259,11 +297,56 @@ class AuthRepository {
     });
   }
 
+  /// Updates client-editable notification preferences on `users/{uid}`.
+  Future<void> updateNotificationPrefs({
+    required String uid,
+    required Map<String, bool> notificationPrefs,
+  }) async {
+    await _usersRef.doc(uid).update(<String, dynamic>{
+      'notificationPrefs': AppUser.normalizeNotificationPrefs(
+        notificationPrefs,
+      ),
+    });
+  }
+
+  /// Promotes a renter's `accountType` to `'owner'` (or `'both'` if they
+  /// already have bookings as a renter) the first time they publish a machine.
+  ///
+  /// `accountType` is client-writable per `firestore.rules` (excluded from
+  /// `lockedUserKeys()`).
+  Future<AccountType> ensureOwnerAccountTypeOnFirstPublish(
+    AppUser user,
+  ) async {
+    if (user.accountType == AccountType.owner ||
+        user.accountType == AccountType.both) {
+      return user.accountType;
+    }
+
+    var hasRenterBookings = user.completedRentals > 0;
+    if (!hasRenterBookings) {
+      final snap = await _firestore
+          .collection('bookings')
+          .where('renterId', isEqualTo: user.uid)
+          .orderBy('createdAt', descending: true)
+          .limit(1)
+          .get();
+      hasRenterBookings = snap.docs.isNotEmpty;
+    }
+
+    final nextType = hasRenterBookings ? AccountType.both : AccountType.owner;
+    await _usersRef.doc(user.uid).update(<String, dynamic>{
+      'accountType': nextType.name,
+    });
+    return nextType;
+  }
+
   Future<void> _createInitialUserDocsBatch({
     required String uid,
     required String email,
     required AuthMethod authMethod,
     String? normalizedPhone,
+    String name = '',
+    String city = '',
   }) async {
     final batch = _firestore.batch();
     final userDocRef = _usersRef.doc(uid);
@@ -272,18 +355,20 @@ class AuthRepository {
       userDocRef,
       AppUser.initialCreateMap(
         uid: uid,
-        email: email,
         authMethod: authMethod,
+        name: name,
+        city: city,
       ),
     );
 
-    if (normalizedPhone != null && normalizedPhone.trim().isNotEmpty) {
-      final privateContactRef = userDocRef.collection('private').doc('contact');
-      batch.set(privateContactRef, <String, dynamic>{
-        'phone': normalizedPhone.trim(),
-        'updatedAt': FieldValue.serverTimestamp(),
-      });
-    }
+    final safeEmail = authMethod == AuthMethod.phone
+        ? ''
+        : (AuthValidators.isHiddenPhoneEmail(email.trim()) ? '' : email.trim());
+    final contact = UserPrivateContact(
+      email: safeEmail,
+      phone: normalizedPhone,
+    );
+    batch.set(_privateContactRef(uid), contact.toMap());
 
     await batch.commit();
   }
