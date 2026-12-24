@@ -48,3 +48,5 @@ app.*.map.json
 firestore-tests/node_modules/
 firestore-debug.log
 ui-debug.log
+
+.vscode/
