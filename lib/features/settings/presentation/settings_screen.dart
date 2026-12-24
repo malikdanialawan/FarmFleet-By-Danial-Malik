@@ -185,6 +185,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       body: ListView(
         padding: EdgeInsetsDirectional.all(spacing.lg),
         children: <Widget>[
+          PhotoBannerStrip(
+            assetPath: 'assets/images/welcome_2.jpg',
+            title: l10n.settingsTitle,
+          ),
+          SizedBox(height: spacing.lg),
           // Account section
           SectionHeader(title: l10n.profileSectionAccount),
           SizedBox(height: spacing.sm),

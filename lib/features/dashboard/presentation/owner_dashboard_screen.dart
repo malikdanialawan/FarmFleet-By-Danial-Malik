@@ -7,8 +7,10 @@ import 'package:farmfleet/features/auth/domain/app_user.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
 import 'package:farmfleet/features/bookings/domain/booking.dart';
 import 'package:farmfleet/features/listings/domain/equipment.dart';
+import 'package:farmfleet/features/settings/presentation/settings_providers.dart';
 import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -91,20 +93,174 @@ class _OwnerDashboardScreenState extends ConsumerState<OwnerDashboardScreen> {
       return child;
     }
 
+    final completedCount =
+        bookings.where((b) => b.status == BookingStatus.completed).length;
+    final totalViews = machines.fold<int>(0, (s, e) => s + e.viewCount);
+    final colors = context.colors;
+    final sizes = context.sizes;
+    final textStyles = context.textStyles;
+    final lowData = ref.watch(lowDataModeProvider);
+    final userName =
+        (ref.watch(currentUserDocProvider).value?.name.trim() ?? '')
+            .split(RegExp(r'\s+'))
+            .first;
+    final planLabel = switch (plan) {
+      UserPlan.pro => l10n.badgePro,
+      UserPlan.plus => l10n.badgePlus,
+      UserPlan.free => l10n.planFree,
+    };
+
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.navDashboard),
-          bottom: TabBar(
-            tabs: <Widget>[
-              Tab(text: l10n.dashTabOverview),
-              Tab(text: l10n.dashTabEarnings),
-            ],
-          ),
-        ),
-        body: SafeArea(
-          child: TabBarView(
+        body: NestedScrollView(
+          headerSliverBuilder: (context, _) => <Widget>[
+            SliverAppBar(
+              pinned: true,
+              expandedHeight: 260,
+              toolbarHeight: 56,
+              backgroundColor: colors.heroGradientStart,
+              foregroundColor: colors.heroText,
+              systemOverlayStyle: SystemUiOverlayStyle.light,
+              title: Text(
+                l10n.navDashboard,
+                style: textStyles.titleLarge?.copyWith(
+                  color: colors.heroText,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              flexibleSpace: FlexibleSpaceBar(
+                collapseMode: CollapseMode.parallax,
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: <Widget>[
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: AlignmentDirectional.topStart,
+                          end: AlignmentDirectional.bottomEnd,
+                          colors: <Color>[
+                            colors.heroGradientStart,
+                            colors.heroGradientEnd,
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (!lowData)
+                      const RepaintBoundary(
+                        child: AssetPhoto(
+                          assetPath: 'assets/images/hero_harvest.jpg',
+                          cacheWidth: 1080,
+                        ),
+                      ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: AlignmentDirectional.topCenter,
+                          end: AlignmentDirectional.bottomCenter,
+                          colors: <Color>[
+                            colors.brandGreen.withValues(alpha: 0.60),
+                            colors.heroGradientEnd.withValues(alpha: 0.88),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const FurrowPattern(
+                      tone: FurrowTone.green,
+                      lineCount: 6,
+                      opacity: 0.16,
+                    ),
+                    SafeArea(
+                      bottom: false,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          spacing.lg,
+                          56 + spacing.sm,
+                          spacing.lg,
+                          spacing.md,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: <Widget>[
+                            Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: Text(
+                                    userName.isNotEmpty
+                                        ? l10n.homeGreeting(userName)
+                                        : l10n.homeGreetingDefault,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: textStyles.titleMedium?.copyWith(
+                                      color: colors.heroTextMuted,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: spacing.sm),
+                                StatusPill(
+                                  label: planLabel,
+                                  variant: plan == UserPlan.free
+                                      ? StatusPillVariant.neutral
+                                      : StatusPillVariant.ochre,
+                                  showDot: false,
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: spacing.md),
+                            Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: StatTile(
+                                    onHero: true,
+                                    value: '$totalViews',
+                                    label: l10n.dashTotalViews,
+                                    icon: Icons.visibility_outlined,
+                                  ),
+                                ),
+                                SizedBox(width: spacing.sm),
+                                Expanded(
+                                  child: StatTile(
+                                    onHero: true,
+                                    value: '$completedCount',
+                                    label: l10n.dashCompleted,
+                                    icon: Icons.check_circle_outline_rounded,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  border: BorderDirectional(
+                    bottom: BorderSide(
+                      color: colors.border,
+                      width: sizes.borderWidth,
+                    ),
+                  ),
+                ),
+                child: TabBar(
+                  labelColor: colors.primary,
+                  unselectedLabelColor: colors.textMuted,
+                  indicatorColor: colors.accent,
+                  tabs: <Widget>[
+                    Tab(text: l10n.dashTabOverview),
+                    Tab(text: l10n.dashTabEarnings),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          body: TabBarView(
             children: <Widget>[
               wrap(
                 _Overview(
@@ -141,20 +297,10 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            label,
-            style: context.textStyles.bodyMedium?.copyWith(
-              color: context.colors.textMuted,
-            ),
-          ),
-          SizedBox(height: context.spacing.xs),
-          Text(value, style: context.textStyles.titleLarge),
-        ],
-      ),
+    return StatTile(
+      value: value,
+      label: label,
+      icon: Icons.insights_outlined,
     );
   }
 }
@@ -167,26 +313,40 @@ class _LockCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
     final spacing = context.spacing;
-    return AppCard(
+    return AccentEdge(
+      tone: AccentEdgeTone.featured,
+      backgroundColor: colors.accentContainer,
+      borderColor: colors.accentBorder,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Row(
             children: <Widget>[
-              Icon(Icons.lock_outline_rounded, color: context.colors.textMuted),
+              Icon(Icons.lock_outline_rounded, color: colors.onAccentContainer),
               SizedBox(width: spacing.sm),
               Expanded(
-                child: Text(title, style: context.textStyles.titleMedium),
+                child: Text(
+                  title,
+                  style: context.textStyles.titleMedium?.copyWith(
+                    color: colors.onAccentContainer,
+                  ),
+                ),
               ),
             ],
           ),
           SizedBox(height: spacing.xs),
-          Text(message),
+          Text(
+            message,
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: colors.onAccentContainer,
+            ),
+          ),
           SizedBox(height: spacing.md),
-          AppButton.primary(
+          AccentButton(
             label: l10n.dashUpgradeAction,
-            isExpanded: true,
+            trailingArrow: true,
             onPressed: () => context.push('/plans'),
           ),
         ],

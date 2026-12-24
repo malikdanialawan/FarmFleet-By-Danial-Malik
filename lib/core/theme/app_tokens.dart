@@ -44,6 +44,20 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     required this.disabledBackground,
     required this.disabledForeground,
     required this.transparent,
+    this.heroGradientStart = AppPalette.fieldGreen,
+    this.heroGradientEnd = AppPalette.fieldGreenDeep,
+    this.adminHeroGradientStart = AppPalette.fieldGreenDeep,
+    this.adminHeroGradientEnd = AppPalette.fieldGreenDarker,
+    this.heroText = AppPalette.bone,
+    this.heroTextMuted = AppPalette.heroMutedLight,
+    this.furrowGreen = AppPalette.fieldGreenLight,
+    this.furrowOchre = AppPalette.harvestOchre,
+    this.photoScrim = AppPalette.photoScrim,
+    this.navSelectedPill = AppPalette.ochreContainerLight,
+    this.brandGreen = AppPalette.fieldGreen,
+    this.onBrandGreen = AppPalette.bone,
+    this.chipSelectedBg = AppPalette.fieldGreen,
+    this.chipSelectedFg = AppPalette.bone,
   });
 
   final Color background;
@@ -99,6 +113,21 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
   final Color disabledForeground;
   final Color transparent;
 
+  final Color heroGradientStart;
+  final Color heroGradientEnd;
+  final Color adminHeroGradientStart;
+  final Color adminHeroGradientEnd;
+  final Color heroText;
+  final Color heroTextMuted;
+  final Color furrowGreen;
+  final Color furrowOchre;
+  final Color photoScrim;
+  final Color navSelectedPill;
+  final Color brandGreen;
+  final Color onBrandGreen;
+  final Color chipSelectedBg;
+  final Color chipSelectedFg;
+
   static const AppColorTokens light = AppColorTokens(
     background: AppPalette.paper,
     surface: AppPalette.bone,
@@ -138,6 +167,20 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     disabledBackground: AppPalette.lightDisabledBg,
     disabledForeground: AppPalette.lightDisabledFg,
     transparent: AppPalette.transparent,
+    heroGradientStart: AppPalette.fieldGreen,
+    heroGradientEnd: AppPalette.fieldGreenDeep,
+    adminHeroGradientStart: AppPalette.fieldGreenDeep,
+    adminHeroGradientEnd: AppPalette.fieldGreenDarker,
+    heroText: AppPalette.bone,
+    heroTextMuted: AppPalette.heroMutedLight,
+    furrowGreen: AppPalette.fieldGreenLight,
+    furrowOchre: AppPalette.harvestOchre,
+    photoScrim: AppPalette.photoScrim,
+    navSelectedPill: AppPalette.ochreContainerLight,
+    brandGreen: AppPalette.fieldGreen,
+    onBrandGreen: AppPalette.bone,
+    chipSelectedBg: AppPalette.fieldGreen,
+    chipSelectedFg: AppPalette.bone,
   );
 
   /// Dark theme: bg #0F1A13 with Harvest Ochre (#E0A22E) as the single accent.
@@ -180,6 +223,20 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     disabledBackground: AppPalette.darkDisabledBg,
     disabledForeground: AppPalette.darkDisabledFg,
     transparent: AppPalette.transparent,
+    heroGradientStart: AppPalette.darkHeroStart,
+    heroGradientEnd: AppPalette.darkHeroEnd,
+    adminHeroGradientStart: AppPalette.darkAdminHeroStart,
+    adminHeroGradientEnd: AppPalette.darkAdminHeroEnd,
+    heroText: AppPalette.darkText,
+    heroTextMuted: AppPalette.darkTextMuted,
+    furrowGreen: AppPalette.fieldGreenLight,
+    furrowOchre: AppPalette.harvestOchre,
+    photoScrim: AppPalette.photoScrim,
+    navSelectedPill: AppPalette.ochreContainerDark,
+    brandGreen: AppPalette.fieldGreen,
+    onBrandGreen: AppPalette.bone,
+    chipSelectedBg: AppPalette.harvestOchre,
+    chipSelectedFg: AppPalette.ink,
   );
 
   @override
@@ -222,6 +279,20 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     Color? disabledBackground,
     Color? disabledForeground,
     Color? transparent,
+    Color? heroGradientStart,
+    Color? heroGradientEnd,
+    Color? adminHeroGradientStart,
+    Color? adminHeroGradientEnd,
+    Color? heroText,
+    Color? heroTextMuted,
+    Color? furrowGreen,
+    Color? furrowOchre,
+    Color? photoScrim,
+    Color? navSelectedPill,
+    Color? brandGreen,
+    Color? onBrandGreen,
+    Color? chipSelectedBg,
+    Color? chipSelectedFg,
   }) {
     return AppColorTokens(
       background: background ?? this.background,
@@ -262,6 +333,21 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
       disabledBackground: disabledBackground ?? this.disabledBackground,
       disabledForeground: disabledForeground ?? this.disabledForeground,
       transparent: transparent ?? this.transparent,
+      heroGradientStart: heroGradientStart ?? this.heroGradientStart,
+      heroGradientEnd: heroGradientEnd ?? this.heroGradientEnd,
+      adminHeroGradientStart:
+          adminHeroGradientStart ?? this.adminHeroGradientStart,
+      adminHeroGradientEnd: adminHeroGradientEnd ?? this.adminHeroGradientEnd,
+      heroText: heroText ?? this.heroText,
+      heroTextMuted: heroTextMuted ?? this.heroTextMuted,
+      furrowGreen: furrowGreen ?? this.furrowGreen,
+      furrowOchre: furrowOchre ?? this.furrowOchre,
+      photoScrim: photoScrim ?? this.photoScrim,
+      navSelectedPill: navSelectedPill ?? this.navSelectedPill,
+      brandGreen: brandGreen ?? this.brandGreen,
+      onBrandGreen: onBrandGreen ?? this.onBrandGreen,
+      chipSelectedBg: chipSelectedBg ?? this.chipSelectedBg,
+      chipSelectedFg: chipSelectedFg ?? this.chipSelectedFg,
     );
   }
 
@@ -315,6 +401,29 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
       disabledForeground:
           Color.lerp(disabledForeground, other.disabledForeground, t)!,
       transparent: Color.lerp(transparent, other.transparent, t)!,
+      heroGradientStart:
+          Color.lerp(heroGradientStart, other.heroGradientStart, t)!,
+      heroGradientEnd: Color.lerp(heroGradientEnd, other.heroGradientEnd, t)!,
+      adminHeroGradientStart: Color.lerp(
+        adminHeroGradientStart,
+        other.adminHeroGradientStart,
+        t,
+      )!,
+      adminHeroGradientEnd: Color.lerp(
+        adminHeroGradientEnd,
+        other.adminHeroGradientEnd,
+        t,
+      )!,
+      heroText: Color.lerp(heroText, other.heroText, t)!,
+      heroTextMuted: Color.lerp(heroTextMuted, other.heroTextMuted, t)!,
+      furrowGreen: Color.lerp(furrowGreen, other.furrowGreen, t)!,
+      furrowOchre: Color.lerp(furrowOchre, other.furrowOchre, t)!,
+      photoScrim: Color.lerp(photoScrim, other.photoScrim, t)!,
+      navSelectedPill: Color.lerp(navSelectedPill, other.navSelectedPill, t)!,
+      brandGreen: Color.lerp(brandGreen, other.brandGreen, t)!,
+      onBrandGreen: Color.lerp(onBrandGreen, other.onBrandGreen, t)!,
+      chipSelectedBg: Color.lerp(chipSelectedBg, other.chipSelectedBg, t)!,
+      chipSelectedFg: Color.lerp(chipSelectedFg, other.chipSelectedFg, t)!,
     );
   }
 }
@@ -389,12 +498,21 @@ class AppSpacingTokens extends ThemeExtension<AppSpacingTokens> {
 @immutable
 class AppSizeTokens extends ThemeExtension<AppSizeTokens> {
   const AppSizeTokens({
-    this.radius = 12.0,
+    this.radius = 16.0,
+    this.buttonRadius = 14.0,
+    this.inputRadius = 14.0,
     this.pillRadius = 999.0,
+    this.heroCurveRadius = 28.0,
+    this.sheetTopRadius = 24.0,
     this.borderWidth = 1.0,
     this.focusedBorderWidth = 1.5,
+    this.accentEdgeWidth = 4.0,
+    this.underlineHeight = 2.0,
+    this.underlineWidth = 36.0,
+    this.chipHeight = 36.0,
+    this.actionIconBox = 44.0,
     this.minTapTarget = 48.0,
-    this.primaryButtonHeight = 52.0,
+    this.primaryButtonHeight = 56.0,
     this.bottomNavHeight = 68.0,
     this.iconSm = 16.0,
     this.iconMd = 20.0,
@@ -408,9 +526,18 @@ class AppSizeTokens extends ThemeExtension<AppSizeTokens> {
   });
 
   final double radius;
+  final double buttonRadius;
+  final double inputRadius;
   final double pillRadius;
+  final double heroCurveRadius;
+  final double sheetTopRadius;
   final double borderWidth;
   final double focusedBorderWidth;
+  final double accentEdgeWidth;
+  final double underlineHeight;
+  final double underlineWidth;
+  final double chipHeight;
+  final double actionIconBox;
   final double minTapTarget;
   final double primaryButtonHeight;
   final double bottomNavHeight;
@@ -425,6 +552,8 @@ class AppSizeTokens extends ThemeExtension<AppSizeTokens> {
   final double progressStroke;
 
   BorderRadius get cardBorderRadius => BorderRadius.circular(radius);
+  BorderRadius get buttonBorderRadius => BorderRadius.circular(buttonRadius);
+  BorderRadius get inputBorderRadius => BorderRadius.circular(inputRadius);
   BorderRadius get pillBorderRadius => BorderRadius.circular(pillRadius);
 
   static const AppSizeTokens standard = AppSizeTokens();
@@ -432,9 +561,18 @@ class AppSizeTokens extends ThemeExtension<AppSizeTokens> {
   @override
   AppSizeTokens copyWith({
     double? radius,
+    double? buttonRadius,
+    double? inputRadius,
     double? pillRadius,
+    double? heroCurveRadius,
+    double? sheetTopRadius,
     double? borderWidth,
     double? focusedBorderWidth,
+    double? accentEdgeWidth,
+    double? underlineHeight,
+    double? underlineWidth,
+    double? chipHeight,
+    double? actionIconBox,
     double? minTapTarget,
     double? primaryButtonHeight,
     double? bottomNavHeight,
@@ -450,9 +588,18 @@ class AppSizeTokens extends ThemeExtension<AppSizeTokens> {
   }) {
     return AppSizeTokens(
       radius: radius ?? this.radius,
+      buttonRadius: buttonRadius ?? this.buttonRadius,
+      inputRadius: inputRadius ?? this.inputRadius,
       pillRadius: pillRadius ?? this.pillRadius,
+      heroCurveRadius: heroCurveRadius ?? this.heroCurveRadius,
+      sheetTopRadius: sheetTopRadius ?? this.sheetTopRadius,
       borderWidth: borderWidth ?? this.borderWidth,
       focusedBorderWidth: focusedBorderWidth ?? this.focusedBorderWidth,
+      accentEdgeWidth: accentEdgeWidth ?? this.accentEdgeWidth,
+      underlineHeight: underlineHeight ?? this.underlineHeight,
+      underlineWidth: underlineWidth ?? this.underlineWidth,
+      chipHeight: chipHeight ?? this.chipHeight,
+      actionIconBox: actionIconBox ?? this.actionIconBox,
       minTapTarget: minTapTarget ?? this.minTapTarget,
       primaryButtonHeight: primaryButtonHeight ?? this.primaryButtonHeight,
       bottomNavHeight: bottomNavHeight ?? this.bottomNavHeight,
@@ -473,10 +620,19 @@ class AppSizeTokens extends ThemeExtension<AppSizeTokens> {
     if (other is! AppSizeTokens) return this;
     return AppSizeTokens(
       radius: lerpDouble(radius, other.radius, t)!,
+      buttonRadius: lerpDouble(buttonRadius, other.buttonRadius, t)!,
+      inputRadius: lerpDouble(inputRadius, other.inputRadius, t)!,
       pillRadius: lerpDouble(pillRadius, other.pillRadius, t)!,
+      heroCurveRadius: lerpDouble(heroCurveRadius, other.heroCurveRadius, t)!,
+      sheetTopRadius: lerpDouble(sheetTopRadius, other.sheetTopRadius, t)!,
       borderWidth: lerpDouble(borderWidth, other.borderWidth, t)!,
       focusedBorderWidth:
           lerpDouble(focusedBorderWidth, other.focusedBorderWidth, t)!,
+      accentEdgeWidth: lerpDouble(accentEdgeWidth, other.accentEdgeWidth, t)!,
+      underlineHeight: lerpDouble(underlineHeight, other.underlineHeight, t)!,
+      underlineWidth: lerpDouble(underlineWidth, other.underlineWidth, t)!,
+      chipHeight: lerpDouble(chipHeight, other.chipHeight, t)!,
+      actionIconBox: lerpDouble(actionIconBox, other.actionIconBox, t)!,
       minTapTarget: lerpDouble(minTapTarget, other.minTapTarget, t)!,
       primaryButtonHeight:
           lerpDouble(primaryButtonHeight, other.primaryButtonHeight, t)!,

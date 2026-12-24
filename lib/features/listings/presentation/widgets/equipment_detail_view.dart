@@ -40,6 +40,7 @@ class EquipmentDetailView extends ConsumerStatefulWidget {
     this.owner,
     this.onOwnerTap,
     this.enableGalleryZoom = true,
+    this.showGallery = true,
     super.key,
   });
 
@@ -49,6 +50,7 @@ class EquipmentDetailView extends ConsumerStatefulWidget {
   final AppUser? owner;
   final VoidCallback? onOwnerTap;
   final bool enableGalleryZoom;
+  final bool showGallery;
 
   @override
   ConsumerState<EquipmentDetailView> createState() =>
@@ -167,84 +169,147 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         // Photo gallery (tap to zoom)
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.surfaceSubtle,
-            borderRadius: sizes.cardBorderRadius,
-            border: Border.all(
-              color: colors.border,
-              width: sizes.borderWidth,
+        if (widget.showGallery) ...<Widget>[
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: colors.surfaceSubtle,
+              borderRadius: sizes.cardBorderRadius,
+              border: Border.all(
+                color: colors.border,
+                width: sizes.borderWidth,
+              ),
             ),
-          ),
-          child: ClipRRect(
-            borderRadius: sizes.cardBorderRadius,
-            child: AspectRatio(
-              aspectRatio: 16 / 10,
-              child: photos.isEmpty
-                  ? Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Icon(
-                          categoryIcon,
-                          size: sizes.iconXl,
-                          color: colors.textMuted,
-                        ),
-                        SizedBox(height: spacing.sm),
-                        Text(
-                          l10n.noPhotosPlaceholder,
-                          style: textStyles.bodyMedium?.copyWith(
+            child: ClipRRect(
+              borderRadius: sizes.cardBorderRadius,
+              child: AspectRatio(
+                aspectRatio: 16 / 10,
+                child: photos.isEmpty
+                    ? Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Icon(
+                            categoryIcon,
+                            size: sizes.iconXl,
                             color: colors.textMuted,
                           ),
-                        ),
-                      ],
-                    )
-                  : Stack(
-                      fit: StackFit.expand,
-                      children: <Widget>[
-                        PageView.builder(
-                          itemCount: photos.length,
-                          onPageChanged: (idx) {
-                            setState(() {
-                              _currentPhotoIndex = idx;
-                            });
-                          },
-                          itemBuilder: (context, index) {
-                            return GestureDetector(
-                              onTap: widget.enableGalleryZoom
-                                  ? () => _openZoomGallery(photos, index)
-                                  : null,
-                              child: CachedNetworkImage(
-                                imageUrl: photos[index],
-                                fit: BoxFit.cover,
-                                placeholder: (context, _) => ColoredBox(
-                                  color: colors.skeletonBase,
-                                  child: Align(
-                                    alignment: AlignmentDirectional.center,
-                                    child: SizedBox(
-                                      width: sizes.progressSize,
-                                      height: sizes.progressSize,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: sizes.progressStroke,
-                                        color: colors.primary,
+                          SizedBox(height: spacing.sm),
+                          Text(
+                            l10n.noPhotosPlaceholder,
+                            style: textStyles.bodyMedium?.copyWith(
+                              color: colors.textMuted,
+                            ),
+                          ),
+                        ],
+                      )
+                    : Stack(
+                        fit: StackFit.expand,
+                        children: <Widget>[
+                          PageView.builder(
+                            itemCount: photos.length,
+                            onPageChanged: (idx) {
+                              setState(() {
+                                _currentPhotoIndex = idx;
+                              });
+                            },
+                            itemBuilder: (context, index) {
+                              return GestureDetector(
+                                onTap: widget.enableGalleryZoom
+                                    ? () => _openZoomGallery(photos, index)
+                                    : null,
+                                child: index == 0
+                                    ? Hero(
+                                        tag: 'equip-photo-${eq.id}',
+                                        child: CachedNetworkImage(
+                                          imageUrl: photos[index],
+                                          fit: BoxFit.cover,
+                                          placeholder: (context, _) =>
+                                              ColoredBox(
+                                            color: colors.skeletonBase,
+                                            child: Align(
+                                              alignment:
+                                                  AlignmentDirectional.center,
+                                              child: SizedBox(
+                                                width: sizes.progressSize,
+                                                height: sizes.progressSize,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  strokeWidth:
+                                                      sizes.progressStroke,
+                                                  color: colors.primary,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          errorWidget: (context, _, _) =>
+                                              ColoredBox(
+                                            color: colors.surfaceSubtle,
+                                            child: Icon(
+                                              Icons.broken_image_outlined,
+                                              size: sizes.iconXl,
+                                              color: colors.textMuted,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    : CachedNetworkImage(
+                                        imageUrl: photos[index],
+                                        fit: BoxFit.cover,
+                                        placeholder: (context, _) => ColoredBox(
+                                          color: colors.skeletonBase,
+                                          child: Align(
+                                            alignment:
+                                                AlignmentDirectional.center,
+                                            child: SizedBox(
+                                              width: sizes.progressSize,
+                                              height: sizes.progressSize,
+                                              child: CircularProgressIndicator(
+                                                strokeWidth:
+                                                    sizes.progressStroke,
+                                                color: colors.primary,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        errorWidget: (context, _, _) =>
+                                            ColoredBox(
+                                          color: colors.surfaceSubtle,
+                                          child: Icon(
+                                            Icons.broken_image_outlined,
+                                            size: sizes.iconXl,
+                                            color: colors.textMuted,
+                                          ),
+                                        ),
                                       ),
-                                    ),
+                              );
+                            },
+                          ),
+                          if (widget.enableGalleryZoom)
+                            PositionedDirectional(
+                              top: spacing.md,
+                              end: spacing.md,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: colors.surface,
+                                  borderRadius: sizes.pillBorderRadius,
+                                  border: Border.all(
+                                    color: colors.border,
+                                    width: sizes.borderWidth,
                                   ),
                                 ),
-                                errorWidget: (context, _, _) => ColoredBox(
-                                  color: colors.surfaceSubtle,
-                                  child: Icon(
-                                    Icons.broken_image_outlined,
-                                    size: sizes.iconXl,
-                                    color: colors.textMuted,
+                                child: IconButton(
+                                  tooltip: l10n.zoomPhotoHint,
+                                  onPressed: () =>
+                                      _openZoomGallery(photos, safeIndex),
+                                  icon: Icon(
+                                    Icons.zoom_out_map_rounded,
+                                    size: sizes.iconMd,
+                                    color: colors.textPrimary,
                                   ),
                                 ),
                               ),
-                            );
-                          },
-                        ),
-                        if (widget.enableGalleryZoom)
+                            ),
                           PositionedDirectional(
-                            top: spacing.md,
+                            bottom: spacing.md,
                             end: spacing.md,
                             child: DecoratedBox(
                               decoration: BoxDecoration(
@@ -255,55 +320,32 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
                                   width: sizes.borderWidth,
                                 ),
                               ),
-                              child: IconButton(
-                                tooltip: l10n.zoomPhotoHint,
-                                onPressed: () =>
-                                    _openZoomGallery(photos, safeIndex),
-                                icon: Icon(
-                                  Icons.zoom_out_map_rounded,
-                                  size: sizes.iconMd,
-                                  color: colors.textPrimary,
+                              child: Padding(
+                                padding: EdgeInsetsDirectional.symmetric(
+                                  horizontal: spacing.md,
+                                  vertical: spacing.xs,
+                                ),
+                                child: Text(
+                                  l10n.galleryCounter(
+                                    safeIndex + 1,
+                                    photos.length,
+                                  ),
+                                  textDirection: TextDirection.ltr,
+                                  style: textStyles.labelMedium?.copyWith(
+                                    color: colors.textPrimary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        PositionedDirectional(
-                          bottom: spacing.md,
-                          end: spacing.md,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: colors.surface,
-                              borderRadius: sizes.pillBorderRadius,
-                              border: Border.all(
-                                color: colors.border,
-                                width: sizes.borderWidth,
-                              ),
-                            ),
-                            child: Padding(
-                              padding: EdgeInsetsDirectional.symmetric(
-                                horizontal: spacing.md,
-                                vertical: spacing.xs,
-                              ),
-                              child: Text(
-                                l10n.galleryCounter(
-                                  safeIndex + 1,
-                                  photos.length,
-                                ),
-                                textDirection: TextDirection.ltr,
-                                style: textStyles.labelMedium?.copyWith(
-                                  color: colors.textPrimary,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
+              ),
             ),
           ),
-        ),
-        SizedBox(height: spacing.lg),
+          SizedBox(height: spacing.lg),
+        ],
 
         // Title, badges & city
         Wrap(
@@ -348,100 +390,139 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
         ],
         SizedBox(height: spacing.lg),
 
-        // Pricing, operator & deposit card
+        // Green price band with ochre price + operator & deposit
         AppCard(
+          padding: EdgeInsetsDirectional.zero,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Text(
-                l10n.detailRatesHeading,
-                style: textStyles.titleMedium,
-              ),
-              SizedBox(height: spacing.md),
-              PriceText(
-                amount: eq.ratePerDay,
-                unitLabel: l10n.perDay,
-                style: textStyles.headlineSmall?.copyWith(
-                  color: colors.primary,
-                  fontWeight: FontWeight.w700,
-                ),
-                unitStyle: textStyles.bodyMedium?.copyWith(
-                  color: colors.textMuted,
-                ),
-              ),
-              if (eq.ratePerAcre != null && eq.ratePerAcre! > 0) ...<Widget>[
-                SizedBox(height: spacing.sm),
-                PriceText(
-                  amount: eq.ratePerAcre!,
-                  unitLabel: l10n.perAcre,
-                ),
-              ],
-              if (eq.ratePerHour != null && eq.ratePerHour! > 0) ...<Widget>[
-                SizedBox(height: spacing.sm),
-                PriceText(
-                  amount: eq.ratePerHour!,
-                  unitLabel: l10n.perHour,
-                ),
-              ],
-              SizedBox(height: spacing.md),
-              Divider(
-                height: spacing.lg,
-                thickness: sizes.borderWidth,
-                color: colors.borderSubtle,
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Icon(
-                    eq.operatorAvailable
-                        ? Icons.person_pin_outlined
-                        : Icons.person_off_outlined,
-                    size: sizes.iconMd,
-                    color: eq.operatorAvailable
-                        ? colors.primary
-                        : colors.textMuted,
-                  ),
-                  SizedBox(width: spacing.sm),
-                  Expanded(
-                    child: Text(
-                      operatorText,
-                      style: textStyles.bodyMedium,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: spacing.md),
               DecoratedBox(
                 decoration: BoxDecoration(
-                  color: colors.surfaceSubtle,
-                  borderRadius: sizes.cardBorderRadius,
-                  border: Border.all(
-                    color: colors.borderSubtle,
-                    width: sizes.borderWidth,
-                  ),
+                  color: colors.brandGreen,
                 ),
                 child: Padding(
-                  padding: EdgeInsetsDirectional.all(spacing.md),
+                  padding: EdgeInsetsDirectional.all(spacing.lg),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      if (eq.depositAmount > 0) ...<Widget>[
-                        Text(
-                          l10n.depositDisplayLabel(
-                            AppFormatters.formatPkr(eq.depositAmount),
-                          ),
-                          style: textStyles.titleSmall,
-                        ),
-                        SizedBox(height: spacing.xs),
-                      ],
                       Text(
-                        l10n.depositShortNote,
-                        style: textStyles.bodySmall?.copyWith(
-                          color: colors.textMuted,
+                        l10n.detailRatesHeading,
+                        style: textStyles.labelMedium?.copyWith(
+                          color: colors.heroTextMuted,
                         ),
                       ),
+                      SizedBox(height: spacing.xs),
+                      CountUpNumber(
+                        target: eq.ratePerDay.round(),
+                        builder: (context, animatedRate) => PriceText(
+                          amount: animatedRate,
+                          unitLabel: l10n.perDay,
+                          style: textStyles.displayMedium?.copyWith(
+                            color: colors.accent,
+                            fontWeight: FontWeight.w800,
+                          ),
+                          unitStyle: textStyles.bodyMedium?.copyWith(
+                            color: colors.heroTextMuted,
+                          ),
+                        ),
+                      ),
+                      if ((eq.ratePerAcre != null && eq.ratePerAcre! > 0) ||
+                          (eq.ratePerHour != null && eq.ratePerHour! > 0)) ...<Widget>[
+                        SizedBox(height: spacing.sm),
+                        Wrap(
+                          spacing: spacing.md,
+                          runSpacing: spacing.xs,
+                          children: <Widget>[
+                            if (eq.ratePerAcre != null && eq.ratePerAcre! > 0)
+                              PriceText(
+                                amount: eq.ratePerAcre!,
+                                unitLabel: l10n.perAcre,
+                                style: textStyles.titleSmall?.copyWith(
+                                  color: colors.onBrandGreen,
+                                ),
+                                unitStyle: textStyles.bodySmall?.copyWith(
+                                  color: colors.heroTextMuted,
+                                ),
+                              ),
+                            if (eq.ratePerHour != null && eq.ratePerHour! > 0)
+                              PriceText(
+                                amount: eq.ratePerHour!,
+                                unitLabel: l10n.perHour,
+                                style: textStyles.titleSmall?.copyWith(
+                                  color: colors.onBrandGreen,
+                                ),
+                                unitStyle: textStyles.bodySmall?.copyWith(
+                                  color: colors.heroTextMuted,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsetsDirectional.all(spacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Icon(
+                          eq.operatorAvailable
+                              ? Icons.person_pin_outlined
+                              : Icons.person_off_outlined,
+                          size: sizes.iconMd,
+                          color: eq.operatorAvailable
+                              ? colors.primary
+                              : colors.textMuted,
+                        ),
+                        SizedBox(width: spacing.sm),
+                        Expanded(
+                          child: Text(
+                            operatorText,
+                            style: textStyles.bodyMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: spacing.md),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: colors.surfaceSubtle,
+                        borderRadius: sizes.cardBorderRadius,
+                        border: Border.all(
+                          color: colors.borderSubtle,
+                          width: sizes.borderWidth,
+                        ),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.all(spacing.md),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            if (eq.depositAmount > 0) ...<Widget>[
+                              Text(
+                                l10n.depositDisplayLabel(
+                                  AppFormatters.formatPkr(eq.depositAmount),
+                                ),
+                                style: textStyles.titleSmall,
+                              ),
+                              SizedBox(height: spacing.xs),
+                            ],
+                            Text(
+                              l10n.depositShortNote,
+                              style: textStyles.bodySmall?.copyWith(
+                                color: colors.textMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -467,7 +548,9 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
             ],
           ),
         ),
-        SizedBox(height: spacing.lg),
+        SizedBox(height: spacing.md),
+        FurrowDivider(verticalPadding: spacing.xs),
+        SizedBox(height: spacing.md),
 
         // Description
         AppCard(
@@ -525,10 +608,11 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
           ),
         ],
 
-        // Owner card
+        // Owner card with AccentEdge
         if (resolvedOwnerName.isNotEmpty || owner != null) ...<Widget>[
           SizedBox(height: spacing.lg),
-          AppCard(
+          AccentEdge(
+            tone: AccentEdgeTone.featured,
             onTap: widget.onOwnerTap,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -579,22 +663,53 @@ class _EquipmentDetailViewState extends ConsumerState<EquipmentDetailView> {
                         ],
                       ),
                     ),
-                    if (widget.onOwnerTap != null)
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        size: sizes.iconLg,
-                        color: colors.textMuted,
-                      ),
-                  ],
-                ),
+                      if (owner != null) ...<Widget>[
+                        SizedBox(width: spacing.sm),
+                        TrustRing(
+                          ratingSum: owner.ratingSum,
+                          ratingCount: owner.ratingCount,
+                          newLabel: l10n.ratingNew,
+                          size: 48,
+                        ),
+                      ],
+                      if (widget.onOwnerTap != null)
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          size: sizes.iconLg,
+                          color: colors.textMuted,
+                        ),
+                    ],
+                  ),
                 if (ownerBadges.isNotEmpty) ...<Widget>[
                   SizedBox(height: spacing.md),
                   Wrap(
                     spacing: spacing.xs,
                     runSpacing: spacing.xs,
-                    children: ownerBadges
-                        .map((type) => BadgePill(type: type))
-                        .toList(growable: false),
+                    children: ownerBadges.map((type) {
+                      final (TrustBadgeKind kind, String label) = switch (type) {
+                        BadgePillType.verified => (
+                            TrustBadgeKind.verified,
+                            l10n.badgeVerified,
+                          ),
+                        BadgePillType.topLender => (
+                            TrustBadgeKind.topLender,
+                            l10n.badgeTopLender,
+                          ),
+                        BadgePillType.plus => (
+                            TrustBadgeKind.plus,
+                            l10n.badgePlus,
+                          ),
+                        BadgePillType.pro => (
+                            TrustBadgeKind.pro,
+                            l10n.badgePro,
+                          ),
+                        BadgePillType.featured => (
+                            TrustBadgeKind.verified,
+                            l10n.badgeFeatured,
+                          ),
+                      };
+                      return TrustBadge(kind: kind, label: label);
+                    }).toList(growable: false),
                   ),
                 ],
               ],

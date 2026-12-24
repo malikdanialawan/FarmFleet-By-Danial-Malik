@@ -27,11 +27,14 @@ class OwnerRequestsScreen extends ConsumerWidget {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.navRequests),
-          bottom: PreferredSize(
-            preferredSize: Size.fromHeight(sizes.minTapTarget),
-            child: DecoratedBox(
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            HeroHeader(
+              compact: true,
+              title: l10n.navRequests,
+            ),
+            DecoratedBox(
               decoration: BoxDecoration(
                 color: colors.surface,
                 border: BorderDirectional(
@@ -44,7 +47,7 @@ class OwnerRequestsScreen extends ConsumerWidget {
               child: TabBar(
                 labelColor: colors.primary,
                 unselectedLabelColor: colors.textMuted,
-                indicatorColor: colors.primary,
+                indicatorColor: colors.accent,
                 tabs: <Widget>[
                   Tab(text: l10n.tabPendingRequests),
                   Tab(text: l10n.tabActive),
@@ -52,56 +55,49 @@ class OwnerRequestsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-          ),
-        ),
-        body: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  spacing.lg,
-                  spacing.sm,
-                  spacing.lg,
-                  spacing.zero,
-                ),
-                child: const OfflineBanner(),
+            Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                spacing.lg,
+                spacing.sm,
+                spacing.lg,
+                spacing.zero,
               ),
-              Expanded(
-                child: uid == null
-                    ? const SizedBox.shrink()
-                    : TabBarView(
-                        children: <Widget>[
-                          _OwnerBookingsTabList(
-                            ownerId: uid,
-                            statuses: const <BookingStatus>[
-                              BookingStatus.requested,
-                            ],
-                            enableQuickActions: true,
-                          ),
-                          _OwnerBookingsTabList(
-                            ownerId: uid,
-                            statuses: const <BookingStatus>[
-                              BookingStatus.accepted,
-                              BookingStatus.ongoing,
-                              BookingStatus.returnedPending,
-                            ],
-                            enableQuickActions: false,
-                          ),
-                          _OwnerBookingsTabList(
-                            ownerId: uid,
-                            statuses: const <BookingStatus>[
-                              BookingStatus.completed,
-                              BookingStatus.cancelled,
-                              BookingStatus.rejected,
-                            ],
-                            enableQuickActions: false,
-                          ),
-                        ],
-                      ),
-              ),
-            ],
-          ),
+              child: const OfflineBanner(),
+            ),
+            Expanded(
+              child: uid == null
+                  ? const SizedBox.shrink()
+                  : TabBarView(
+                      children: <Widget>[
+                        _OwnerBookingsTabList(
+                          ownerId: uid,
+                          statuses: const <BookingStatus>[
+                            BookingStatus.requested,
+                          ],
+                          enableQuickActions: true,
+                        ),
+                        _OwnerBookingsTabList(
+                          ownerId: uid,
+                          statuses: const <BookingStatus>[
+                            BookingStatus.accepted,
+                            BookingStatus.ongoing,
+                            BookingStatus.returnedPending,
+                          ],
+                          enableQuickActions: false,
+                        ),
+                        _OwnerBookingsTabList(
+                          ownerId: uid,
+                          statuses: const <BookingStatus>[
+                            BookingStatus.completed,
+                            BookingStatus.cancelled,
+                            BookingStatus.rejected,
+                          ],
+                          enableQuickActions: false,
+                        ),
+                      ],
+                    ),
+            ),
+          ],
         ),
       ),
     );
@@ -311,18 +307,17 @@ class _OwnerBookingsTabListState extends ConsumerState<_OwnerBookingsTabList> {
     }
     if (_paged.items.isEmpty) {
       return EmptyState(
-        icon: Icons.assignment_outlined,
+        icon: Icons.assignment_rounded,
         title: widget.enableQuickActions
             ? l10n.emptyRequestsTitle
             : l10n.emptyBookingsTitle,
         message: widget.enableQuickActions
-            ? l10n.emptyRequestsMessage
-            : l10n.emptyBookingsMessage,
+            ? l10n.emptyRequestsFriendly
+            : l10n.emptyBookingsFriendly,
       );
     }
 
-    return RefreshIndicator(
-      color: colors.primary,
+    return FurrowRefreshIndicator(
       onRefresh: _loadFirst,
       child: ListView.separated(
         padding: EdgeInsetsDirectional.all(spacing.lg),

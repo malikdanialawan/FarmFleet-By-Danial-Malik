@@ -83,17 +83,48 @@ abstract final class AppTheme {
       appBarTheme: AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: colors.surface,
+        backgroundColor: colors.background,
         foregroundColor: colors.textPrimary,
         surfaceTintColor: colors.transparent,
         centerTitle: false,
-        titleTextStyle: textTheme.titleLarge,
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          fontWeight: FontWeight.w800,
+        ),
         shape: Border(
           bottom: BorderSide(
-            color: colors.border,
-            width: sizes.borderWidth,
+            color: colors.accent,
+            width: sizes.underlineHeight,
           ),
         ),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: _SharedAxisPageTransitionsBuilder(),
+          TargetPlatform.iOS: _SharedAxisPageTransitionsBuilder(),
+          TargetPlatform.windows: _SharedAxisPageTransitionsBuilder(),
+          TargetPlatform.linux: _SharedAxisPageTransitionsBuilder(),
+          TargetPlatform.macOS: _SharedAxisPageTransitionsBuilder(),
+        },
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: colors.surface,
+        selectedColor: colors.chipSelectedBg,
+        secondarySelectedColor: colors.chipSelectedBg,
+        disabledColor: colors.disabledBackground,
+        labelStyle: textTheme.labelMedium?.copyWith(
+          color: colors.textPrimary,
+        ),
+        secondaryLabelStyle: textTheme.labelMedium?.copyWith(
+          color: colors.chipSelectedFg,
+        ),
+        padding: EdgeInsetsDirectional.symmetric(
+          horizontal: spacing.md,
+          vertical: spacing.xs,
+        ),
+        shape: StadiumBorder(
+          side: BorderSide(color: colors.border, width: sizes.borderWidth),
+        ),
+        showCheckmark: false,
       ),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -126,7 +157,7 @@ abstract final class AppTheme {
           ),
           textStyle: textTheme.labelLarge,
           shape: RoundedRectangleBorder(
-            borderRadius: sizes.cardBorderRadius,
+            borderRadius: sizes.buttonBorderRadius,
           ),
         ),
       ),
@@ -143,11 +174,11 @@ abstract final class AppTheme {
           ),
           textStyle: textTheme.labelLarge,
           side: BorderSide(
-            color: colors.border,
-            width: sizes.borderWidth,
+            color: colors.accent,
+            width: sizes.focusedBorderWidth,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: sizes.cardBorderRadius,
+            borderRadius: sizes.buttonBorderRadius,
           ),
         ),
       ),
@@ -162,7 +193,7 @@ abstract final class AppTheme {
           ),
           textStyle: textTheme.labelLarge,
           shape: RoundedRectangleBorder(
-            borderRadius: sizes.cardBorderRadius,
+            borderRadius: sizes.buttonBorderRadius,
           ),
         ),
       ),
@@ -176,35 +207,35 @@ abstract final class AppTheme {
           vertical: spacing.md,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: sizes.cardBorderRadius,
+          borderRadius: sizes.inputBorderRadius,
           borderSide: BorderSide(
             color: colors.border,
             width: sizes.borderWidth,
           ),
         ),
         disabledBorder: OutlineInputBorder(
-          borderRadius: sizes.cardBorderRadius,
+          borderRadius: sizes.inputBorderRadius,
           borderSide: BorderSide(
             color: colors.borderSubtle,
             width: sizes.borderWidth,
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: sizes.cardBorderRadius,
+          borderRadius: sizes.inputBorderRadius,
           borderSide: BorderSide(
             color: colors.borderFocused,
             width: sizes.focusedBorderWidth,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: sizes.cardBorderRadius,
+          borderRadius: sizes.inputBorderRadius,
           borderSide: BorderSide(
             color: colors.error,
             width: sizes.borderWidth,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: sizes.cardBorderRadius,
+          borderRadius: sizes.inputBorderRadius,
           borderSide: BorderSide(
             color: colors.error,
             width: sizes.focusedBorderWidth,
@@ -217,6 +248,40 @@ abstract final class AppTheme {
         backgroundColor: colors.surface,
         contentTextStyle: textTheme.bodyMedium,
         shape: borderShape,
+      ),
+    );
+  }
+}
+
+class _SharedAxisPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _SharedAxisPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      return child;
+    }
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final beginOffset = Offset(isRtl ? -0.08 : 0.08, 0.0);
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: beginOffset,
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
       ),
     );
   }

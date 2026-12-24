@@ -305,7 +305,19 @@ class BookingListCard extends StatelessWidget {
         ? '${l10n.renterLabel}: ${booking.renterName}'
         : '${l10n.ownerLabel}: ${booking.ownerName}';
 
-    return AppCard(
+    final edgeTone = late
+        ? AccentEdgeTone.alert
+        : switch (booking.status) {
+            BookingStatus.requested => AccentEdgeTone.featured,
+            BookingStatus.accepted || BookingStatus.ongoing => AccentEdgeTone.info,
+            BookingStatus.returnedPending => AccentEdgeTone.alert,
+            BookingStatus.completed => AccentEdgeTone.normal,
+            BookingStatus.rejected || BookingStatus.cancelled =>
+              AccentEdgeTone.neutral,
+          };
+
+    return AccentEdge(
+      tone: edgeTone,
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

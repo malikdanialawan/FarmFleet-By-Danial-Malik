@@ -31,6 +31,11 @@ class HelpCenterScreen extends StatelessWidget {
       body: ListView(
         padding: EdgeInsetsDirectional.all(spacing.lg),
         children: <Widget>[
+          PhotoBannerStrip(
+            assetPath: 'assets/images/hero_sowing.jpg',
+            title: l10n.helpCenterTitle,
+          ),
+          SizedBox(height: spacing.lg),
           SectionHeader(title: l10n.helpHowItWorksTitle),
           SizedBox(height: spacing.sm),
           AppCard(
@@ -120,6 +125,11 @@ class AboutScreen extends ConsumerWidget {
       body: ListView(
         padding: EdgeInsetsDirectional.all(spacing.lg),
         children: <Widget>[
+          PhotoBannerStrip(
+            assetPath: 'assets/images/welcome_3.jpg',
+            title: l10n.aboutTitle,
+          ),
+          SizedBox(height: spacing.lg),
           AppCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

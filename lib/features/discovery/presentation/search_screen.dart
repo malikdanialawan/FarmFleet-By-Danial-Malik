@@ -161,7 +161,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       isScrollControlled: true,
       backgroundColor: colors.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(sizes.radius)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(sizes.sheetTopRadius),
+        ),
       ),
       builder: (sheetContext) {
         return StatefulBuilder(
@@ -170,7 +172,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               padding: EdgeInsetsDirectional.only(
                 start: spacing.lg,
                 end: spacing.lg,
-                top: spacing.lg,
+                top: spacing.md,
                 bottom:
                     MediaQuery.viewInsetsOf(sheetContext).bottom + spacing.lg,
               ),
@@ -179,6 +181,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
+                    Center(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: colors.border,
+                          borderRadius: sizes.pillBorderRadius,
+                        ),
+                        child: const SizedBox(width: 44, height: 4),
+                      ),
+                    ),
+                    SizedBox(height: spacing.md),
                     Row(
                       children: <Widget>[
                         Expanded(
@@ -278,9 +290,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       ),
                     ),
                     SizedBox(height: spacing.xl),
-                    AppButton.primary(
+                    AccentButton(
                       label: l10n.applyFiltersAction,
-                      isExpanded: true,
                       onPressed: () => Navigator.of(sheetContext).pop(true),
                     ),
                   ],
@@ -329,37 +340,44 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final displayItems = state.displayItems;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.navSearch),
-        actions: <Widget>[
-          if (state.hasActiveFilters)
-            Padding(
-              padding: EdgeInsetsDirectional.only(end: spacing.sm),
-              child: AppButton.text(
-                label: l10n.resetFiltersAction,
-                onPressed: () {
-                  _queryController.clear();
-                  ref.read(searchControllerProvider.notifier).resetAll();
-                },
-              ),
-            ),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                spacing.lg,
-                spacing.sm,
-                spacing.lg,
-                spacing.sm,
-              ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          HeroHeader(
+            compact: true,
+            height: 180,
+            title: l10n.navSearch,
+            backgroundAssetPath: 'assets/images/cat_tractor.jpg',
+            trailing: state.hasActiveFilters
+                ? TextButton(
+                    onPressed: () {
+                      _queryController.clear();
+                      ref.read(searchControllerProvider.notifier).resetAll();
+                    },
+                    style: TextButton.styleFrom(
+                      foregroundColor: colors.accent,
+                    ),
+                    child: Text(l10n.resetFiltersAction),
+                  )
+                : null,
+          ),
+          Expanded(
+            child: SafeArea(
+              top: false,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  const OfflineBanner(),
+                  Padding(
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      spacing.lg,
+                      spacing.sm,
+                      spacing.lg,
+                      spacing.sm,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        const OfflineBanner(),
                   // Search input + Filter & Sort buttons
                   AppTextField(
                     label: l10n.searchMachinesLabel,
@@ -432,18 +450,22 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   return ChoiceChip(
                     label: Text(
                       label,
-                      style: textStyles.labelLarge?.copyWith(
+                      style: textStyles.labelMedium?.copyWith(
                         color: isSelected
-                            ? colors.onPrimary
+                            ? colors.chipSelectedFg
                             : colors.textPrimary,
                       ),
                     ),
                     selected: isSelected,
-                    selectedColor: colors.primary,
+                    selectedColor: colors.chipSelectedBg,
                     backgroundColor: colors.surface,
-                    side: BorderSide(
-                      color: isSelected ? colors.primary : colors.border,
-                      width: sizes.borderWidth,
+                    shape: StadiumBorder(
+                      side: BorderSide(
+                        color: isSelected
+                            ? colors.chipSelectedBg
+                            : colors.border,
+                        width: sizes.borderWidth,
+                      ),
                     ),
                     showCheckmark: false,
                     onSelected: (_) {
@@ -541,6 +563,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
           ],
         ),
+      ),
+          ),
+        ],
       ),
     );
   }

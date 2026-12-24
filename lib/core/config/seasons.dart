@@ -37,6 +37,9 @@ class CropSeason {
       'cotton_picking' => l10n.seasonCottonPicking,
       'sugarcane_harvest' => l10n.seasonSugarcaneHarvest,
       'spraying' => l10n.seasonSpraying,
+      'land_leveling' => l10n.seasonLandLeveling,
+      'fodder_cutting' => l10n.seasonFodderCutting,
+      'soil_prep' || 'soil_prep_autumn' => l10n.seasonSoilPrep,
       _ => (customName != null && customName!.trim().isNotEmpty)
           ? customName!.trim()
           : id,
@@ -50,7 +53,7 @@ abstract final class DefaultSeasons {
       id: 'wheat_sowing',
       startMonth: 10,
       endMonth: 11,
-      categories: <String>['tractor', 'rotavator', 'trolley'],
+      categories: <String>['tractor', 'seed_drill', 'rotavator', 'trolley'],
     ),
     CropSeason(
       id: 'wheat_harvest',
@@ -74,25 +77,49 @@ abstract final class DefaultSeasons {
       id: 'cotton_sowing',
       startMonth: 4,
       endMonth: 5,
-      categories: <String>['tractor', 'rotavator'],
+      categories: <String>['tractor', 'seed_drill', 'rotavator'],
     ),
     CropSeason(
       id: 'cotton_picking',
       startMonth: 9,
       endMonth: 11,
-      categories: <String>['trolley'],
+      categories: <String>['trolley', 'trailer'],
     ),
     CropSeason(
       id: 'sugarcane_harvest',
       startMonth: 11,
       endMonth: 3,
-      categories: <String>['trolley', 'tractor'],
+      categories: <String>['trolley', 'trailer', 'tractor'],
     ),
     CropSeason(
       id: 'spraying',
       startMonth: 7,
       endMonth: 9,
       categories: <String>['sprayer', 'tractor'],
+    ),
+    CropSeason(
+      id: 'land_leveling',
+      startMonth: 2,
+      endMonth: 4,
+      categories: <String>['laser_leveler', 'tractor', 'cultivator'],
+    ),
+    CropSeason(
+      id: 'fodder_cutting',
+      startMonth: 5,
+      endMonth: 8,
+      categories: <String>['harvester', 'baler', 'tractor'],
+    ),
+    CropSeason(
+      id: 'soil_prep',
+      startMonth: 3,
+      endMonth: 4,
+      categories: <String>['plough', 'cultivator', 'rotavator', 'tractor'],
+    ),
+    CropSeason(
+      id: 'soil_prep_autumn',
+      startMonth: 9,
+      endMonth: 10,
+      categories: <String>['plough', 'cultivator', 'rotavator', 'tractor'],
     ),
   ];
 
@@ -106,7 +133,11 @@ abstract final class DefaultSeasons {
       'cotton_sowing' ||
       'cotton_picking' ||
       'sugarcane_harvest' ||
-      'spraying' => lower,
+      'spraying' ||
+      'land_leveling' ||
+      'fodder_cutting' ||
+      'soil_prep' ||
+      'soil_prep_autumn' => lower,
       'crop_spraying' => 'spraying',
       _ => lower,
     };

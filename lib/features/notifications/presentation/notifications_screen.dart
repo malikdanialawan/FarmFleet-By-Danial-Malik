@@ -206,24 +206,31 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final hasAnyUnread = combined.any((e) => !e.read);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.navNotifications),
-        actions: <Widget>[
-          if (uid != null && hasAnyUnread)
-            Padding(
-              padding: EdgeInsetsDirectional.only(end: spacing.sm),
-              child: AppButton.text(
-                label: l10n.markAllReadAction,
-                isLoading: _isMarkingAll,
-                onPressed: () => _markAllRead(uid, combined),
-              ),
-            ),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          HeroHeader(
+            compact: true,
+            height: 180,
+            title: l10n.navNotifications,
+            backgroundAssetPath: 'assets/images/cat_sprayer.jpg',
+            trailing: (uid != null && hasAnyUnread)
+                ? TextButton(
+                    onPressed:
+                        _isMarkingAll ? null : () => _markAllRead(uid, combined),
+                    style: TextButton.styleFrom(
+                      foregroundColor: colors.accent,
+                    ),
+                    child: Text(l10n.markAllReadAction),
+                  )
+                : null,
+          ),
+          Expanded(
+            child: SafeArea(
+              top: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
             Padding(
               padding: EdgeInsetsDirectional.fromSTEB(
                 spacing.lg,
@@ -258,7 +265,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     return EmptyState(
                       icon: Icons.notifications_none_rounded,
                       title: l10n.emptyNotificationsTitle,
-                      message: l10n.emptyNotificationsMessage,
+                      message: l10n.emptyNotificationsFriendly,
                     );
                   }
 
@@ -266,8 +273,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                       combined.length >= NotificationRepository.maxRealtimeLimit &&
                       _hasMoreOlder;
 
-                  return RefreshIndicator(
-                    color: colors.primary,
+                  return FurrowRefreshIndicator(
                     onRefresh: () async {
                       _olderItems.clear();
                       _initialCursorFetched = false;
@@ -296,12 +302,15 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
 
                         final item = combined[index];
                         final isUnread = !item.read;
-                        return AppCard(
+                        return AccentEdge(
+                          tone: isUnread
+                              ? AccentEdgeTone.featured
+                              : AccentEdgeTone.neutral,
                           backgroundColor: isUnread
                               ? colors.primaryContainer
                               : colors.surface,
                           borderColor: isUnread
-                              ? colors.primary
+                              ? colors.accentBorder
                               : colors.border,
                           onTap: uid == null
                               ? null
@@ -312,21 +321,19 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                               DecoratedBox(
                                 decoration: BoxDecoration(
                                   color: isUnread
-                                      ? colors.surface
-                                      : colors.surfaceSubtle,
+                                      ? colors.accentContainer
+                                      : colors.primaryContainer,
                                   shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: colors.border,
-                                    width: sizes.borderWidth,
-                                  ),
                                 ),
                                 child: SizedBox(
-                                  width: sizes.avatarSm,
-                                  height: sizes.avatarSm,
+                                  width: sizes.actionIconBox,
+                                  height: sizes.actionIconBox,
                                   child: Icon(
                                     _iconForType(item.type),
                                     size: sizes.iconMd,
-                                    color: colors.primary,
+                                    color: isUnread
+                                        ? colors.onAccentContainer
+                                        : colors.onPrimaryContainer,
                                   ),
                                 ),
                               ),
@@ -337,13 +344,26 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                                   children: <Widget>[
                                     Row(
                                       children: <Widget>[
+                                        if (isUnread) ...<Widget>[
+                                          DecoratedBox(
+                                            decoration: BoxDecoration(
+                                              color: colors.accent,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: const SizedBox(
+                                              width: 8,
+                                              height: 8,
+                                            ),
+                                          ),
+                                          SizedBox(width: spacing.xs),
+                                        ],
                                         Expanded(
                                           child: Text(
                                             item.title,
                                             style: textStyles.titleSmall
                                                 ?.copyWith(
                                                   fontWeight: isUnread
-                                                      ? FontWeight.w700
+                                                      ? FontWeight.w800
                                                       : FontWeight.w600,
                                                 ),
                                           ),
@@ -354,7 +374,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                                             AppFormatters.formatDate(
                                               item.createdAt!,
                                             ),
-                                            style: textStyles.bodySmall
+                                            style: textStyles.labelSmall
                                                 ?.copyWith(
                                                   color: colors.textMuted,
                                                 ),
@@ -381,6 +401,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             ),
           ],
         ),
+      ),
+          ),
+        ],
       ),
     );
   }

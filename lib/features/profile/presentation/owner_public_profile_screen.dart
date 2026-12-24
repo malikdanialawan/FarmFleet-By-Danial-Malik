@@ -289,6 +289,13 @@ class _OwnerPublicProfileScreenState
                                         ],
                                       ),
                                     ),
+                                    SizedBox(width: spacing.sm),
+                                    TrustRing(
+                                      ratingSum: owner.ratingSum,
+                                      ratingCount: owner.ratingCount,
+                                      newLabel: l10n.ratingNew,
+                                      size: 52,
+                                    ),
                                   ],
                                 ),
                                 if (badges.isNotEmpty) ...<Widget>[
@@ -296,9 +303,35 @@ class _OwnerPublicProfileScreenState
                                   Wrap(
                                     spacing: spacing.xs,
                                     runSpacing: spacing.xs,
-                                    children: badges
-                                        .map((b) => BadgePill(type: b))
-                                        .toList(growable: false),
+                                    children: badges.map((b) {
+                                      final (TrustBadgeKind kind, String label) =
+                                          switch (b) {
+                                        BadgePillType.verified => (
+                                            TrustBadgeKind.verified,
+                                            l10n.badgeVerified,
+                                          ),
+                                        BadgePillType.topLender => (
+                                            TrustBadgeKind.topLender,
+                                            l10n.badgeTopLender,
+                                          ),
+                                        BadgePillType.plus => (
+                                            TrustBadgeKind.plus,
+                                            l10n.badgePlus,
+                                          ),
+                                        BadgePillType.pro => (
+                                            TrustBadgeKind.pro,
+                                            l10n.badgePro,
+                                          ),
+                                        BadgePillType.featured => (
+                                            TrustBadgeKind.verified,
+                                            l10n.badgeFeatured,
+                                          ),
+                                      };
+                                      return TrustBadge(
+                                        kind: kind,
+                                        label: label,
+                                      );
+                                    }).toList(growable: false),
                                   ),
                                 ],
                               ],

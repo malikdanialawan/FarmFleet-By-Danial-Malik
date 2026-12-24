@@ -278,129 +278,111 @@ class _MyMachinesScreenState extends ConsumerState<MyMachinesScreen> {
         ? (slotsUsed / slotLimit).clamp(0.0, 1.0)
         : 0.0;
 
+    final activeCount = machinesState.items
+        .where((e) => e.status == EquipmentStatus.active)
+        .length;
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.navMyMachines),
-        actions: <Widget>[
-          Padding(
-            padding: EdgeInsetsDirectional.only(end: spacing.md),
-            child: AppButton.primary(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          HeroHeader(
+            compact: true,
+            height: 180,
+            title: l10n.navMyMachines,
+            backgroundAssetPath: 'assets/images/cat_harvester.jpg',
+            trailing: AccentButton(
               label: l10n.addMachine,
               icon: Icons.add_rounded,
+              isExpanded: false,
               onPressed: () => _openAddMachine(
                 effectivePlan: effectivePlan,
                 slotsUsed: slotsUsed,
               ),
             ),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            // Header strip: "2 of 3 machines used" + archived helper text
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.surface,
-                border: BorderDirectional(
-                  bottom: BorderSide(
-                    color: colors.border,
-                    width: sizes.borderWidth,
-                  ),
-                ),
-              ),
-              child: Padding(
-                padding: EdgeInsetsDirectional.symmetric(
-                  horizontal: spacing.lg,
-                  vertical: spacing.md,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Row(
                   children: <Widget>[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                            l10n.machinesSlotUsage(slotsUsed, slotLimit),
-                            style: textStyles.titleMedium,
-                          ),
-                        ),
-                        if (effectivePlan == UserPlan.pro)
-                          const BadgePill(type: BadgePillType.pro)
-                        else if (effectivePlan == UserPlan.plus)
-                          const BadgePill(type: BadgePillType.plus)
-                        else
-                          StatusPill(
-                            label: l10n.planFree,
-                            variant: StatusPillVariant.neutral,
-                          ),
-                      ],
-                    ),
-                    SizedBox(height: spacing.sm),
-                    ClipRRect(
-                      borderRadius: sizes.pillBorderRadius,
-                      child: LinearProgressIndicator(
-                        value: progressRatio,
-                        minHeight: spacing.xs + 2,
-                        backgroundColor: colors.borderSubtle,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          slotsUsed >= slotLimit
-                              ? colors.warning
-                              : colors.primary,
-                        ),
+                    Expanded(
+                      child: StatTile(
+                        onHero: true,
+                        value: '$slotsUsed / $slotLimit',
+                        label: l10n.machinesSlotUsage(slotsUsed, slotLimit),
+                        icon: Icons.agriculture_outlined,
                       ),
                     ),
-                    SizedBox(height: spacing.xs),
-                    Text(
-                      l10n.archivedSlotHelper,
-                      style: textStyles.bodySmall?.copyWith(
-                        color: colors.textMuted,
+                    SizedBox(width: spacing.sm),
+                    Expanded(
+                      child: StatTile(
+                        onHero: true,
+                        value: '$activeCount',
+                        label: l10n.statusActive,
+                        icon: Icons.check_circle_outline_rounded,
                       ),
                     ),
                   ],
                 ),
+                SizedBox(height: spacing.sm),
+                ClipRRect(
+                  borderRadius: sizes.pillBorderRadius,
+                  child: LinearProgressIndicator(
+                    value: progressRatio,
+                    minHeight: spacing.xs + 2,
+                    backgroundColor: colors.heroText.withValues(alpha: 0.2),
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      slotsUsed >= slotLimit ? colors.warning : colors.accent,
+                    ),
+                  ),
+                ),
+                SizedBox(height: spacing.xs),
+                Text(
+                  l10n.archivedSlotHelper,
+                  style: textStyles.bodySmall?.copyWith(
+                    color: colors.heroTextMuted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          if (isOffline)
+            Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                spacing.lg,
+                spacing.md,
+                spacing.lg,
+                spacing.zero,
+              ),
+              child: const OfflineBanner(),
+            ),
+
+          if (_bannerMessage != null)
+            Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                spacing.lg,
+                spacing.md,
+                spacing.lg,
+                spacing.zero,
+              ),
+              child: InlineAlertBanner(
+                message: _bannerMessage!,
+                tone: _bannerTone,
               ),
             ),
 
-            if (isOffline)
-              Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  spacing.lg,
-                  spacing.md,
-                  spacing.lg,
-                  spacing.zero,
-                ),
-                child: const OfflineBanner(),
-              ),
-
-            if (_bannerMessage != null)
-              Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  spacing.lg,
-                  spacing.md,
-                  spacing.lg,
-                  spacing.zero,
-                ),
-                child: InlineAlertBanner(
-                  message: _bannerMessage!,
-                  tone: _bannerTone,
-                ),
-              ),
-
-            Expanded(
-              child: _buildBody(
-                context: context,
-                l10n: l10n,
-                locale: locale,
-                effectivePlan: effectivePlan,
-                machinesState: machinesState,
-                slotsUsed: slotsUsed,
-              ),
+          Expanded(
+            child: _buildBody(
+              context: context,
+              l10n: l10n,
+              locale: locale,
+              effectivePlan: effectivePlan,
+              machinesState: machinesState,
+              slotsUsed: slotsUsed,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -431,9 +413,9 @@ class _MyMachinesScreenState extends ConsumerState<MyMachinesScreen> {
 
     if (machinesState.items.isEmpty) {
       return EmptyState(
-        icon: Icons.agriculture_outlined,
+        icon: Icons.agriculture_rounded,
         title: l10n.addFirstMachineTitle,
-        message: l10n.emptyMachinesMessage,
+        message: l10n.emptyMyMachinesFriendly,
         actionLabel: l10n.addMachine,
         onAction: () => _openAddMachine(
           effectivePlan: effectivePlan,
@@ -444,8 +426,7 @@ class _MyMachinesScreenState extends ConsumerState<MyMachinesScreen> {
 
     final canDuplicate = Equipment.canDuplicateForPlan(effectivePlan);
 
-    return RefreshIndicator(
-      color: context.colors.primary,
+    return FurrowRefreshIndicator(
       onRefresh: () => ref.read(ownerMachinesProvider.notifier).refresh(),
       child: ListView.separated(
         controller: _scrollController,
@@ -559,7 +540,16 @@ class _OwnerMachineCard extends StatelessWidget {
         equipment.status == EquipmentStatus.active ||
         equipment.status == EquipmentStatus.paused;
 
-    return AppCard(
+    final edgeTone = switch (equipment.status) {
+      EquipmentStatus.active =>
+        equipment.isFeatured ? AccentEdgeTone.featured : AccentEdgeTone.normal,
+      EquipmentStatus.pending => AccentEdgeTone.featured,
+      EquipmentStatus.paused => AccentEdgeTone.alert,
+      EquipmentStatus.draft || EquipmentStatus.archived => AccentEdgeTone.neutral,
+    };
+
+    return AccentEdge(
+      tone: edgeTone,
       padding: EdgeInsetsDirectional.all(spacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

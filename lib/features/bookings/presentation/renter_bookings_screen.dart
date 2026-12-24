@@ -24,11 +24,16 @@ class RenterBookingsScreen extends ConsumerWidget {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.myBookingsTitle),
-          bottom: PreferredSize(
-            preferredSize: Size.fromHeight(sizes.minTapTarget),
-            child: DecoratedBox(
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            HeroHeader(
+              compact: true,
+              height: 180,
+              title: l10n.myBookingsTitle,
+              backgroundAssetPath: 'assets/images/welcome_2.jpg',
+            ),
+            DecoratedBox(
               decoration: BoxDecoration(
                 color: colors.surface,
                 border: BorderDirectional(
@@ -49,12 +54,12 @@ class RenterBookingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-          ),
-        ),
-        body: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
+            Expanded(
+              child: SafeArea(
+                top: false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
               Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(
                   spacing.lg,
@@ -96,6 +101,9 @@ class RenterBookingsScreen extends ConsumerWidget {
               ),
             ],
           ),
+        ),
+            ),
+          ],
         ),
       ),
     );
@@ -197,14 +205,13 @@ class _RenterBookingsTabListState
     }
     if (_paged.items.isEmpty) {
       return EmptyState(
-        icon: Icons.calendar_today_outlined,
+        icon: Icons.calendar_today_rounded,
         title: l10n.emptyBookingsTitle,
-        message: l10n.emptyBookingsMessage,
+        message: l10n.emptyBookingsFriendly,
       );
     }
 
-    return RefreshIndicator(
-      color: colors.primary,
+    return FurrowRefreshIndicator(
       onRefresh: _loadFirst,
       child: ListView.separated(
         padding: EdgeInsetsDirectional.all(spacing.lg),

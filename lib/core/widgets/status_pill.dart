@@ -14,12 +14,14 @@ class StatusPill extends StatelessWidget {
     required this.label,
     this.variant = StatusPillVariant.neutral,
     this.icon,
+    this.showDot = true,
     super.key,
   });
 
   final String label;
   final StatusPillVariant variant;
   final IconData? icon;
+  final bool showDot;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +67,7 @@ class StatusPill extends StatelessWidget {
       child: Padding(
         padding: EdgeInsetsDirectional.symmetric(
           horizontal: spacing.md,
-          vertical: spacing.xs,
+          vertical: spacing.xs + 1,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -73,10 +75,22 @@ class StatusPill extends StatelessWidget {
             if (icon != null) ...<Widget>[
               Icon(icon, size: sizes.iconSm, color: fg),
               SizedBox(width: spacing.xs),
+            ] else if (showDot) ...<Widget>[
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: fg,
+                  shape: BoxShape.circle,
+                ),
+                child: const SizedBox(width: 7, height: 7),
+              ),
+              SizedBox(width: spacing.xs + 2),
             ],
             Text(
               label,
-              style: textStyles.labelMedium?.copyWith(color: fg),
+              style: textStyles.labelMedium?.copyWith(
+                color: fg,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ],
         ),

@@ -1,9 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:farmfleet/core/config/cities.dart';
 import 'package:farmfleet/core/config/seasons.dart';
 import 'package:farmfleet/core/data/data_providers.dart';
 import 'package:farmfleet/core/l10n/locale_provider.dart';
 import 'package:farmfleet/core/theme/app_tokens.dart';
+import 'package:farmfleet/core/utils/app_formatters.dart';
 import 'package:farmfleet/core/utils/paged.dart';
 import 'package:farmfleet/core/widgets/widgets.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
@@ -12,9 +12,10 @@ import 'package:farmfleet/features/discovery/presentation/discovery_providers.da
 import 'package:farmfleet/features/discovery/presentation/widgets/equipment_listing_card.dart';
 import 'package:farmfleet/features/listings/domain/equipment.dart';
 import 'package:farmfleet/features/listings/domain/equipment_category_helper.dart';
-import 'package:farmfleet/features/settings/domain/config_models.dart';
+import 'package:farmfleet/features/settings/presentation/settings_providers.dart';
 import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -32,6 +33,10 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final ScrollController _scrollController = ScrollController();
+  final PageController _seasonPageController = PageController(
+    viewportFraction: 0.86,
+  );
+  int _seasonPageIndex = 0;
 
   Paged<Equipment> _nearby = const Paged<Equipment>.empty();
   String? _loadedCity;
@@ -51,6 +56,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     _scrollController
       ..removeListener(_onScroll)
       ..dispose();
+    _seasonPageController.dispose();
     super.dispose();
   }
 
@@ -265,233 +271,452 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
     final recentlyViewed = ref.watch(recentlyViewedNotifierProvider);
 
+    final lowDataMode = ref.watch(lowDataModeProvider);
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final firstName = (appUser?.name.trim() ?? '').split(RegExp(r'\s+')).first;
+    final hour = DateTime.now().hour;
     final greeting = firstName.isNotEmpty
-        ? l10n.homeGreeting(firstName)
-        : l10n.homeGreetingDefault;
+        ? (hour < 12
+            ? l10n.greetingMorning(firstName)
+            : hour < 17
+                ? l10n.greetingAfternoon(firstName)
+                : l10n.greetingEvening(firstName))
+        : (hour < 12
+            ? l10n.greetingMorningDefault
+            : hour < 17
+                ? l10n.greetingAfternoonDefault
+                : l10n.greetingEveningDefault);
+
+    final allSeasons = DefaultSeasons.resolveAll(seasonsConfig);
+    final activeIds = activeSeasons.map((s) => s.id).toSet();
+    final primarySeason = activeSeasons.isNotEmpty ? activeSeasons.first : null;
+    final isSowingSeason = primarySeason != null &&
+        (primarySeason.id.contains('sowing') ||
+            primarySeason.id.contains('transplanting'));
+    final heroAsset = isSowingSeason
+        ? 'assets/images/hero_sowing.jpg'
+        : 'assets/images/hero_harvest.jpg';
+    final seasonWord = primarySeason != null
+        ? primarySeason.localizedTitle(l10n)
+        : l10n.homeHeroSeasonFallback;
+
+    final activeCatSet = activeSeasons.expand((s) => s.categories).toSet();
+    final inSeasonMachines = _nearby.items
+        .where((e) => activeCatSet.isEmpty || activeCatSet.contains(e.category))
+        .take(2)
+        .toList(growable: false);
 
     return Scaffold(
-      body: SafeArea(
-        child: RefreshIndicator(
-          color: colors.primary,
-          onRefresh: () async {
-            ref.invalidate(categoriesConfigFutureProvider);
-            ref.invalidate(seasonsConfigFutureProvider);
-            await _fetchNearby(rawCity);
-          },
-          child: CustomScrollView(
-            controller: _scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: <Widget>[
-              SliverPadding(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  spacing.lg,
-                  spacing.lg,
-                  spacing.lg,
-                  spacing.md,
+      body: FurrowRefreshIndicator(
+        onRefresh: () async {
+          ref.invalidate(categoriesConfigFutureProvider);
+          ref.invalidate(seasonsConfigFutureProvider);
+          await _fetchNearby(rawCity);
+        },
+        child: CustomScrollView(
+          controller: _scrollController,
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: <Widget>[
+            SliverAppBar(
+              pinned: true,
+              expandedHeight: 280,
+              toolbarHeight: 56,
+              backgroundColor: colors.heroGradientStart,
+              foregroundColor: colors.heroText,
+              systemOverlayStyle: SystemUiOverlayStyle.light,
+              title: Text(
+                greeting,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: textStyles.titleMedium?.copyWith(
+                  color: colors.heroText,
+                  fontWeight: FontWeight.w800,
                 ),
-                sliver: SliverList(
-                  delegate: SliverChildListDelegate(<Widget>[
-                    const OfflineBanner(),
-                    SizedBox(height: spacing.sm),
-                    // Greeting + City chip
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                            greeting,
-                            style: textStyles.headlineSmall,
+              ),
+              actions: <Widget>[
+                Padding(
+                  padding: EdgeInsetsDirectional.only(end: spacing.sm),
+                  child: Material(
+                    color: colors.heroText.withValues(alpha: 0.16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: sizes.pillBorderRadius,
+                      side: BorderSide(
+                        color: colors.heroText.withValues(alpha: 0.3),
+                        width: sizes.borderWidth,
+                      ),
+                    ),
+                    child: InkWell(
+                      borderRadius: sizes.pillBorderRadius,
+                      onTap: appUser == null
+                          ? null
+                          : () => _showCityPickerSheet(appUser.uid, rawCity),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: sizes.minTapTarget,
+                        ),
+                        child: Padding(
+                          padding: EdgeInsetsDirectional.symmetric(
+                            horizontal: spacing.md,
+                            vertical: spacing.xs,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Icon(
+                                Icons.location_on_rounded,
+                                size: sizes.iconMd,
+                                color: colors.accent,
+                              ),
+                              SizedBox(width: spacing.xs),
+                              Text(
+                                cityLabel,
+                                style: textStyles.titleSmall?.copyWith(
+                                  color: colors.heroText,
+                                ),
+                              ),
+                              SizedBox(width: spacing.xs),
+                              Icon(
+                                Icons.keyboard_arrow_down_rounded,
+                                size: sizes.iconMd,
+                                color: colors.heroTextMuted,
+                              ),
+                            ],
                           ),
                         ),
-                        SizedBox(width: spacing.sm),
-                        Material(
-                          color: colors.surface,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: sizes.pillBorderRadius,
-                            side: BorderSide(
-                              color: colors.border,
-                              width: sizes.borderWidth,
-                            ),
-                          ),
-                          child: InkWell(
-                            borderRadius: sizes.pillBorderRadius,
-                            onTap: appUser == null
-                                ? null
-                                : () => _showCityPickerSheet(
-                                    appUser.uid,
-                                    rawCity,
-                                  ),
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(
-                                minHeight: sizes.minTapTarget,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+              flexibleSpace: FlexibleSpaceBar(
+                collapseMode: disableAnimations
+                    ? CollapseMode.pin
+                    : CollapseMode.parallax,
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: <Widget>[
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: AlignmentDirectional.topStart,
+                          end: AlignmentDirectional.bottomEnd,
+                          colors: <Color>[
+                            colors.heroGradientStart,
+                            colors.heroGradientEnd,
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (!lowDataMode)
+                      RepaintBoundary(
+                        child: AssetPhoto(
+                          assetPath: heroAsset,
+                          cacheWidth: 1080,
+                        ),
+                      ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: AlignmentDirectional.topCenter,
+                          end: AlignmentDirectional.bottomCenter,
+                          colors: <Color>[
+                            colors.brandGreen.withValues(alpha: 0.56),
+                            colors.heroGradientEnd.withValues(alpha: 0.88),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SafeArea(
+                      bottom: false,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          spacing.lg,
+                          56 + spacing.sm,
+                          spacing.lg,
+                          spacing.xl + 20,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: <Widget>[
+                            DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: colors.accent,
+                                borderRadius: sizes.pillBorderRadius,
                               ),
                               child: Padding(
                                 padding: EdgeInsetsDirectional.symmetric(
                                   horizontal: spacing.md,
-                                  vertical: spacing.sm,
+                                  vertical: spacing.xs,
                                 ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: <Widget>[
-                                    Icon(
-                                      Icons.location_on_outlined,
-                                      size: sizes.iconMd,
-                                      color: colors.primary,
-                                    ),
-                                    SizedBox(width: spacing.xs),
-                                    Text(
-                                      cityLabel,
-                                      style: textStyles.titleSmall,
-                                    ),
-                                    SizedBox(width: spacing.xs),
-                                    Icon(
-                                      Icons.keyboard_arrow_down_rounded,
-                                      size: sizes.iconMd,
-                                      color: colors.textMuted,
-                                    ),
-                                  ],
+                                child: Text(
+                                  seasonWord,
+                                  style: textStyles.labelMedium?.copyWith(
+                                    color: colors.onAccent,
+                                    fontWeight: FontWeight.w800,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
+                            SizedBox(height: spacing.sm),
+                            HighlightedHeadline(
+                              text: l10n.homeHeroHeadline(seasonWord),
+                              style: textStyles.displayMedium?.copyWith(
+                                fontSize: 32,
+                                fontWeight: FontWeight.w800,
+                                color: colors.heroText,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    SizedBox(height: spacing.lg),
-
-                    // Search bar trigger
-                    AppCard(
-                      padding: EdgeInsetsDirectional.symmetric(
-                        horizontal: spacing.lg,
-                        vertical: spacing.md,
                       ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Transform.translate(
+                offset: const Offset(0, -12),
+                child: Padding(
+                  padding: EdgeInsetsDirectional.symmetric(
+                    horizontal: spacing.lg,
+                  ),
+                  child: Material(
+                    elevation: 8,
+                    color: colors.surface,
+                    borderRadius: BorderRadius.circular(14),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
                       onTap: widget.onJumpToSearch,
-                      child: Row(
-                        children: <Widget>[
-                          Icon(
-                            Icons.search_rounded,
-                            size: sizes.iconLg,
-                            color: colors.textMuted,
-                          ),
-                          SizedBox(width: spacing.md),
-                          Expanded(
-                            child: Text(
-                              l10n.homeSearchPlaceholder,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: textStyles.bodyMedium?.copyWith(
-                                color: colors.textMuted,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.symmetric(
+                          horizontal: spacing.lg,
+                          vertical: spacing.md,
+                        ),
+                        child: Row(
+                          children: <Widget>[
+                            Icon(
+                              Icons.search_rounded,
+                              size: sizes.iconLg,
+                              color: colors.primary,
+                            ),
+                            SizedBox(width: spacing.md),
+                            Expanded(
+                              child: Text(
+                                l10n.homeSearchPlaceholder,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textStyles.bodyMedium?.copyWith(
+                                  color: colors.textMuted,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: spacing.xl),
-
-                    // "In season now" carousel (hidden if none active)
-                    if (activeSeasons.isNotEmpty) ...<Widget>[
-                      SectionHeader(title: l10n.inSeasonNowTitle),
-                      SizedBox(height: spacing.md),
-                      SizedBox(
-                        height: 128,
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: activeSeasons.length,
-                          separatorBuilder: (_, _) =>
-                              SizedBox(width: spacing.md),
-                          itemBuilder: (context, index) {
-                            final season = activeSeasons[index];
-                            return _SeasonCarouselCard(
-                              season: season,
-                              categories: categories,
-                              onSelectCategory: (catId) =>
-                                  _openSearchWithCategory(catId),
-                            );
-                          },
+                          ],
                         ),
                       ),
-                      SizedBox(height: spacing.xl),
-                    ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SliverPadding(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                spacing.lg,
+                spacing.sm,
+                spacing.lg,
+                spacing.md,
+              ),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate(<Widget>[
+                  const OfflineBanner(),
 
-                    // Category grid
-                    SectionHeader(title: l10n.categoriesSectionTitle),
+                  // 2. Season carousel (redesigned 160dp SeasonCards + dots)
+                  if (allSeasons.isNotEmpty) ...<Widget>[
+                    SizedBox(
+                      height: 160,
+                      child: PageView.builder(
+                        controller: _seasonPageController,
+                        padEnds: false,
+                        itemCount: allSeasons.length,
+                        onPageChanged: (idx) {
+                          setState(() => _seasonPageIndex = idx);
+                        },
+                        itemBuilder: (context, index) {
+                          final season = allSeasons[index];
+                          const seasonPhotos = <String>[
+                            'assets/images/hero_harvest.jpg',
+                            'assets/images/hero_sowing.jpg',
+                            'assets/images/welcome_1.jpg',
+                            'assets/images/welcome_2.jpg',
+                            'assets/images/welcome_3.jpg',
+                          ];
+                          return Padding(
+                            padding: EdgeInsetsDirectional.only(end: 16),
+                            child: SeasonCard(
+                              title: season.localizedTitle(l10n),
+                              subtitle: l10n.seasonBannerLine(
+                                season.localizedTitle(l10n),
+                              ),
+                              icon: Icons.wb_sunny_outlined,
+                              backgroundAssetPath:
+                                  seasonPhotos[index % seasonPhotos.length],
+                              isActive: activeIds.contains(season.id),
+                              nowLabel: l10n.seasonNowDotLabel,
+                              onTap: () => _openSearchWithCategory(
+                                season.categories.isNotEmpty
+                                    ? season.categories.first
+                                    : null,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    SizedBox(height: spacing.sm),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List<Widget>.generate(allSeasons.length, (i) {
+                        final isCurrent = i == _seasonPageIndex;
+                        return Padding(
+                          padding: EdgeInsetsDirectional.symmetric(
+                            horizontal: 3,
+                          ),
+                          child: AnimatedContainer(
+                            duration: disableAnimations
+                                ? Duration.zero
+                                : const Duration(milliseconds: 200),
+                            width: isCurrent ? 14 : 6,
+                            height: isCurrent ? 2 : 6,
+                            decoration: BoxDecoration(
+                              color: isCurrent
+                                  ? colors.accent
+                                  : colors.textMuted.withValues(alpha: 0.4),
+                              borderRadius: sizes.pillBorderRadius,
+                            ),
+                          ),
+                        );
+                      }),
+                    ),
                     SizedBox(height: spacing.md),
-                    GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
+                    FurrowDivider(verticalPadding: spacing.sm),
+                    SizedBox(height: spacing.md),
+                  ],
+
+                  // 3. Browse by category (2-row horizontal scroll of icon tiles)
+                  SectionHeader(title: l10n.browseByCategoryTitle),
+                  SizedBox(height: spacing.md),
+                  SizedBox(
+                    height: 204,
+                    child: GridView.builder(
+                      scrollDirection: Axis.horizontal,
                       itemCount: categories.length,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
+                        crossAxisCount: 2,
                         crossAxisSpacing: spacing.sm,
                         mainAxisSpacing: spacing.sm,
-                        mainAxisExtent: 88,
+                        mainAxisExtent: 100,
                       ),
                       itemBuilder: (context, index) {
                         final cat = categories[index];
                         final label = locale.languageCode == 'ur'
                             ? cat.nameUr
                             : cat.nameEn;
-                        return AppCard(
-                          padding: EdgeInsetsDirectional.all(spacing.sm),
+                        return CategoryTile(
+                          label: label,
+                          icon: EquipmentCategoryHelper.iconForCategory(cat.id),
+                          tintIndex: index,
                           onTap: () => _openSearchWithCategory(cat.id),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              Icon(
-                                EquipmentCategoryHelper.iconForCategory(cat.id),
-                                size: sizes.iconLg,
-                                color: colors.primary,
-                              ),
-                              SizedBox(height: spacing.xs),
-                              Text(
-                                label,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: textStyles.labelLarge,
-                              ),
-                            ],
-                          ),
                         );
                       },
                     ),
-                    SizedBox(height: spacing.xl),
+                  ),
+                  SizedBox(height: spacing.md),
+                  FurrowDivider(verticalPadding: spacing.sm),
+                  SizedBox(height: spacing.md),
 
-                    // Recently viewed strip (local shared_preferences only, last 10)
-                    if (recentlyViewed.isNotEmpty) ...<Widget>[
-                      SectionHeader(title: l10n.recentlyViewedTitle),
-                      SizedBox(height: spacing.md),
-                      SizedBox(
-                        height: 196,
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: recentlyViewed.length,
-                          separatorBuilder: (_, _) =>
-                              SizedBox(width: spacing.md),
-                          itemBuilder: (context, index) {
-                            final item = recentlyViewed[index];
-                            return _RecentlyViewedCard(
-                              item: item,
-                              onTap: () => context.push('/equipment/${item.id}'),
-                            );
-                          },
-                        ),
-                      ),
-                      SizedBox(height: spacing.xl),
-                    ],
-
-                    // Nearby feed heading
-                    SectionHeader(
-                      title: l10n.nearbyMachinesTitle(cityLabel),
-                      actionLabel: l10n.seeAll,
-                      onAction: () =>
-                          _openSearchWithCategory(null, clearCity: false),
+                  // 4. In season now (2 FeaturedEquipmentCards or furrow empty tile)
+                  SectionHeader(
+                    title: l10n.inSeasonNowTitle,
+                    actionLabel: l10n.seeAll,
+                    onAction: () => _openSearchWithCategory(
+                      activeCatSet.isNotEmpty ? activeCatSet.first : null,
                     ),
-                    SizedBox(height: spacing.md),
-                  ]),
-                ),
+                  ),
+                  SizedBox(height: spacing.md),
+                  if (inSeasonMachines.length >= 2)
+                    SizedBox(
+                      height: 158,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: inSeasonMachines.length,
+                        separatorBuilder: (_, _) =>
+                            SizedBox(width: spacing.md),
+                        itemBuilder: (context, index) {
+                          final eq = inSeasonMachines[index];
+                          return FeaturedEquipmentCard(
+                            title: eq.title,
+                            priceText:
+                                '${AppFormatters.formatPkr(eq.ratePerDay)} ${l10n.perDay}',
+                            featuredLabel: l10n.badgeFeatured,
+                            imageUrl:
+                                eq.photos.isNotEmpty ? eq.photos.first : null,
+                            onTap: () => context.push('/equipment/${eq.id}'),
+                          );
+                        },
+                      ),
+                    )
+                  else
+                    AppCard(
+                      padding: EdgeInsetsDirectional.zero,
+                      child: Stack(
+                        children: <Widget>[
+                          const Positioned.fill(
+                            child: FurrowPattern(
+                              tone: FurrowTone.ochre,
+                              lineCount: 4,
+                              opacity: 0.14,
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsetsDirectional.all(spacing.lg),
+                            child: Row(
+                              children: <Widget>[
+                                Icon(
+                                  Icons.agriculture_rounded,
+                                  size: sizes.iconXl,
+                                  color: colors.primary,
+                                ),
+                                SizedBox(width: spacing.md),
+                                Expanded(
+                                  child: Text(
+                                    l10n.nearbyEmptyMessage,
+                                    style: textStyles.bodyMedium?.copyWith(
+                                      color: colors.textMuted,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  SizedBox(height: spacing.md),
+                  FurrowDivider(verticalPadding: spacing.sm),
+                  SizedBox(height: spacing.md),
+
+                  // 5. Near you heading
+                  SectionHeader(
+                    title: l10n.nearYouTitle,
+                    actionLabel: l10n.seeAll,
+                    onAction: () =>
+                        _openSearchWithCategory(null, clearCity: false),
+                  ),
+                  SizedBox(height: spacing.md),
+                ]),
               ),
+            ),
 
               // Nearby feed body states
               if (_isLoadingNearby)
@@ -546,7 +771,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     spacing.lg,
                     spacing.zero,
                     spacing.lg,
-                    spacing.xxl,
+                    spacing.lg,
                   ),
                   sliver: SliverList.separated(
                     itemCount:
@@ -569,188 +794,133 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     },
                   ),
                 ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
 
-class _SeasonCarouselCard extends ConsumerWidget {
-  const _SeasonCarouselCard({
-    required this.season,
-    required this.categories,
-    required this.onSelectCategory,
-  });
-
-  final CropSeason season;
-  final List<CategoryConfigItem> categories;
-  final ValueChanged<String> onSelectCategory;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
-    final spacing = context.spacing;
-    final sizes = context.sizes;
-    final textStyles = context.textStyles;
-    final l10n = AppLocalizations.of(context);
-    final locale = ref.watch(localeProvider);
-
-    return SizedBox(
-      width: 264,
-      child: AppCard(
-        backgroundColor: colors.accentContainer,
-        borderColor: colors.accentBorder,
-        onTap: () => onSelectCategory(season.categories.first),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Icon(
-                  Icons.wb_sunny_outlined,
-                  size: sizes.iconMd,
-                  color: colors.onAccentContainer,
+              // 6. Recently viewed + 7. Request a machine banner
+              SliverPadding(
+                padding: EdgeInsetsDirectional.fromSTEB(
+                  spacing.lg,
+                  spacing.md,
+                  spacing.lg,
+                  spacing.xxl,
                 ),
-                SizedBox(width: spacing.xs),
-                Expanded(
-                  child: Text(
-                    season.localizedTitle(l10n),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: textStyles.titleMedium?.copyWith(
-                      color: colors.onAccentContainer,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            Wrap(
-              spacing: spacing.xs,
-              runSpacing: spacing.xs,
-              children: season.categories
-                  .take(3)
-                  .map((catId) {
-                    final label = EquipmentCategoryHelper.localizedLabel(
-                      catId,
-                      locale: locale,
-                      l10n: l10n,
-                      categories: categories,
-                    );
-                    return DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: colors.surface,
-                        borderRadius: sizes.pillBorderRadius,
-                        border: Border.all(
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate(<Widget>[
+                    if (recentlyViewed.isNotEmpty) ...<Widget>[
+                      FurrowDivider(verticalPadding: spacing.sm),
+                      SizedBox(height: spacing.md),
+                      SectionHeader(title: l10n.recentlyViewedTitle),
+                      SizedBox(height: spacing.md),
+                      SizedBox(
+                        height: 108,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: recentlyViewed.length,
+                          separatorBuilder: (_, _) =>
+                              SizedBox(width: spacing.md),
+                          itemBuilder: (context, index) {
+                            final item = recentlyViewed[index];
+                            final itemCity =
+                                findSupportedCity(item.city)?.localizedName(
+                                      locale,
+                                    ) ??
+                                    item.city;
+                            return SizedBox(
+                              width: 288,
+                              child: MachineCard(
+                                compact: true,
+                                title: item.title,
+                                subtitle: itemCity,
+                                priceText:
+                                    '${AppFormatters.formatPkr(item.ratePerDay)} ${l10n.perDay}',
+                                imageUrl: item.coverPhoto.isNotEmpty
+                                    ? item.coverPhoto
+                                    : null,
+                                onTap: () =>
+                                    context.push('/equipment/${item.id}'),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      SizedBox(height: spacing.lg),
+                    ],
+                    FurrowDivider(verticalPadding: spacing.sm),
+                    SizedBox(height: spacing.md),
+                    Material(
+                      color: colors.accent,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: sizes.cardBorderRadius,
+                        side: BorderSide(
                           color: colors.accentBorder,
                           width: sizes.borderWidth,
                         ),
                       ),
-                      child: Padding(
-                        padding: EdgeInsetsDirectional.symmetric(
-                          horizontal: spacing.sm,
-                          vertical: spacing.xs,
-                        ),
-                        child: Text(
-                          label,
-                          style: textStyles.labelMedium,
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: widget.onJumpToSearch,
+                        child: Stack(
+                          children: <Widget>[
+                            const Positioned.fill(
+                              child: FurrowPattern(
+                                tone: FurrowTone.green,
+                                lineCount: 5,
+                                opacity: 0.12,
+                              ),
+                            ),
+                            Padding(
+                              padding: EdgeInsetsDirectional.all(spacing.lg),
+                              child: Row(
+                                children: <Widget>[
+                                  Icon(
+                                    Icons.campaign_rounded,
+                                    size: sizes.iconXl,
+                                    color: colors.onAccent,
+                                  ),
+                                  SizedBox(width: spacing.md),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        Text(
+                                          l10n.requestMachineBannerTitle,
+                                          style:
+                                              textStyles.titleMedium?.copyWith(
+                                            color: colors.onAccent,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                        SizedBox(height: spacing.xs / 2),
+                                        Text(
+                                          l10n.requestMachineBannerSubtitle,
+                                          style: textStyles.bodySmall?.copyWith(
+                                            color: colors.onAccent
+                                                .withValues(alpha: 0.85),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  SizedBox(width: spacing.sm),
+                                  Icon(
+                                    Icons.arrow_forward_rounded,
+                                    size: sizes.iconLg,
+                                    color: colors.onAccent,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    );
-                  })
-                  .toList(growable: false),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _RecentlyViewedCard extends ConsumerWidget {
-  const _RecentlyViewedCard({
-    required this.item,
-    required this.onTap,
-  });
-
-  final RecentlyViewedItem item;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
-    final spacing = context.spacing;
-    final sizes = context.sizes;
-    final textStyles = context.textStyles;
-    final l10n = AppLocalizations.of(context);
-    final locale = ref.watch(localeProvider);
-
-    final cityLabel =
-        findSupportedCity(item.city)?.localizedName(locale) ?? item.city;
-
-    return SizedBox(
-      width: 210,
-      child: AppCard(
-        padding: EdgeInsetsDirectional.zero,
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Expanded(
-              child: ColoredBox(
-                color: colors.surfaceSubtle,
-                child: item.coverPhoto.isNotEmpty
-                    ? CachedNetworkImage(
-                        imageUrl: item.coverPhoto,
-                        fit: BoxFit.cover,
-                        errorWidget: (_, _, _) => Icon(
-                          EquipmentCategoryHelper.iconForCategory(
-                            item.category,
-                          ),
-                          size: sizes.iconLg,
-                          color: colors.textMuted,
-                        ),
-                      )
-                    : Icon(
-                        EquipmentCategoryHelper.iconForCategory(item.category),
-                        size: sizes.iconLg,
-                        color: colors.textMuted,
-                      ),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsetsDirectional.all(spacing.md),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    item.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: textStyles.titleSmall,
-                  ),
-                  SizedBox(height: spacing.xs),
-                  Text(
-                    cityLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: textStyles.bodySmall?.copyWith(
-                      color: colors.textMuted,
                     ),
-                  ),
-                  SizedBox(height: spacing.xs),
-                  PriceText(
-                    amount: item.ratePerDay,
-                    unitLabel: l10n.perDay,
-                  ),
-                ],
+                  ]),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
     );
   }
 }

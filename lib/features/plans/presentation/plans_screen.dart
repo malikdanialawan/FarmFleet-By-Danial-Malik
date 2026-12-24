@@ -74,51 +74,111 @@ class PlansScreen extends ConsumerWidget {
 
     Widget card(UserPlan p, PlanDisplayTier t) {
       final current = p == plan;
+      final isPro = p == UserPlan.pro;
       return Padding(
         padding: EdgeInsetsDirectional.only(bottom: spacing.md),
         child: AppCard(
-          borderColor: current ? colors.primary : null,
+          padding: EdgeInsetsDirectional.zero,
+          borderColor: isPro
+              ? colors.accent
+              : (current ? colors.primary : null),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Text(
-                      name(p),
-                      style: context.textStyles.titleLarge,
-                    ),
+              if (isPro)
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colors.accent,
                   ),
-                  if (current) StatusPill(label: l10n.planCurrent),
-                ],
-              ),
-              Text(
-                p == UserPlan.free
-                    ? AppFormatters.formatPkr(0)
-                    : l10n.planPerMonth(AppFormatters.formatPkr(t.monthlyPrice)),
-                style: context.textStyles.titleMedium,
-              ),
-              SizedBox(height: spacing.sm),
-              _Bullet(l10n.planMachines(t.slotLimit)),
-              _Bullet(l10n.planPhotos(t.photoLimit)),
-              _Bullet(l10n.planCommission((t.commissionRate * 100).round())),
-              if (p == UserPlan.plus) _Bullet(l10n.planBasicAnalytics),
-              if (p == UserPlan.pro) ...<Widget>[
-                _Bullet(l10n.planFeaturedPlacement),
-                _Bullet(l10n.planFullAnalytics),
-              ],
-              if (p != UserPlan.free && !current) ...<Widget>[
-                SizedBox(height: spacing.md),
-                AppButton.primary(
-                  label: l10n.planChooseAction(name(p)),
-                  isExpanded: true,
-                  onPressed: () => context.push(
-                    planProofLocation(
-                      p == UserPlan.pro ? RequestedPlan.pro : RequestedPlan.plus,
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.symmetric(
+                      horizontal: spacing.lg,
+                      vertical: spacing.xs,
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          Icons.star_rounded,
+                          size: context.sizes.iconSm,
+                          color: colors.onAccent,
+                        ),
+                        SizedBox(width: spacing.xs),
+                        Text(
+                          l10n.badgeFeatured,
+                          style: context.textStyles.labelMedium?.copyWith(
+                            color: colors.onAccent,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ],
+              Padding(
+                padding: EdgeInsetsDirectional.all(spacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            name(p),
+                            style: context.textStyles.headlineSmall,
+                          ),
+                        ),
+                        if (current)
+                          StatusPill(
+                            label: l10n.planCurrent,
+                            variant: StatusPillVariant.success,
+                          ),
+                      ],
+                    ),
+                    SizedBox(height: spacing.xs),
+                    Text(
+                      p == UserPlan.free
+                          ? AppFormatters.formatPkr(0)
+                          : l10n.planPerMonth(
+                              AppFormatters.formatPkr(t.monthlyPrice),
+                            ),
+                      style: context.textStyles.titleLarge?.copyWith(
+                        color: isPro ? colors.primary : colors.textPrimary,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    SizedBox(height: spacing.md),
+                    _Bullet(l10n.planMachines(t.slotLimit)),
+                    _Bullet(l10n.planPhotos(t.photoLimit)),
+                    _Bullet(
+                      l10n.planCommission((t.commissionRate * 100).round()),
+                    ),
+                    if (p == UserPlan.plus) _Bullet(l10n.planBasicAnalytics),
+                    if (isPro) ...<Widget>[
+                      _Bullet(l10n.planFeaturedPlacement),
+                      _Bullet(l10n.planFullAnalytics),
+                    ],
+                    if (p != UserPlan.free && !current) ...<Widget>[
+                      SizedBox(height: spacing.md),
+                      if (isPro)
+                        AccentButton(
+                          label: l10n.planChooseAction(name(p)),
+                          trailingArrow: true,
+                          onPressed: () => context.push(
+                            planProofLocation(RequestedPlan.pro),
+                          ),
+                        )
+                      else
+                        AppButton.primary(
+                          label: l10n.planChooseAction(name(p)),
+                          isExpanded: true,
+                          onPressed: () => context.push(
+                            planProofLocation(RequestedPlan.plus),
+                          ),
+                        ),
+                    ],
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -140,9 +200,20 @@ class PlansScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.plansScreenTitle)),
-      body: SafeArea(
-        child: cfgAsync.isLoading && !cfgAsync.hasValue
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          HeroHeader(
+            compact: true,
+            height: 180,
+            title: l10n.plansScreenTitle,
+            backgroundAssetPath: 'assets/images/welcome_3.jpg',
+            leading: BackButton(color: colors.heroText),
+          ),
+          Expanded(
+            child: SafeArea(
+              top: false,
+              child: cfgAsync.isLoading && !cfgAsync.hasValue
             ? Padding(
                 padding: EdgeInsetsDirectional.all(spacing.lg),
                 child: const SkeletonLoader(itemCount: 3),
@@ -211,6 +282,9 @@ class PlansScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+      ),
+          ),
+        ],
       ),
     );
   }
