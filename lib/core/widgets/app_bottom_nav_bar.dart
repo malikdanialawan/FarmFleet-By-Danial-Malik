@@ -1,6 +1,9 @@
+import 'dart:ui';
+
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:farmfleet/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 @immutable
 class AppBottomNavItem {
@@ -39,113 +42,134 @@ class AppBottomNavBar extends StatelessWidget {
     final textStyles = context.textStyles;
     final l10n = AppLocalizations.of(context);
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        border: BorderDirectional(
-          top: BorderSide(
-            color: colors.border,
-            width: sizes.borderWidth,
-          ),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Material(
-          color: colors.transparent,
-          child: Row(
-            children: List<Widget>.generate(items.length, (index) {
-              final item = items[index];
-              final isSelected = index == currentIndex;
-              final foreground =
-                  isSelected ? colors.primary : colors.textMuted;
-              final hasCountBadge = item.badgeCount > 0;
-              final badgeLabel =
-                  item.badgeCount > 99 ? '99+' : '${item.badgeCount}';
-              final semanticLabel = hasCountBadge
-                  ? '${item.label}, ${l10n.unreadNotificationsCount(item.badgeCount)}'
-                  : item.label;
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
 
-              return Expanded(
-                child: Semantics(
-                  button: true,
-                  selected: isSelected,
-                  label: semanticLabel,
-                  child: InkWell(
-                    onTap: () => onTap(index),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minWidth: sizes.minTapTarget,
-                        minHeight: sizes.bottomNavHeight,
-                      ),
-                      child: Padding(
-                        padding: EdgeInsetsDirectional.symmetric(
-                          horizontal: spacing.xs,
-                          vertical: spacing.sm,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: isSelected
-                                    ? colors.navSelectedPill
-                                    : colors.transparent,
-                                borderRadius: sizes.pillBorderRadius,
-                              ),
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.symmetric(
-                                  horizontal: spacing.lg,
-                                  vertical: spacing.xs,
-                                ),
-                                child: Stack(
-                                  clipBehavior: Clip.none,
-                                  children: <Widget>[
-                                    Icon(
-                                      isSelected
-                                          ? (item.selectedIcon ?? item.icon)
-                                          : item.icon,
-                                      size: sizes.iconLg,
-                                      color: foreground,
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.surface.withValues(alpha: 0.86),
+            border: BorderDirectional(
+              top: BorderSide(
+                color: colors.border.withValues(alpha: 0.7),
+                width: sizes.borderWidth,
+              ),
+            ),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Material(
+              color: colors.transparent,
+              child: Row(
+                children: List<Widget>.generate(items.length, (index) {
+                  final item = items[index];
+                  final isSelected = index == currentIndex;
+                  final foreground =
+                      isSelected ? colors.primary : colors.textMuted;
+                  final hasCountBadge = item.badgeCount > 0;
+                  final badgeLabel =
+                      item.badgeCount > 99 ? '99+' : '${item.badgeCount}';
+                  final semanticLabel = hasCountBadge
+                      ? '${item.label}, ${l10n.unreadNotificationsCount(item.badgeCount)}'
+                      : item.label;
+
+                  return Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: isSelected,
+                      label: semanticLabel,
+                      child: InkWell(
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          onTap(index);
+                        },
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minWidth: sizes.minTapTarget,
+                            minHeight: sizes.bottomNavHeight,
+                          ),
+                          child: Padding(
+                            padding: EdgeInsetsDirectional.symmetric(
+                              horizontal: spacing.xs,
+                              vertical: spacing.sm,
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                AnimatedContainer(
+                                  duration: disableAnimations
+                                      ? Duration.zero
+                                      : const Duration(milliseconds: 200),
+                                  curve: Curves.easeOutCubic,
+                                  decoration: BoxDecoration(
+                                    color: isSelected
+                                        ? colors.navSelectedPill
+                                        : colors.transparent,
+                                    borderRadius: sizes.pillBorderRadius,
+                                  ),
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.symmetric(
+                                      horizontal: spacing.lg,
+                                      vertical: spacing.xs,
                                     ),
-                                    if (hasCountBadge)
-                                      PositionedDirectional(
-                                        top: -spacing.xs,
-                                        end: -spacing.md,
-                                        child: _NavBadge(label: badgeLabel),
-                                      )
-                                    else if (item.showDotBadge)
-                                      PositionedDirectional(
-                                        top: -spacing.xs / 2,
-                                        end: -spacing.xs,
-                                        child: const _NavDotBadge(),
+                                    child: AnimatedScale(
+                                      scale: isSelected ? 1.06 : 1.0,
+                                      duration: disableAnimations
+                                          ? Duration.zero
+                                          : const Duration(milliseconds: 180),
+                                      curve: Curves.easeOutBack,
+                                      child: Stack(
+                                        clipBehavior: Clip.none,
+                                        children: <Widget>[
+                                          Icon(
+                                            isSelected
+                                                ? (item.selectedIcon ?? item.icon)
+                                                : item.icon,
+                                            size: sizes.iconLg,
+                                            color: foreground,
+                                          ),
+                                          if (hasCountBadge)
+                                            PositionedDirectional(
+                                              top: -spacing.xs,
+                                              end: -spacing.md,
+                                              child: _NavBadge(label: badgeLabel),
+                                            )
+                                          else if (item.showDotBadge)
+                                            PositionedDirectional(
+                                              top: -spacing.xs / 2,
+                                              end: -spacing.xs,
+                                              child: const _NavDotBadge(),
+                                            ),
+                                        ],
                                       ),
-                                  ],
+                                    ),
+                                  ),
                                 ),
-                              ),
+                                SizedBox(height: spacing.xs),
+                                Text(
+                                  item.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                  style: textStyles.labelMedium?.copyWith(
+                                    color: foreground,
+                                    fontWeight: isSelected
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                  ),
+                                ),
+                              ],
                             ),
-                            SizedBox(height: spacing.xs),
-                            Text(
-                              item.label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textAlign: TextAlign.center,
-                              style: textStyles.labelMedium?.copyWith(
-                                color: foreground,
-                                fontWeight: isSelected
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-              );
-            }),
+                  );
+                }),
+              ),
+            ),
           ),
         ),
       ),

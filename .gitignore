@@ -23,6 +23,17 @@ migrate_working_dir/
 # is commented out by default.
 #.vscode/
 
+# Local secrets & signing files (never commit)
+farmfleet-secrets.json
+secrets.json
+.env
+.env.*
+key.properties
+*.jks
+serviceAccountKey.json
+local_secrets.dart
+
+
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
@@ -50,3 +61,19 @@ firestore-debug.log
 ui-debug.log
 
 .vscode/
+
+# Local secrets & signing files (never commit)
+farmfleet-secrets.json
+secrets.json
+.env
+.env.*
+key.properties
+*.jks
+serviceAccountKey.json
+local_secrets.dart
+
+
+farmfleet-secrets.json
+
+scripts/serviceAccountKey.json
+scripts/node_modules/

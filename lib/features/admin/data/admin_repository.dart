@@ -18,6 +18,9 @@ class AdminOverviewStats {
     required this.bookingsThisMonthCount,
     required this.bookingsThisMonthHasMore,
     required this.gmvThisMonth,
+    required this.commissionEarnedThisMonth,
+    required this.pendingPaymentRequestsCount,
+    required this.pendingPaymentRequestsHasMore,
   });
 
   final int usersCount;
@@ -27,6 +30,9 @@ class AdminOverviewStats {
   final int bookingsThisMonthCount;
   final bool bookingsThisMonthHasMore;
   final int gmvThisMonth;
+  final int commissionEarnedThisMonth;
+  final int pendingPaymentRequestsCount;
+  final bool pendingPaymentRequestsHasMore;
 }
 
 @immutable
@@ -116,6 +122,38 @@ class AdminRepository {
       bookingsHasMore = true;
     }
 
+    final pendingPaymentsResult = await _countPaginated(
+      _paymentRequestsRef
+          .where('status', isEqualTo: PaymentRequestStatus.pending.name)
+          .orderBy('createdAt', descending: true),
+    );
+
+    var commissionEarned = 0;
+    DocumentSnapshot<Map<String, dynamic>>? lastCommDoc;
+    final commQuery = _bookingsRef
+        .where('commissionPaid', isEqualTo: true)
+        .where(
+          'commissionPaidAt',
+          isGreaterThanOrEqualTo: Timestamp.fromDate(monthStart),
+        )
+        .orderBy('commissionPaidAt', descending: true);
+
+    for (var page = 0; page < maxOverviewPages; page++) {
+      var q = commQuery.limit(Paged.defaultLimit);
+      if (lastCommDoc != null) {
+        q = q.startAfterDocument(lastCommDoc);
+      }
+      final snap = await q.get();
+      for (final doc in snap.docs) {
+        commissionEarned +=
+            (doc.data()['commissionAmount'] as num?)?.toInt() ?? 0;
+      }
+      if (snap.docs.length < Paged.defaultLimit) {
+        break;
+      }
+      lastCommDoc = snap.docs.last;
+    }
+
     return AdminOverviewStats(
       usersCount: usersResult.count,
       usersHasMore: usersResult.hasMore,
@@ -124,6 +162,9 @@ class AdminRepository {
       bookingsThisMonthCount: bookingsCount,
       bookingsThisMonthHasMore: bookingsHasMore,
       gmvThisMonth: gmv,
+      commissionEarnedThisMonth: commissionEarned,
+      pendingPaymentRequestsCount: pendingPaymentsResult.count,
+      pendingPaymentRequestsHasMore: pendingPaymentsResult.hasMore,
     );
   }
 

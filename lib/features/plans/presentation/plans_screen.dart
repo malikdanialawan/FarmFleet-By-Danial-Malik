@@ -38,6 +38,14 @@ final _ownerMachinesProvider = FutureProvider.autoDispose
       return page.items;
     });
 
+final _myPlanRequestsProvider = FutureProvider.autoDispose
+    .family<List<PaymentRequest>, String>((ref, uid) async {
+      final page = await ref
+          .read(planRequestRepositoryProvider)
+          .listForUser(userId: uid);
+      return page.items;
+    });
+
 String planProofLocation(RequestedPlan plan, {String? equipmentId}) =>
     '/plans/proof?plan=${plan.name}'
     '${equipmentId == null ? '' : '&equipmentId=$equipmentId'}';
@@ -163,17 +171,27 @@ class PlansScreen extends ConsumerWidget {
                         AccentButton(
                           label: l10n.planChooseAction(name(p)),
                           trailingArrow: true,
-                          onPressed: () => context.push(
-                            planProofLocation(RequestedPlan.pro),
-                          ),
+                          onPressed: () async {
+                            await context.push(
+                              planProofLocation(RequestedPlan.pro),
+                            );
+                            if (user != null) {
+                              ref.invalidate(_myPlanRequestsProvider(user.uid));
+                            }
+                          },
                         )
                       else
                         AppButton.primary(
                           label: l10n.planChooseAction(name(p)),
                           isExpanded: true,
-                          onPressed: () => context.push(
-                            planProofLocation(RequestedPlan.plus),
-                          ),
+                          onPressed: () async {
+                            await context.push(
+                              planProofLocation(RequestedPlan.plus),
+                            );
+                            if (user != null) {
+                              ref.invalidate(_myPlanRequestsProvider(user.uid));
+                            }
+                          },
                         ),
                     ],
                   ],
@@ -273,7 +291,11 @@ class PlansScreen extends ConsumerWidget {
                     Text(l10n.planFeaturedProOnly)
                   else if (user != null)
                     _FeaturedPicker(uid: user.uid),
-                  SizedBox(height: spacing.xl),
+                  if (user != null) ...<Widget>[
+                    SizedBox(height: spacing.xl),
+                    _MyRequestsSection(uid: user.uid),
+                  ],
+                  SizedBox(height: spacing.md),
                   AppButton.secondary(
                     label: l10n.planMyRequestsAction,
                     icon: Icons.receipt_long_outlined,
@@ -373,6 +395,7 @@ class _PlanProofScreenState extends ConsumerState<PlanProofScreen> {
   bool _hasPending = false;
   bool _txError = false;
   bool _amountError = false;
+  bool _amountMismatch = false;
   bool _amountSeeded = false;
 
   @override
@@ -413,13 +436,16 @@ class _PlanProofScreenState extends ConsumerState<PlanProofScreen> {
 
   Future<void> _submit() async {
     final uid = ref.read(authStateProvider).value?.uid;
+    final cfg = ref.read(plansConfigProvider).value ?? const PlansConfig();
+    final expectedPrice = _price(cfg);
     final tx = _txCtrl.text.trim();
     final amount = int.tryParse(_amountCtrl.text.trim());
     setState(() {
       _txError = tx.length < 4 || tx.length > 40;
       _amountError = amount == null || amount <= 0;
+      _amountMismatch = !_amountError && amount != expectedPrice;
     });
-    if (uid == null || _txError || _amountError) return;
+    if (uid == null || _txError || _amountError || _amountMismatch) return;
     setState(() {
       _busy = true;
       _failed = false;
@@ -473,6 +499,7 @@ class _PlanProofScreenState extends ConsumerState<PlanProofScreen> {
       PaymentMethod.easypaisa: l10n.paymentEasypaisa,
       PaymentMethod.bank: l10n.paymentBank,
     };
+    final selectedInfo = PaymentAccountsList.resolveMethod(pay, _method, l10n);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.planProofTitle)),
       body: SafeArea(
@@ -484,8 +511,6 @@ class _PlanProofScreenState extends ConsumerState<PlanProofScreen> {
               const OfflineBanner(),
               Text(l10n.planProofIntro(AppFormatters.formatPkr(price))),
               SizedBox(height: spacing.md),
-              PaymentAccountsList(config: pay),
-              SizedBox(height: spacing.lg),
               if (_hasPending) ...<Widget>[
                 InlineAlertBanner(message: l10n.planPendingExists),
                 SizedBox(height: spacing.md),
@@ -505,6 +530,19 @@ class _PlanProofScreenState extends ConsumerState<PlanProofScreen> {
                 ],
               ),
               SizedBox(height: spacing.md),
+              PaymentAccountTile(
+                title: selectedInfo.title,
+                number: selectedInfo.number,
+                holder: selectedInfo.holder,
+              ),
+              SizedBox(height: spacing.sm),
+              Text(
+                l10n.planRefFormatHint(widget.plan.name.toUpperCase()),
+                style: context.textStyles.bodySmall?.copyWith(
+                  color: context.colors.textMuted,
+                ),
+              ),
+              SizedBox(height: spacing.md),
               AppTextField(
                 label: l10n.planTxnLabel,
                 controller: _txCtrl,
@@ -519,7 +557,13 @@ class _PlanProofScreenState extends ConsumerState<PlanProofScreen> {
                 inputFormatters: <TextInputFormatter>[
                   FilteringTextInputFormatter.digitsOnly,
                 ],
-                errorText: _amountError ? l10n.planAmountError : null,
+                errorText: _amountError
+                    ? l10n.planAmountError
+                    : (_amountMismatch
+                          ? l10n.planAmountMismatchError(
+                              AppFormatters.formatPkr(price),
+                            )
+                          : null),
               ),
               SizedBox(height: spacing.md),
               AppButton.secondary(
@@ -667,6 +711,112 @@ class _PlanRequestsScreenState extends ConsumerState<PlanRequestsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.planRequestsTitle)),
       body: SafeArea(child: body),
+    );
+  }
+}
+
+class _MyRequestsSection extends ConsumerWidget {
+  const _MyRequestsSection({required this.uid});
+
+  final String uid;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final spacing = context.spacing;
+    final async = ref.watch(_myPlanRequestsProvider(uid));
+
+    String planName(PaymentRequest r) => switch (r.requestedPlan) {
+      RequestedPlan.plus => l10n.badgePlus,
+      RequestedPlan.pro => l10n.badgePro,
+      RequestedPlan.featured => l10n.planFeaturedHeading,
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        SectionHeader(title: l10n.planRequestsTitle),
+        SizedBox(height: spacing.sm),
+        async.when(
+          loading: () => const SkeletonLoader(itemCount: 1),
+          error: (_, _) => ErrorState(
+            message: l10n.actionFailedError,
+            onRetry: () => ref.invalidate(_myPlanRequestsProvider(uid)),
+          ),
+          data: (items) {
+            if (items.isEmpty) {
+              return Text(
+                l10n.planRequestsEmpty,
+                style: context.textStyles.bodyMedium?.copyWith(
+                  color: context.colors.textMuted,
+                ),
+              );
+            }
+            final preview = items.take(5).toList(growable: false);
+            return Column(
+              children: <Widget>[
+                for (final r in preview)
+                  Padding(
+                    padding: EdgeInsetsDirectional.only(bottom: spacing.sm),
+                    child: AppCard(
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Text(
+                                  planName(r),
+                                  style: context.textStyles.titleSmall,
+                                ),
+                                Text(AppFormatters.formatPkr(r.amount)),
+                                if (r.createdAt != null)
+                                  Text(
+                                    AppFormatters.formatDate(r.createdAt!),
+                                    style: context.textStyles.bodySmall
+                                        ?.copyWith(
+                                          color: context.colors.textMuted,
+                                        ),
+                                  ),
+                                if (r.status == PaymentRequestStatus.rejected &&
+                                    r.adminNote.isNotEmpty)
+                                  Text(
+                                    r.adminNote,
+                                    style: context.textStyles.bodySmall
+                                        ?.copyWith(
+                                          color: context.colors.warning,
+                                        ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          StatusPill(
+                            label: switch (r.status) {
+                              PaymentRequestStatus.pending =>
+                                l10n.reqStatusPending,
+                              PaymentRequestStatus.approved =>
+                                l10n.reqStatusApproved,
+                              PaymentRequestStatus.rejected =>
+                                l10n.reqStatusRejected,
+                            },
+                            variant: switch (r.status) {
+                              PaymentRequestStatus.pending =>
+                                StatusPillVariant.ochre,
+                              PaymentRequestStatus.approved =>
+                                StatusPillVariant.success,
+                              PaymentRequestStatus.rejected =>
+                                StatusPillVariant.warning,
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }

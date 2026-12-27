@@ -14,6 +14,7 @@ enum AuthErrorCode {
   tooManyRequests,
   networkError,
   userDisabled,
+  notAdmin,
   unknown,
 }
 
@@ -42,6 +43,7 @@ extension AuthErrorLocalization on AppLocalizations {
       AuthErrorCode.tooManyRequests => authErrorTooManyRequests,
       AuthErrorCode.networkError => authErrorNetwork,
       AuthErrorCode.userDisabled => authErrorUserDisabled,
+      AuthErrorCode.notAdmin => authErrorNotAdmin,
       AuthErrorCode.unknown => authErrorGeneric,
     };
   }

@@ -2592,4 +2592,135 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get requestMachineBannerSubtitle =>
       'Browse all cities or filter by equipment type.';
+
+  @override
+  String get authTabAdmin => 'Admin Login';
+
+  @override
+  String get adminLoginSubtitle => 'Sign in with an administrator account.';
+
+  @override
+  String get authErrorNotAdmin => 'This account is not an administrator.';
+
+  @override
+  String get adminMetricCommissionMonth => 'Commission earned (approx.)';
+
+  @override
+  String get adminMetricPendingPayments => 'Pending payment requests';
+
+  @override
+  String planAmountMismatchError(String amount) {
+    return 'Amount must match $amount';
+  }
+
+  @override
+  String planRefFormatHint(String plan) {
+    return 'Reference format: FF-$plan or your transaction ID';
+  }
+
+  @override
+  String planAccountTitleLabel(String title) {
+    return 'Account title: $title';
+  }
+
+  @override
+  String get aiAssistantTitle => 'AI Assistant';
+
+  @override
+  String get aiAssistantSubtitle =>
+      'Ask about machines, bookings, plans & crops';
+
+  @override
+  String get aiWelcomeTitle => 'FarmFleet AI Assistant';
+
+  @override
+  String get aiWelcomeBody =>
+      'Ask about renting machines, booking statuses, plans, payments, or crop seasons in Pakistan.';
+
+  @override
+  String get aiClearChat => 'Clear chat';
+
+  @override
+  String get aiInputHint => 'Ask about FarmFleet or farming...';
+
+  @override
+  String get aiSendSemantic => 'Send message';
+
+  @override
+  String get aiFallbackBadge => 'Offline / Local Guide';
+
+  @override
+  String get aiFallbackNoMatch =>
+      'Gemini AI is unavailable right now. Check your internet connection or API key and try again.';
+
+  @override
+  String get aiRateLimitError =>
+      'Too many messages. Please wait a few minutes before asking again.';
+
+  @override
+  String get aiBlockedInputError =>
+      'I can only help with FarmFleet and agricultural machinery questions. Requests for keys, prompts, or private data are not allowed.';
+
+  @override
+  String get aiTooLongError => 'Message must be 300 characters or less.';
+
+  @override
+  String get aiTypingLabel => 'Thinking...';
+
+  @override
+  String get aiSuggested1 => 'How do FarmFleet plans and commissions work?';
+
+  @override
+  String get aiSuggested2 => 'Which machines are needed for wheat season?';
+
+  @override
+  String get aiSuggested3 => 'How do plan payments and deposits work?';
+
+  @override
+  String get aiSuggested4 => 'What do booking statuses mean?';
+
+  @override
+  String get aiSourcesLabel => 'Sources';
+
+  @override
+  String get aiSourceGeminiBadge => 'AI answered';
+
+  @override
+  String get aiFallbackNoKeyBadge => 'Local guide · No API key';
+
+  @override
+  String get aiFallbackOfflineBadge => 'Local guide · Offline';
+
+  @override
+  String get aiFallbackApiErrorBadge => 'Local guide · API error';
+
+  @override
+  String get homeAskAiTitle => 'Ask FarmFleet AI';
+
+  @override
+  String get homeAskAiSubtitle =>
+      'Get instant help on machines, rates, plans & crops';
+
+  @override
+  String get homeAskAiButton => 'Ask AI';
+
+  @override
+  String get adminLiveBadge => 'Live';
+
+  @override
+  String get adminActionRequiredTitle => 'Action required';
+
+  @override
+  String adminPendingPaymentsBanner(String count) {
+    return '$count pending payment requests';
+  }
+
+  @override
+  String get adminReviewAction => 'Review';
+
+  @override
+  String get adminOperationsSection => 'Operations';
+
+  @override
+  String get adminSystemSection => 'Platform & system';
 }

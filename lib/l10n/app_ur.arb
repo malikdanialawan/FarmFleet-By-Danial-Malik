@@ -768,5 +768,51 @@
   "nearYouTitle": "آپ کے قریب",
   "seasonNowDotLabel": "ابھی",
   "requestMachineBannerTitle": "کوئی خاص مشین چاہیے؟",
-  "requestMachineBannerSubtitle": "تمام شہروں میں دیکھیں یا مشین کی قسم کے مطابق تلاش کریں۔"
+  "requestMachineBannerSubtitle": "تمام شہروں میں دیکھیں یا مشین کی قسم کے مطابق تلاش کریں۔",
+  "authTabAdmin": "ایڈمن لاگ ان",
+  "adminLoginSubtitle": "ایڈمنسٹریٹر اکاؤنٹ سے لاگ ان کریں۔",
+  "authErrorNotAdmin": "یہ اکاؤنٹ ایڈمنسٹریٹر نہیں ہے۔",
+  "adminMetricCommissionMonth": "کمیشن آمدنی (تقریباً)",
+  "adminMetricPendingPayments": "زیر التواء ادائیگی درخواستیں",
+  "planAmountMismatchError": "رقم {amount} کے برابر ہونی چاہیے",
+  "planRefFormatHint": "حوالہ فارمیٹ: FF-{plan} یا آپ کی ٹرانزیکشن آئی ڈی",
+  "planAccountTitleLabel": "اکاؤنٹ کا نام: {title}",
+  "aiAssistantTitle": "اے آئی اسسٹنٹ",
+  "aiAssistantSubtitle": "مشینوں، بکنگز، پلانز اور فصلوں کے بارے میں پوچھیں",
+  "aiWelcomeTitle": "فارم فلیٹ اے آئی اسسٹنٹ",
+  "aiWelcomeBody": "مشین کرایہ پر لینے، بکنگ اسٹیٹس، پلانز، ادائیگی یا پاکستان کے فصلوں کے سیزن کے بارے میں پوچھیں۔",
+  "aiClearChat": "چیٹ صاف کریں",
+  "aiInputHint": "فارم فلیٹ یا کھیتی باڑی کے بارے میں پوچھیں...",
+  "aiSendSemantic": "پیغام بھیجیں",
+  "aiFallbackBadge": "آف لائن / مقامی رہنمائی",
+  "aiFallbackNoMatch": "جیمنائی اے آئی اس وقت دستیاب نہیں ہے۔ اپنا انٹرنیٹ کنکشن یا اے پی آئی کلید چیک کر کے دوبارہ کوشش کریں۔",
+  "aiRateLimitError": "بہت زیادہ پیغامات بھیجے گئے ہیں۔ دوبارہ پوچھنے سے پہلے چند منٹ انتظار کریں۔",
+  "aiBlockedInputError": "میں صرف فارم فلیٹ اور زرعی مشینری سے متعلق سوالات میں مدد کر سکتا ہوں۔ خفیہ معلومات یا نجی ڈیٹا کی درخواست کی اجازت نہیں ہے۔",
+  "aiTooLongError": "پیغام 300 حروف یا اس سے کم ہونا چاہیے۔",
+  "aiTypingLabel": "جواب تیار ہو رہا ہے...",
+  "aiSuggested1": "فارم فلیٹ کے پلانز اور کمیشن کیسے کام کرتے ہیں؟",
+  "aiSuggested2": "گندم کے سیزن میں کون سی مشینیں درکار ہوتی ہیں؟",
+  "aiSuggested3": "پلان کی ادائیگی اور ڈپازٹ کیسے کام کرتے ہیں؟",
+  "aiSuggested4": "بکنگ کے اسٹیٹس کا کیا مطلب ہے؟",
+  "aiSourcesLabel": "حوالہ جات",
+  "aiSourceGeminiBadge": "اے آئی جواب",
+  "aiFallbackNoKeyBadge": "مقامی رہنمائی · کلید موجود نہیں",
+  "aiFallbackOfflineBadge": "مقامی رہنمائی · آف لائن",
+  "aiFallbackApiErrorBadge": "مقامی رہنمائی · اے پی آئی خرابی",
+  "homeAskAiTitle": "فارم فلیٹ اے آئی سے پوچھیں",
+  "homeAskAiSubtitle": "مشینوں، کرایہ، پلانز اور فصلوں کے بارے میں فوری مدد لیں",
+  "homeAskAiButton": "اے آئی سے پوچھیں",
+  "adminLiveBadge": "لائیو",
+  "adminActionRequiredTitle": "فوری توجہ درکار",
+  "adminPendingPaymentsBanner": "{count} زیرِ التواء ادائیگی کی درخواستیں",
+  "@adminPendingPaymentsBanner": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adminReviewAction": "جائزہ لیں",
+  "adminOperationsSection": "آپریشنز",
+  "adminSystemSection": "پلیٹ فارم اور سسٹم"
 }

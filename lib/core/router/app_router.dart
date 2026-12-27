@@ -9,6 +9,7 @@ import 'package:farmfleet/features/admin/presentation/admin_listings_bookings_sc
 import 'package:farmfleet/features/admin/presentation/admin_moderation_screen.dart';
 import 'package:farmfleet/features/admin/presentation/admin_payments_screen.dart';
 import 'package:farmfleet/features/admin/presentation/admin_users_screen.dart';
+import 'package:farmfleet/features/ai/presentation/ai_chat_screen.dart';
 import 'package:farmfleet/features/auth/domain/app_user.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
 import 'package:farmfleet/features/auth/presentation/forgot_password_screen.dart';
@@ -55,6 +56,7 @@ abstract final class AppRoutes {
   static const String plans = '/plans';
   static const String adminHome = '/admin';
   static const String settings = '/settings';
+  static const String aiChat = '/ai-chat';
   static const String forceUpdate = '/force-update';
   static const String devComponents = '/dev/components';
 }
@@ -80,6 +82,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     refreshNotifier.notify();
   });
   ref.listen<bool>(forceUpdateRequiredProvider, (_, _) {
+    refreshNotifier.notify();
+  });
+  ref.listen<bool>(adminLoginInProgressProvider, (_, _) {
     refreshNotifier.notify();
   });
 
@@ -129,6 +134,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       }
 
       final firebaseUser = authState.value;
+
+      if (ref.read(adminLoginInProgressProvider) &&
+          location == AppRoutes.login) {
+        return null;
+      }
 
       // Signed out: check first-launch onboarding -> language -> welcome -> login.
       if (firebaseUser == null) {
@@ -407,6 +417,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.settings,
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiChat,
+        builder: (context, state) => const AiChatScreen(),
       ),
       GoRoute(
         path: '/settings/profile',

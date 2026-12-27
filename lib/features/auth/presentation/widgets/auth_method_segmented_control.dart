@@ -8,12 +8,18 @@ class AuthMethodSegmentedControl extends StatelessWidget {
     required this.selected,
     required this.onChanged,
     this.enabled = true,
+    this.showAdminTab = false,
+    this.isAdminSelected = false,
+    this.onAdminSelected,
     super.key,
   });
 
   final AuthMethod selected;
   final ValueChanged<AuthMethod> onChanged;
   final bool enabled;
+  final bool showAdminTab;
+  final bool isAdminSelected;
+  final VoidCallback? onAdminSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -25,11 +31,11 @@ class AuthMethodSegmentedControl extends StatelessWidget {
     final innerRadius = BorderRadius.circular(sizes.radius - spacing.xs);
 
     Widget buildSegment({
-      required AuthMethod method,
+      required bool isSelected,
+      required VoidCallback onTap,
       required String label,
       required IconData icon,
     }) {
-      final isSelected = selected == method;
       final bg = isSelected ? colors.primary : colors.transparent;
       final fg = isSelected
           ? (enabled ? colors.onPrimary : colors.disabledForeground)
@@ -45,20 +51,20 @@ class AuthMethodSegmentedControl extends StatelessWidget {
             borderRadius: innerRadius,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: enabled && !isSelected ? () => onChanged(method) : null,
+              onTap: enabled && !isSelected ? onTap : null,
               borderRadius: innerRadius,
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: sizes.minTapTarget),
                 child: Padding(
                   padding: EdgeInsetsDirectional.symmetric(
-                    horizontal: spacing.md,
+                    horizontal: spacing.sm,
                     vertical: spacing.sm,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Icon(icon, size: sizes.iconMd, color: fg),
-                      SizedBox(width: spacing.sm),
+                      SizedBox(width: spacing.xs),
                       Flexible(
                         child: Text(
                           label,
@@ -93,16 +99,27 @@ class AuthMethodSegmentedControl extends StatelessWidget {
         child: Row(
           children: <Widget>[
             buildSegment(
-              method: AuthMethod.phone,
+              isSelected: !isAdminSelected && selected == AuthMethod.phone,
+              onTap: () => onChanged(AuthMethod.phone),
               label: l10n.authTabPhone,
               icon: Icons.phone_outlined,
             ),
             SizedBox(width: spacing.xs),
             buildSegment(
-              method: AuthMethod.email,
+              isSelected: !isAdminSelected && selected == AuthMethod.email,
+              onTap: () => onChanged(AuthMethod.email),
               label: l10n.authTabEmail,
               icon: Icons.mail_outline_rounded,
             ),
+            if (showAdminTab && onAdminSelected != null) ...<Widget>[
+              SizedBox(width: spacing.xs),
+              buildSegment(
+                isSelected: isAdminSelected,
+                onTap: onAdminSelected!,
+                label: l10n.authTabAdmin,
+                icon: Icons.admin_panel_settings_outlined,
+              ),
+            ],
           ],
         ),
       ),

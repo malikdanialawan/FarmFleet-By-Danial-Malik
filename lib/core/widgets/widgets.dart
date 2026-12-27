@@ -20,6 +20,7 @@ export 'furrow_pattern.dart';
 export 'furrow_refresh_indicator.dart';
 export 'hero_header.dart';
 export 'highlighted_headline.dart';
+export 'liquid_glass.dart';
 export 'machine_card.dart';
 export 'offline_banner.dart';
 export 'photo_banner_strip.dart';

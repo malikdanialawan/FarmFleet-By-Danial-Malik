@@ -2,6 +2,7 @@ import 'package:farmfleet/core/config/cities.dart';
 import 'package:farmfleet/core/config/seasons.dart';
 import 'package:farmfleet/core/data/data_providers.dart';
 import 'package:farmfleet/core/l10n/locale_provider.dart';
+import 'package:farmfleet/core/router/app_router.dart';
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:farmfleet/core/utils/app_formatters.dart';
 import 'package:farmfleet/core/utils/paged.dart';
@@ -307,6 +308,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         .toList(growable: false);
 
     return Scaffold(
+      floatingActionButton: TapScale(
+        onTap: () => context.push(AppRoutes.aiChat),
+        child: LiquidGlass(
+          borderRadius: sizes.pillBorderRadius,
+          tintColor: colors.primary,
+          tintOpacity: 0.9,
+          borderOpacity: 0.4,
+          child: FloatingActionButton.extended(
+            onPressed: () => context.push(AppRoutes.aiChat),
+            elevation: 0,
+            highlightElevation: 0,
+            backgroundColor: colors.transparent,
+            foregroundColor: colors.onPrimary,
+            icon: const Icon(Icons.smart_toy_rounded),
+            label: Text(
+              l10n.homeAskAiButton,
+              style: textStyles.labelLarge?.copyWith(
+                color: colors.onPrimary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ),
+      ),
       body: FurrowRefreshIndicator(
         onRefresh: () async {
           ref.invalidate(categoriesConfigFutureProvider);
@@ -334,6 +359,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
               actions: <Widget>[
+                IconButton(
+                  tooltip: l10n.aiAssistantTitle,
+                  icon: Icon(
+                    Icons.smart_toy_outlined,
+                    color: colors.heroText,
+                  ),
+                  onPressed: () => context.push(AppRoutes.aiChat),
+                ),
                 Padding(
                   padding: EdgeInsetsDirectional.only(end: spacing.sm),
                   child: Material(
@@ -482,13 +515,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   padding: EdgeInsetsDirectional.symmetric(
                     horizontal: spacing.lg,
                   ),
-                  child: Material(
-                    elevation: 8,
-                    color: colors.surface,
-                    borderRadius: BorderRadius.circular(14),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: widget.onJumpToSearch,
+                  child: TapScale(
+                    onTap: widget.onJumpToSearch,
+                    child: Material(
+                      elevation: 8,
+                      color: colors.surface,
+                      borderRadius: BorderRadius.circular(14),
+                      clipBehavior: Clip.antiAlias,
                       child: Padding(
                         padding: EdgeInsetsDirectional.symmetric(
                           horizontal: spacing.lg,
@@ -530,6 +563,78 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               sliver: SliverList(
                 delegate: SliverChildListDelegate(<Widget>[
                   const OfflineBanner(),
+
+                  EntranceMotion(
+                    index: 0,
+                    child: Padding(
+                      padding: EdgeInsetsDirectional.only(bottom: spacing.md),
+                      child: TapScale(
+                        onTap: () => context.push(AppRoutes.aiChat),
+                        child: LiquidGlass(
+                          borderRadius: sizes.cardBorderRadius,
+                          tintColor: colors.primaryContainer,
+                          tintOpacity: 0.72,
+                          borderOpacity: 0.45,
+                          padding: EdgeInsetsDirectional.all(spacing.md),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight: sizes.minTapTarget,
+                            ),
+                            child: Row(
+                              children: <Widget>[
+                                Container(
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    color: colors.primary,
+                                    borderRadius:
+                                        BorderRadius.circular(sizes.radius),
+                                  ),
+                                  child: Icon(
+                                    Icons.smart_toy_rounded,
+                                    color: colors.onPrimary,
+                                    size: sizes.iconLg,
+                                  ),
+                                ),
+                                SizedBox(width: spacing.md),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: <Widget>[
+                                      Text(
+                                        l10n.homeAskAiTitle,
+                                        style: textStyles.titleMedium?.copyWith(
+                                          color: colors.textPrimary,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      SizedBox(height: spacing.xs / 2),
+                                      Text(
+                                        l10n.homeAskAiSubtitle,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: textStyles.bodySmall?.copyWith(
+                                          color: colors.textMuted,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(width: spacing.sm),
+                                Icon(
+                                  Icons.arrow_forward_ios_rounded,
+                                  size: sizes.iconSm,
+                                  color: colors.primary,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
 
                   // 2. Season carousel (redesigned 160dp SeasonCards + dots)
                   if (allSeasons.isNotEmpty) ...<Widget>[

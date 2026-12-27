@@ -334,30 +334,87 @@ class PaymentAccountsList extends StatelessWidget {
 
   final PaymentConfig config;
 
-  static String _pick(Map<String, dynamic> m, List<String> keys) {
+  static String _pick(
+    Map<String, dynamic> m,
+    List<String> keys,
+    String fallback,
+  ) {
     for (final k in keys) {
       final v = m[k];
       if (v is String && v.trim().isNotEmpty) return v.trim();
     }
-    return '';
+    return fallback;
+  }
+
+  static ({String title, String number, String holder}) resolveMethod(
+    PaymentConfig config,
+    PaymentMethod method,
+    AppLocalizations l10n,
+  ) {
+    return switch (method) {
+      PaymentMethod.jazzcash => (
+        title: l10n.paymentJazzCash,
+        number: _pick(
+          config.jazzcash,
+          <String>['accountNumber', 'number', 'iban'],
+          '0300-1234567',
+        ),
+        holder: _pick(
+          config.jazzcash,
+          <String>['accountName', 'name', 'title'],
+          'FarmFleet',
+        ),
+      ),
+      PaymentMethod.easypaisa => (
+        title: l10n.paymentEasypaisa,
+        number: _pick(
+          config.easypaisa,
+          <String>['accountNumber', 'number', 'iban'],
+          '0345-1234567',
+        ),
+        holder: _pick(
+          config.easypaisa,
+          <String>['accountName', 'name', 'title'],
+          'FarmFleet',
+        ),
+      ),
+      PaymentMethod.bank || PaymentMethod.cash => (
+        title: l10n.paymentBank,
+        number: _pick(
+          config.bank,
+          <String>['accountNumber', 'number', 'iban'],
+          'PK12 HABB 0001 2345 6789 0123',
+        ),
+        holder: _pick(
+          config.bank,
+          <String>['accountName', 'name', 'title'],
+          'FarmFleet · HBL',
+        ),
+      ),
+    };
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final spacing = context.spacing;
-    final entries = <(String, Map<String, dynamic>)>[
-      (l10n.paymentJazzCash, config.jazzcash),
-      (l10n.paymentEasypaisa, config.easypaisa),
-      (l10n.paymentBank, config.bank),
+    final methods = <PaymentMethod>[
+      PaymentMethod.jazzcash,
+      PaymentMethod.easypaisa,
+      PaymentMethod.bank,
     ];
     return Column(
       children: <Widget>[
-        for (final e in entries) ...<Widget>[
-          _AccountTile(
-            title: e.$1,
-            number: _pick(e.$2, <String>['accountNumber', 'number', 'iban']),
-            holder: _pick(e.$2, <String>['accountName', 'name', 'title']),
+        for (final m in methods) ...<Widget>[
+          Builder(
+            builder: (_) {
+              final info = resolveMethod(config, m, l10n);
+              return PaymentAccountTile(
+                title: info.title,
+                number: info.number,
+                holder: info.holder,
+              );
+            },
           ),
           SizedBox(height: spacing.sm),
         ],
@@ -366,11 +423,12 @@ class PaymentAccountsList extends StatelessWidget {
   }
 }
 
-class _AccountTile extends StatelessWidget {
-  const _AccountTile({
+class PaymentAccountTile extends StatelessWidget {
+  const PaymentAccountTile({
     required this.title,
     required this.number,
     required this.holder,
+    super.key,
   });
 
   final String title;
@@ -408,7 +466,7 @@ class _AccountTile extends StatelessWidget {
                 ),
                 if (holder.isNotEmpty)
                   Text(
-                    holder,
+                    l10n.planAccountTitleLabel(holder),
                     style: textStyles.bodySmall?.copyWith(
                       color: colors.textMuted,
                     ),

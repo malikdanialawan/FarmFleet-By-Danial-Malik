@@ -4,6 +4,7 @@ import 'package:farmfleet/features/auth/domain/auth_exception.dart';
 import 'package:farmfleet/features/auth/domain/auth_validators.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 
 class AuthRepository {
   AuthRepository({
@@ -226,6 +227,54 @@ class AuthRepository {
       }
       await _safeLogLogin('email');
       return credential;
+    } on FirebaseAuthException catch (e) {
+      throw AuthFailure(_mapFirebaseAuthException(e, isPhone: false));
+    } on FirebaseException catch (e) {
+      throw AuthFailure(_mapFirestoreException(e));
+    }
+  }
+
+  /// Signs in via FirebaseAuth and verifies `users/{uid}.role == 'admin'` and `isActive == true`.
+  /// Signs out immediately and throws [AuthErrorCode.notAdmin] otherwise.
+  Future<UserCredential> loginAsAdmin({
+    required String email,
+    required String password,
+  }) async {
+    final trimmedEmail = email.trim();
+    if (!AuthValidators.isValidEmail(trimmedEmail)) {
+      throw const AuthFailure(AuthErrorCode.invalidEmail);
+    }
+    if (password.isEmpty) {
+      throw const AuthFailure(AuthErrorCode.wrongPassword);
+    }
+
+    try {
+      final credential = await _firebaseAuth.signInWithEmailAndPassword(
+        email: trimmedEmail,
+        password: password,
+      );
+      final user = credential.user;
+      if (user == null) {
+        throw const AuthFailure(AuthErrorCode.unknown);
+      }
+      final doc = await _usersRef.doc(user.uid).get();
+      final data = doc.data();
+      if (kDebugMode) {
+        debugPrint(
+          'admin check uid=${user.uid} role=${data?['role']} active=${data?['isActive']}',
+        );
+      }
+      final appUser = doc.exists ? AppUser.fromFirestore(doc) : null;
+      if (appUser == null ||
+          appUser.role != UserRole.admin ||
+          !appUser.isActive) {
+        await _firebaseAuth.signOut();
+        throw const AuthFailure(AuthErrorCode.notAdmin);
+      }
+      await _safeLogLogin('admin_email');
+      return credential;
+    } on AuthFailure {
+      rethrow;
     } on FirebaseAuthException catch (e) {
       throw AuthFailure(_mapFirebaseAuthException(e, isPhone: false));
     } on FirebaseException catch (e) {

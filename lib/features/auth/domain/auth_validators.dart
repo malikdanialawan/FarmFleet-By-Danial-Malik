@@ -42,11 +42,13 @@ abstract final class AuthValidators {
     return '$normalizedPhone@$hiddenPhoneEmailDomain';
   }
 
+  static final RegExp _hiddenPhoneEmailPattern = RegExp(
+    r'^923\d{9}@farmfleet\.app$',
+    caseSensitive: false,
+  );
+
   static bool isHiddenPhoneEmail(String email) {
-    return email
-        .trim()
-        .toLowerCase()
-        .endsWith('@$hiddenPhoneEmailDomain');
+    return _hiddenPhoneEmailPattern.hasMatch(email.trim());
   }
 
   static bool isValidEmail(String rawEmail) {

@@ -475,6 +475,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           SizedBox(height: spacing.md),
 
                           ActionTile(
+                            icon: Icons.smart_toy_outlined,
+                            title: l10n.aiAssistantTitle,
+                            subtitle: l10n.aiAssistantSubtitle,
+                            onTap: () => context.push('/ai-chat'),
+                          ),
+                          SizedBox(height: spacing.sm),
+                          ActionTile(
                             icon: Icons.settings_outlined,
                             title: l10n.settingsTitle,
                             onTap: () => context.push('/settings'),

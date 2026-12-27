@@ -49,3 +49,18 @@ final effectivePlanProvider = Provider<UserPlan>((ref) {
   }
   return appUser.effectivePlan();
 });
+
+class _AdminLoginInProgressNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void setInProgress(bool value) {
+    state = value;
+  }
+}
+
+/// Prevents router redirect away from `/login` while verifying `role == 'admin'`.
+final adminLoginInProgressProvider =
+    NotifierProvider<_AdminLoginInProgressNotifier, bool>(
+      _AdminLoginInProgressNotifier.new,
+    );

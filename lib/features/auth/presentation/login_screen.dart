@@ -31,6 +31,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       TextEditingController();
 
   AuthMethod _authMethod = AuthMethod.phone;
+  bool _isAdminMode = false;
   bool _isRegisterMode = false;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
@@ -60,16 +61,35 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   void _switchAuthMethod(AuthMethod method) {
-    if (_authMethod == method) return;
+    if (!_isAdminMode && _authMethod == method) return;
     setState(() {
+      _isAdminMode = false;
       _authMethod = method;
       _identifierError = null;
       _submitErrorCode = null;
     });
   }
 
+  void _selectAdminMode() {
+    if (_isAdminMode) return;
+    setState(() {
+      _isAdminMode = true;
+      _isRegisterMode = false;
+      _authMethod = AuthMethod.email;
+      _emailController.text = 'admin@farmfleet.app';
+      _emailController.selection = TextSelection.collapsed(
+        offset: _emailController.text.length,
+      );
+      _identifierError = null;
+      _passwordError = null;
+      _confirmPasswordError = null;
+      _submitErrorCode = null;
+    });
+  }
+
   void _toggleRegisterMode() {
     setState(() {
+      _isAdminMode = false;
       _isRegisterMode = !_isRegisterMode;
       _identifierError = null;
       _passwordError = null;
@@ -83,7 +103,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     String? passErr;
     String? confirmErr;
 
-    if (_authMethod == AuthMethod.phone) {
+    if (!_isAdminMode && _authMethod == AuthMethod.phone) {
       if (!AuthValidators.isValidPakistaniPhone(_phoneController.text)) {
         idErr = l10n.phoneError;
       }
@@ -133,7 +153,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final password = _passwordController.text;
 
     try {
-      if (_isRegisterMode) {
+      if (_isAdminMode) {
+        ref.read(adminLoginInProgressProvider.notifier).setInProgress(true);
+        await repo.loginAsAdmin(
+          email: _emailController.text,
+          password: password,
+        );
+        if (mounted) {
+          ref.read(adminLoginInProgressProvider.notifier).setInProgress(false);
+          context.go('/admin');
+        }
+      } else if (_isRegisterMode) {
         if (_authMethod == AuthMethod.phone) {
           await repo.registerWithPhone(
             phone: _phoneController.text,
@@ -171,6 +201,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         });
       }
     } finally {
+      ref.read(adminLoginInProgressProvider.notifier).setInProgress(false);
       if (mounted) {
         setState(() {
           _isSubmitting = false;
@@ -214,10 +245,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             HeroHeader(
-              title: _isRegisterMode ? l10n.createAccountTitle : l10n.login,
-              subtitle: _isRegisterMode
-                  ? l10n.registerSubtitle
-                  : l10n.loginSubtitle,
+              title: _isAdminMode
+                  ? l10n.authTabAdmin
+                  : (_isRegisterMode ? l10n.createAccountTitle : l10n.login),
+              subtitle: _isAdminMode
+                  ? l10n.adminLoginSubtitle
+                  : (_isRegisterMode
+                        ? l10n.registerSubtitle
+                        : l10n.loginSubtitle),
               bottomPadding: spacing.xxl + spacing.xl,
               trailing: FarmFleetWordmark(
                 fontSize: 18,
@@ -261,7 +296,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           AuthMethodSegmentedControl(
                             selected: _authMethod,
                             enabled: !_isSubmitting,
+                            showAdminTab: !_isRegisterMode,
+                            isAdminSelected: _isAdminMode,
                             onChanged: _switchAuthMethod,
+                            onAdminSelected: _selectAdminMode,
                           ),
                           SizedBox(height: spacing.xl),
                           if (_submitErrorCode != null) ...<Widget>[
@@ -271,7 +309,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                             SizedBox(height: spacing.lg),
                           ],
-                          if (_authMethod == AuthMethod.phone)
+                          if (!_isAdminMode && _authMethod == AuthMethod.phone)
                             AppTextField(
                               label: l10n.phoneLabel,
                               controller: _phoneController,
@@ -293,7 +331,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             AppTextField(
                               label: l10n.emailLabel,
                               controller: _emailController,
-                              hintText: l10n.emailHint,
+                              hintText: _isAdminMode
+                                  ? 'admin@farmfleet.app'
+                                  : l10n.emailHint,
                               errorText: _identifierError,
                               prefixIcon: Icons.mail_outline_rounded,
                               keyboardType: TextInputType.emailAddress,
@@ -377,7 +417,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               onSubmitted: (_) => _submit(),
                             ),
                           ],
-                          if (!_isRegisterMode) ...<Widget>[
+                          if (!_isRegisterMode && !_isAdminMode) ...<Widget>[
                             SizedBox(height: spacing.sm),
                             Align(
                               alignment: AlignmentDirectional.centerEnd,
@@ -395,9 +435,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ],
                           SizedBox(height: spacing.xl),
                           AccentButton(
-                            label: _isRegisterMode
-                                ? l10n.createAccountTitle
-                                : l10n.login,
+                            label: _isAdminMode
+                                ? l10n.authTabAdmin
+                                : (_isRegisterMode
+                                      ? l10n.createAccountTitle
+                                      : l10n.login),
                             isLoading: _isSubmitting,
                             trailingArrow: true,
                             onPressed: _submit,
@@ -405,26 +447,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ],
                       ),
                     ),
-                    SizedBox(height: spacing.lg),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: spacing.xs,
-                      children: <Widget>[
-                        Text(
-                          _isRegisterMode
-                              ? l10n.haveAccountPrompt
-                              : l10n.noAccountPrompt,
-                          style: textStyles.bodyMedium?.copyWith(
-                            color: colors.textMuted,
+                    if (!_isAdminMode) ...<Widget>[
+                      SizedBox(height: spacing.lg),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: spacing.xs,
+                        children: <Widget>[
+                          Text(
+                            _isRegisterMode
+                                ? l10n.haveAccountPrompt
+                                : l10n.noAccountPrompt,
+                            style: textStyles.bodyMedium?.copyWith(
+                              color: colors.textMuted,
+                            ),
                           ),
-                        ),
-                        AppButton.text(
-                          label: _isRegisterMode ? l10n.login : l10n.register,
-                          onPressed: _isSubmitting ? null : _toggleRegisterMode,
-                        ),
-                      ],
-                    ),
+                          AppButton.text(
+                            label: _isRegisterMode ? l10n.login : l10n.register,
+                            onPressed:
+                                _isSubmitting ? null : _toggleRegisterMode,
+                          ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),

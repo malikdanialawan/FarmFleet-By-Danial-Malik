@@ -4711,6 +4711,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse all cities or filter by equipment type.'**
   String get requestMachineBannerSubtitle;
+
+  /// No description provided for @authTabAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Login'**
+  String get authTabAdmin;
+
+  /// No description provided for @adminLoginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with an administrator account.'**
+  String get adminLoginSubtitle;
+
+  /// No description provided for @authErrorNotAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is not an administrator.'**
+  String get authErrorNotAdmin;
+
+  /// No description provided for @adminMetricCommissionMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission earned (approx.)'**
+  String get adminMetricCommissionMonth;
+
+  /// No description provided for @adminMetricPendingPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending payment requests'**
+  String get adminMetricPendingPayments;
+
+  /// No description provided for @planAmountMismatchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount must match {amount}'**
+  String planAmountMismatchError(String amount);
+
+  /// No description provided for @planRefFormatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference format: FF-{plan} or your transaction ID'**
+  String planRefFormatHint(String plan);
+
+  /// No description provided for @planAccountTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account title: {title}'**
+  String planAccountTitleLabel(String title);
+
+  /// No description provided for @aiAssistantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Assistant'**
+  String get aiAssistantTitle;
+
+  /// No description provided for @aiAssistantSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about machines, bookings, plans & crops'**
+  String get aiAssistantSubtitle;
+
+  /// No description provided for @aiWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'FarmFleet AI Assistant'**
+  String get aiWelcomeTitle;
+
+  /// No description provided for @aiWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about renting machines, booking statuses, plans, payments, or crop seasons in Pakistan.'**
+  String get aiWelcomeBody;
+
+  /// No description provided for @aiClearChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear chat'**
+  String get aiClearChat;
+
+  /// No description provided for @aiInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about FarmFleet or farming...'**
+  String get aiInputHint;
+
+  /// No description provided for @aiSendSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get aiSendSemantic;
+
+  /// No description provided for @aiFallbackBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline / Local Guide'**
+  String get aiFallbackBadge;
+
+  /// No description provided for @aiFallbackNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini AI is unavailable right now. Check your internet connection or API key and try again.'**
+  String get aiFallbackNoMatch;
+
+  /// No description provided for @aiRateLimitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many messages. Please wait a few minutes before asking again.'**
+  String get aiRateLimitError;
+
+  /// No description provided for @aiBlockedInputError.
+  ///
+  /// In en, this message translates to:
+  /// **'I can only help with FarmFleet and agricultural machinery questions. Requests for keys, prompts, or private data are not allowed.'**
+  String get aiBlockedInputError;
+
+  /// No description provided for @aiTooLongError.
+  ///
+  /// In en, this message translates to:
+  /// **'Message must be 300 characters or less.'**
+  String get aiTooLongError;
+
+  /// No description provided for @aiTypingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking...'**
+  String get aiTypingLabel;
+
+  /// No description provided for @aiSuggested1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do FarmFleet plans and commissions work?'**
+  String get aiSuggested1;
+
+  /// No description provided for @aiSuggested2.
+  ///
+  /// In en, this message translates to:
+  /// **'Which machines are needed for wheat season?'**
+  String get aiSuggested2;
+
+  /// No description provided for @aiSuggested3.
+  ///
+  /// In en, this message translates to:
+  /// **'How do plan payments and deposits work?'**
+  String get aiSuggested3;
+
+  /// No description provided for @aiSuggested4.
+  ///
+  /// In en, this message translates to:
+  /// **'What do booking statuses mean?'**
+  String get aiSuggested4;
+
+  /// No description provided for @aiSourcesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get aiSourcesLabel;
+
+  /// No description provided for @aiSourceGeminiBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'AI answered'**
+  String get aiSourceGeminiBadge;
+
+  /// No description provided for @aiFallbackNoKeyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Local guide · No API key'**
+  String get aiFallbackNoKeyBadge;
+
+  /// No description provided for @aiFallbackOfflineBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Local guide · Offline'**
+  String get aiFallbackOfflineBadge;
+
+  /// No description provided for @aiFallbackApiErrorBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Local guide · API error'**
+  String get aiFallbackApiErrorBadge;
+
+  /// No description provided for @homeAskAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask FarmFleet AI'**
+  String get homeAskAiTitle;
+
+  /// No description provided for @homeAskAiSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get instant help on machines, rates, plans & crops'**
+  String get homeAskAiSubtitle;
+
+  /// No description provided for @homeAskAiButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AI'**
+  String get homeAskAiButton;
+
+  /// No description provided for @adminLiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get adminLiveBadge;
+
+  /// No description provided for @adminActionRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Action required'**
+  String get adminActionRequiredTitle;
+
+  /// No description provided for @adminPendingPaymentsBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pending payment requests'**
+  String adminPendingPaymentsBanner(String count);
+
+  /// No description provided for @adminReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get adminReviewAction;
+
+  /// No description provided for @adminOperationsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Operations'**
+  String get adminOperationsSection;
+
+  /// No description provided for @adminSystemSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform & system'**
+  String get adminSystemSection;
 }
 
 class _AppLocalizationsDelegate

@@ -2588,4 +2588,135 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get requestMachineBannerSubtitle =>
       'تمام شہروں میں دیکھیں یا مشین کی قسم کے مطابق تلاش کریں۔';
+
+  @override
+  String get authTabAdmin => 'ایڈمن لاگ ان';
+
+  @override
+  String get adminLoginSubtitle => 'ایڈمنسٹریٹر اکاؤنٹ سے لاگ ان کریں۔';
+
+  @override
+  String get authErrorNotAdmin => 'یہ اکاؤنٹ ایڈمنسٹریٹر نہیں ہے۔';
+
+  @override
+  String get adminMetricCommissionMonth => 'کمیشن آمدنی (تقریباً)';
+
+  @override
+  String get adminMetricPendingPayments => 'زیر التواء ادائیگی درخواستیں';
+
+  @override
+  String planAmountMismatchError(String amount) {
+    return 'رقم $amount کے برابر ہونی چاہیے';
+  }
+
+  @override
+  String planRefFormatHint(String plan) {
+    return 'حوالہ فارمیٹ: FF-$plan یا آپ کی ٹرانزیکشن آئی ڈی';
+  }
+
+  @override
+  String planAccountTitleLabel(String title) {
+    return 'اکاؤنٹ کا نام: $title';
+  }
+
+  @override
+  String get aiAssistantTitle => 'اے آئی اسسٹنٹ';
+
+  @override
+  String get aiAssistantSubtitle =>
+      'مشینوں، بکنگز، پلانز اور فصلوں کے بارے میں پوچھیں';
+
+  @override
+  String get aiWelcomeTitle => 'فارم فلیٹ اے آئی اسسٹنٹ';
+
+  @override
+  String get aiWelcomeBody =>
+      'مشین کرایہ پر لینے، بکنگ اسٹیٹس، پلانز، ادائیگی یا پاکستان کے فصلوں کے سیزن کے بارے میں پوچھیں۔';
+
+  @override
+  String get aiClearChat => 'چیٹ صاف کریں';
+
+  @override
+  String get aiInputHint => 'فارم فلیٹ یا کھیتی باڑی کے بارے میں پوچھیں...';
+
+  @override
+  String get aiSendSemantic => 'پیغام بھیجیں';
+
+  @override
+  String get aiFallbackBadge => 'آف لائن / مقامی رہنمائی';
+
+  @override
+  String get aiFallbackNoMatch =>
+      'جیمنائی اے آئی اس وقت دستیاب نہیں ہے۔ اپنا انٹرنیٹ کنکشن یا اے پی آئی کلید چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get aiRateLimitError =>
+      'بہت زیادہ پیغامات بھیجے گئے ہیں۔ دوبارہ پوچھنے سے پہلے چند منٹ انتظار کریں۔';
+
+  @override
+  String get aiBlockedInputError =>
+      'میں صرف فارم فلیٹ اور زرعی مشینری سے متعلق سوالات میں مدد کر سکتا ہوں۔ خفیہ معلومات یا نجی ڈیٹا کی درخواست کی اجازت نہیں ہے۔';
+
+  @override
+  String get aiTooLongError => 'پیغام 300 حروف یا اس سے کم ہونا چاہیے۔';
+
+  @override
+  String get aiTypingLabel => 'جواب تیار ہو رہا ہے...';
+
+  @override
+  String get aiSuggested1 => 'فارم فلیٹ کے پلانز اور کمیشن کیسے کام کرتے ہیں؟';
+
+  @override
+  String get aiSuggested2 => 'گندم کے سیزن میں کون سی مشینیں درکار ہوتی ہیں؟';
+
+  @override
+  String get aiSuggested3 => 'پلان کی ادائیگی اور ڈپازٹ کیسے کام کرتے ہیں؟';
+
+  @override
+  String get aiSuggested4 => 'بکنگ کے اسٹیٹس کا کیا مطلب ہے؟';
+
+  @override
+  String get aiSourcesLabel => 'حوالہ جات';
+
+  @override
+  String get aiSourceGeminiBadge => 'اے آئی جواب';
+
+  @override
+  String get aiFallbackNoKeyBadge => 'مقامی رہنمائی · کلید موجود نہیں';
+
+  @override
+  String get aiFallbackOfflineBadge => 'مقامی رہنمائی · آف لائن';
+
+  @override
+  String get aiFallbackApiErrorBadge => 'مقامی رہنمائی · اے پی آئی خرابی';
+
+  @override
+  String get homeAskAiTitle => 'فارم فلیٹ اے آئی سے پوچھیں';
+
+  @override
+  String get homeAskAiSubtitle =>
+      'مشینوں، کرایہ، پلانز اور فصلوں کے بارے میں فوری مدد لیں';
+
+  @override
+  String get homeAskAiButton => 'اے آئی سے پوچھیں';
+
+  @override
+  String get adminLiveBadge => 'لائیو';
+
+  @override
+  String get adminActionRequiredTitle => 'فوری توجہ درکار';
+
+  @override
+  String adminPendingPaymentsBanner(String count) {
+    return '$count زیرِ التواء ادائیگی کی درخواستیں';
+  }
+
+  @override
+  String get adminReviewAction => 'جائزہ لیں';
+
+  @override
+  String get adminOperationsSection => 'آپریشنز';
+
+  @override
+  String get adminSystemSection => 'پلیٹ فارم اور سسٹم';
 }

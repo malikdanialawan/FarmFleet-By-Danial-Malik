@@ -1,0 +1,182 @@
+[
+  {
+    "id": "how_farmfleet_works",
+    "title": "How FarmFleet Works",
+    "tags": ["farmfleet", "overview", "rent", "how it works", "booking", "pakistan", "کرایہ", "کیسے کام کرتا ہے"],
+    "text": "FarmFleet connects farmers in Pakistan who need agricultural machinery with equipment owners nearby. Renters browse machines by city, category, or season, view hourly or per-acre rates, and submit a booking request. Owners review and accept requests, coordinate delivery or pickup in booking chat, and complete the job."
+  },
+  {
+    "id": "roles_and_mode_switch",
+    "title": "Renter and Owner Roles",
+    "tags": ["renter", "owner", "role", "switch mode", "profile", "کرایہ دار", "مالک"],
+    "text": "Every user can act as both a Renter and an Owner from the same account. In Renter mode you can search machines, book equipment, and track bookings. In Owner mode you can list machines, manage incoming booking requests, and view your earnings dashboard. Switch modes anytime from the Profile tab."
+  },
+  {
+    "id": "booking_states",
+    "title": "Booking Statuses Explained",
+    "tags": ["booking", "status", "pending", "accepted", "in_progress", "completed", "cancelled", "declined", "بکنگ", "اسٹیٹس"],
+    "text": "Bookings move through clear states: Pending (waiting for owner response), Accepted (owner approved; coordinate timing in chat), In Progress (machine is working in the field), and Completed (job finished and ready for rating). Bookings may also be Declined by the owner, Cancelled before work starts, or Disputed if an issue is reported."
+  },
+  {
+    "id": "booking_chat_and_notifications",
+    "title": "Booking Chat and Alerts",
+    "tags": ["chat", "messages", "notifications", "alerts", "reminders", "چیٹ", "اطلاعات"],
+    "text": "Once a booking is created, the renter and owner can message each other directly inside the booking detail screen to confirm field location, operator details, and timing. FarmFleet also sends in-app notifications and local reminders when a booking status changes or a job starts tomorrow."
+  },
+  {
+    "id": "plan_free",
+    "title": "Free Plan Limits and Commission",
+    "tags": ["free", "plan", "limit", "commission", "3", "5%", "فری پلان", "کمیشن"],
+    "text": "The Free plan costs Rs. 0/month and allows up to 3 active machine listings, 3 photos per machine, and a 5% platform commission on completed bookings. It is ideal for individual tractor or implement owners getting started."
+  },
+  {
+    "id": "plan_plus",
+    "title": "Plus Plan Limits and Commission",
+    "tags": ["plus", "plan", "limit", "commission", "15", "5", "3%", "999", "پلس پلان"],
+    "text": "The Plus plan costs Rs. 999/month and allows up to 15 active machine listings, up to 5 photos per machine, a Plus badge on listings, and a reduced 3% platform commission on completed bookings."
+  },
+  {
+    "id": "plan_pro",
+    "title": "Pro Plan Limits and Commission",
+    "tags": ["pro", "plan", "limit", "commission", "200", "8", "1%", "2499", "پرو پلان"],
+    "text": "The Pro plan costs Rs. 2,499/month and allows up to 200 active machine listings, up to 8 photos per machine, a Pro badge, priority placement, and the lowest 1% platform commission on completed bookings."
+  },
+  {
+    "id": "payments_and_manual_proof",
+    "title": "Plan Payments and Manual Proof Approval",
+    "tags": ["payment", "proof", "jazzcash", "easypaisa", "bank", "admin", "approval", "upgrade", "ادائیگی", "ثبوت"],
+    "text": "To upgrade to Plus or Pro, select a plan in Profile > Current Plan, transfer the exact plan fee via the displayed JazzCash, Easypaisa, or bank account, and upload your payment screenshot and transaction reference. An administrator reviews and approves valid requests manually before activating your plan."
+  },
+  {
+    "id": "rental_payments",
+    "title": "How Rental Payments Work",
+    "tags": ["rental payment", "cash", "rate", "hourly", "per acre", "pkr", "rs", "کرایہ", "رقم"],
+    "text": "Machinery rental rates are shown in PKR (Rs.) either per hour or per acre as set by the owner. FarmFleet records the agreed booking total and commission, while rental settlement between renter and owner is handled directly at the agreed time (for example cash on completion or direct transfer)."
+  },
+  {
+    "id": "deposits_policy",
+    "title": "Security Deposit Policy",
+    "tags": ["deposit", "security", "advance", "policy", "ڈپازٹ", "ایڈوانس"],
+    "text": "FarmFleet does not hold or escrow security deposits in the app. Any advance or security deposit requirement is stated by the owner in the listing terms or agreed directly in booking chat before work begins. Always confirm deposit and fuel terms in chat before dispatching a machine."
+  },
+  {
+    "id": "disputes_and_damage",
+    "title": "Disputes and Equipment Damage",
+    "tags": ["dispute", "damage", "issue", "refund", "mediation", "تنازع", "نقصان"],
+    "text": "If a breakdown, no-show, or damage dispute occurs during a booking, open the booking detail screen and submit a dispute with clear details and photos. An administrator will review the booking history and chat records to help mediate. Note that FarmFleet cannot guarantee automatic cash refunds."
+  },
+  {
+    "id": "safety_and_inspection",
+    "title": "Machinery Safety and Pre-Use Check",
+    "tags": ["safety", "inspection", "operator", "fuel", "breakdown", "حفاظت", "معائنہ"],
+    "text": "Before starting field work, both renter and owner should inspect the machine's condition, tires, PTO shaft guards, hydraulics, and fluid levels. Confirm whether an operator and fuel are included in the rate, and keep children and bystanders clear of active harvesting or PTO equipment."
+  },
+  {
+    "id": "cat_tractor",
+    "title": "Tractors",
+    "tags": ["tractor", "massey ferguson", "fiat", "nh", "new holland", "mf 385", "mf 240", "ٹریکٹر"],
+    "text": "Tractors (such as Massey Ferguson 240/385 or New Holland/Fiat 480/640) are the backbone of farm work in Pakistan. Used for ploughing, cultivating, rotavating, seeding, laser leveling, and haulage. Usually priced per hour."
+  },
+  {
+    "id": "cat_harvester",
+    "title": "Combine Harvesters",
+    "tags": ["harvester", "combine", "wheat", "rice", "harvest", "کٹائی", "ہارویسٹر"],
+    "text": "Combine harvesters cut, thresh, and clean wheat or paddy rice in a single pass, saving time and reducing grain loss during peak harvest. Usually priced per acre; book early during April-May wheat harvest and October-November rice harvest."
+  },
+  {
+    "id": "cat_rotavator",
+    "title": "Rotavators",
+    "tags": ["rotavator", "soil prep", "tillage", "residue", "روٹاویٹر"],
+    "text": "A rotavator pulverizes soil and mixes crop residue into the field in fewer passes, preparing a fine seedbed for wheat, vegetables, or fodder. Requires a tractor with matching horsepower (typically 50-85 HP)."
+  },
+  {
+    "id": "cat_thresher",
+    "title": "Threshers",
+    "tags": ["thresher", "wheat", "bhoosa", "chaff", "تھریشر", "بھوسہ"],
+    "text": "Wheat threshers separate grain from straw and produce fine bhoosa (fodder) valued by livestock farmers. Ideal when farmers want to save bhoosa alongside grain harvesting."
+  },
+  {
+    "id": "cat_sprayer",
+    "title": "Boom and Orchard Sprayers",
+    "tags": ["sprayer", "boom sprayer", "pesticide", "herbicide", "spray", "سپرے"],
+    "text": "Tractor-mounted boom sprayers and orchard sprayers ensure uniform pesticide, herbicide, or foliar fertilizer coverage across cotton, wheat, rice, and maize fields. Spray during calm wind conditions (early morning or late afternoon)."
+  },
+  {
+    "id": "cat_seed_drill",
+    "title": "Seed Drills and Planters",
+    "tags": ["seed drill", "zero till", "happy seeder", "sowing", "planter", "سیڈ ڈرل", "بوائی"],
+    "text": "Seed drills (including zero-tillage drills and happy seeders) place seed and fertilizer at uniform depth and row spacing, improving germination and saving seed. Zero-till drills allow wheat sowing directly after rice harvest."
+  },
+  {
+    "id": "cat_cultivator_plough",
+    "title": "Cultivators and Ploughs",
+    "tags": ["cultivator", "plough", "chisel", "mb plough", "disc plough", "کلٹیویٹر", "ہل"],
+    "text": "Cultivators loosen soil and control weeds between crops, while disc, mouldboard (MB), and chisel ploughs break hardpan layers and turn deep soil before sowing."
+  },
+  {
+    "id": "cat_laser_leveler",
+    "title": "Laser Land Levelers",
+    "tags": ["laser leveler", "land leveling", "irrigation", "water saving", "لیزر لیولر", "زمین ہموار"],
+    "text": "Laser land levelers create an even field slope using a laser transmitter and scraper bucket. Proper leveling reduces irrigation water use by 20-30%, prevents waterlogging, and improves fertilizer efficiency."
+  },
+  {
+    "id": "cat_baler_trailer",
+    "title": "Balers and Farm Trailers",
+    "tags": ["baler", "trailer", "trolley", "straw", "haulage", "بیلر", "ٹریلر", "ٹرالی"],
+    "text": "Balers compress rice straw or wheat straw into compact bales for transport, fodder, or biomass, reducing stubble burning. Trailers (trolleys) haul harvested grain, sugarcane, fertilizer, and farm inputs."
+  },
+  {
+    "id": "season_wheat",
+    "title": "Wheat Season in Pakistan (Rabi)",
+    "tags": ["wheat", "rabi", "sowing", "harvest", "gandum", "گندم", "ربیع"],
+    "text": "Wheat is Pakistan's main Rabi crop. Sowing runs from November to mid-December (using laser levelers, rotavators, cultivators, and seed drills). Harvesting runs from April to May across Sindh and Punjab (using combine harvesters, reapers, and threshers)."
+  },
+  {
+    "id": "season_rice",
+    "title": "Rice Season in Pakistan (Kharif)",
+    "tags": ["rice", "paddy", "kharif", "chawal", "basmati", "چاول", "دھان", "خریف"],
+    "text": "Rice is a major Kharif crop. Land puddling and transplanting take place from June to July (tractors, rotavators, puddling equipment). Harvesting runs from October to November using combine harvesters, followed by balers or zero-till wheat drills."
+  },
+  {
+    "id": "season_cotton",
+    "title": "Cotton Season in Pakistan",
+    "tags": ["cotton", "kapas", "kharif", "sprayer", "کپاس", "خریف"],
+    "text": "Cotton is sown from April to June (especially in southern Punjab and Sindh) using bed-planters and cultivators. Crop protection spraying peaks from July to September using boom sprayers, and picking/stalk shredding runs from September to November."
+  },
+  {
+    "id": "season_sugarcane",
+    "title": "Sugarcane Season in Pakistan",
+    "tags": ["sugarcane", "ganna", "kamad", "trailer", "plough", "گنا", "کماد"],
+    "text": "Sugarcane planting happens in spring (February-March) and autumn (September) using deep chisel/MB ploughs and ridgers. Crushing and harvesting run from November to March, creating high demand for tractors and heavy trailers to haul cane to mills."
+  },
+  {
+    "id": "season_land_leveling_spraying_fodder",
+    "title": "Land Leveling, Spraying, and Fodder Seasons",
+    "tags": ["land leveling", "spraying", "fodder", "berseem", "maize", "silage", "چارہ", "سپرے", "ہموار"],
+    "text": "Laser land leveling is most common before Rabi (Oct-Nov) and Kharif (Apr-Jun) sowing. Spraying peaks during active pest windows (Feb-Mar for wheat aphids/weeds, Jul-Sep for cotton/rice). Fodder cutting and silage making run year-round for berseem, sorghum, and maize."
+  },
+  {
+    "id": "listing_your_machine",
+    "title": "How to Add a Machine Listing",
+    "tags": ["add machine", "list machine", "listing", "photos", "owner", "مشین شامل کریں"],
+    "text": "Switch to Owner mode, open the My Machines tab, and tap 'Add machine'. Enter the machine category, title, horsepower/specs, city, hourly or per-acre rate, operator/fuel terms, and upload clear photos. Free accounts can list up to 3 machines."
+  },
+  {
+    "id": "ratings_and_trust_badges",
+    "title": "Ratings and Trust Badges",
+    "tags": ["rating", "review", "verified", "top lender", "trust", "ریٹنگ", "تصدیق شدہ"],
+    "text": "After a booking is marked Completed, both renter and owner can rate each other from 1 to 5 stars. Owners with 20+ completed rentals and an average rating of 4.5 or higher earn the Top Lender badge, while admin-verified users display the Verified badge."
+  },
+  {
+    "id": "offline_and_low_data",
+    "title": "Using FarmFleet Offline or on Low Data",
+    "tags": ["offline", "low data", "internet", "connectivity", "آف لائن", "کم ڈیٹا"],
+    "text": "FarmFleet caches your profile and recent screens locally so you can still view loaded details when signal is weak. You can also enable Low Data Mode in Settings to reduce image bandwidth, and this AI Assistant falls back to the local knowledge base when offline."
+  },
+  {
+    "id": "support_and_help",
+    "title": "Customer Support and Help Center",
+    "tags": ["support", "help", "whatsapp", "feedback", "contact", "مدد", "سپورٹ"],
+    "text": "Need human help? Open Profile > Help Center to browse FAQs or contact FarmFleet Support on WhatsApp. You can also send suggestions or bug reports anytime via Settings > Send Feedback."
+  }
+]
