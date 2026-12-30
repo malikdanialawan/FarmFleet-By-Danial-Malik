@@ -159,7 +159,7 @@ class AdminHomeScreen extends ConsumerWidget {
                   child: StatusPill(
                     label: '${l10n.navAdmin} · ${l10n.adminLiveBadge}',
                     variant: StatusPillVariant.ochre,
-                    showDot: true,
+                    showDot: false,
                   ),
                 ),
               ),
@@ -216,6 +216,7 @@ class AdminHomeScreen extends ConsumerWidget {
                                       ),
                                       icon: Icons.payments_outlined,
                                       tone: AccentEdgeTone.featured,
+                                      darkContrast: true,
                                       onTap: () =>
                                           context.push('/admin/bookings'),
                                     ),
@@ -237,51 +238,92 @@ class AdminHomeScreen extends ConsumerWidget {
                                 ],
                               ),
                             ),
+                            SizedBox(height: spacing.md),
+                            AgriBarChart(
+                              title: l10n.adminOverviewTitle,
+                              subtitle: l10n.adminApproxNote,
+                              height: 112,
+                              data: <AgriBarDatum>[
+                                AgriBarDatum(
+                                  label: l10n.adminUsers,
+                                  value: stats.usersCount.toDouble(),
+                                  formattedValue: _approxCount(
+                                    stats.usersCount,
+                                    stats.usersHasMore,
+                                  ),
+                                ),
+                                AgriBarDatum(
+                                  label: l10n.adminListings,
+                                  value: stats.activeMachinesCount.toDouble(),
+                                  formattedValue: _approxCount(
+                                    stats.activeMachinesCount,
+                                    stats.activeMachinesHasMore,
+                                  ),
+                                ),
+                                AgriBarDatum(
+                                  label: l10n.adminBookings,
+                                  value: stats.bookingsThisMonthCount.toDouble(),
+                                  formattedValue: _approxCount(
+                                    stats.bookingsThisMonthCount,
+                                    stats.bookingsThisMonthHasMore,
+                                  ),
+                                ),
+                                AgriBarDatum(
+                                  label: l10n.adminReviewAction,
+                                  value: stats.pendingPaymentRequestsCount
+                                      .toDouble(),
+                                  formattedValue: _approxCount(
+                                    stats.pendingPaymentRequestsCount,
+                                    stats.pendingPaymentRequestsHasMore,
+                                  ),
+                                ),
+                              ],
+                            ),
                             SizedBox(height: spacing.sm),
                             IntrinsicHeight(
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: <Widget>[
-                                  Expanded(
-                                    child: AdminCompactStatTile(
-                                      label: l10n.adminMetricUsers,
-                                      value: _approxCount(
-                                        stats.usersCount,
-                                        stats.usersHasMore,
+                                    Expanded(
+                                      child: AdminCompactStatTile(
+                                        label: l10n.adminMetricUsers,
+                                        value: _approxCount(
+                                          stats.usersCount,
+                                          stats.usersHasMore,
+                                        ),
+                                        icon: Icons.people_outline_rounded,
+                                        accentColor: colors.primary,
+                                        onTap: () => context.push('/admin/users'),
                                       ),
-                                      icon: Icons.people_outline_rounded,
-                                      accentColor: colors.info,
-                                      onTap: () => context.push('/admin/users'),
                                     ),
-                                  ),
-                                  SizedBox(width: spacing.sm),
-                                  Expanded(
-                                    child: AdminCompactStatTile(
-                                      label: l10n.adminMetricActiveMachines,
-                                      value: _approxCount(
-                                        stats.activeMachinesCount,
-                                        stats.activeMachinesHasMore,
+                                    SizedBox(width: spacing.sm),
+                                    Expanded(
+                                      child: AdminCompactStatTile(
+                                        label: l10n.adminMetricActiveMachines,
+                                        value: _approxCount(
+                                          stats.activeMachinesCount,
+                                          stats.activeMachinesHasMore,
+                                        ),
+                                        icon: Icons.agriculture_outlined,
+                                        accentColor: colors.primary,
+                                        onTap: () =>
+                                            context.push('/admin/listings'),
                                       ),
-                                      icon: Icons.agriculture_outlined,
-                                      accentColor: colors.success,
-                                      onTap: () =>
-                                          context.push('/admin/listings'),
                                     ),
-                                  ),
-                                  SizedBox(width: spacing.sm),
-                                  Expanded(
-                                    child: AdminCompactStatTile(
-                                      label: l10n.adminMetricBookingsMonth,
-                                      value: _approxCount(
-                                        stats.bookingsThisMonthCount,
-                                        stats.bookingsThisMonthHasMore,
+                                    SizedBox(width: spacing.sm),
+                                    Expanded(
+                                      child: AdminCompactStatTile(
+                                        label: l10n.adminMetricBookingsMonth,
+                                        value: _approxCount(
+                                          stats.bookingsThisMonthCount,
+                                          stats.bookingsThisMonthHasMore,
+                                        ),
+                                        icon: Icons.calendar_today_outlined,
+                                        accentColor: colors.onAccentContainer,
+                                        onTap: () =>
+                                            context.push('/admin/bookings'),
                                       ),
-                                      icon: Icons.calendar_today_outlined,
-                                      accentColor: colors.accent,
-                                      onTap: () =>
-                                          context.push('/admin/bookings'),
                                     ),
-                                  ),
                                 ],
                               ),
                             ),

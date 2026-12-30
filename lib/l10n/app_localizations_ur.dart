@@ -2086,7 +2086,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'آپ کو یہ حصہ دیکھنے کی اجازت نہیں ہے۔';
 
   @override
-  String get adminSavedMessage => 'محفوظ ہو گیا۔';
+  String get adminSavedMessage => 'تبدیلیاں محفوظ ہو گئیں';
 
   @override
   String get adminNoPendingPayments => 'کوئی زیر جائزہ ادائیگی درخواست نہیں۔';
@@ -2339,7 +2339,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'حفاظت کے لیے اکاؤنٹ حذف کرنے سے پہلے اپنا پاس ورڈ دوبارہ درج کریں۔';
 
   @override
-  String get profileUpdatedMessage => 'پروفائل اپڈیٹ ہو گئی۔';
+  String get profileUpdatedMessage => 'پروفائل اپڈیٹ ہو گئی';
 
   @override
   String get helpHowItWorksTitle => 'فارم فلیٹ کیسے کام کرتا ہے';
@@ -2719,4 +2719,86 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get adminSystemSection => 'پلیٹ فارم اور سسٹم';
+
+  @override
+  String get aiActionBadge => 'ایجنٹ ایکشن';
+
+  @override
+  String get aiActionSearchLabel => 'فلٹر شدہ تلاش کھولیں';
+
+  @override
+  String aiActionNavigateLabel(String destination) {
+    return '$destination کھولیں';
+  }
+
+  @override
+  String get aiActionDraftLabel => 'ڈرافٹ کے ساتھ مشین فارم کھولیں';
+
+  @override
+  String aiActionSearchSummary(String summary) {
+    return 'تلاش: $summary';
+  }
+
+  @override
+  String get aiActionNavDenied => 'یہ حصہ صرف ایڈمنسٹریٹرز کے لیے دستیاب ہے۔';
+
+  @override
+  String get aiActionAdminHint => 'ایڈمن پینل';
+
+  @override
+  String get aiDestBookings => 'بکنگز';
+
+  @override
+  String get aiDestPlans => 'پلانز';
+
+  @override
+  String get aiDestMyMachines => 'میری مشینیں';
+
+  @override
+  String get aiDestDashboard => 'ڈیش بورڈ';
+
+  @override
+  String get aiDestRequests => 'درخواستیں';
+
+  @override
+  String get aiDestSettings => 'سیٹنگز';
+
+  @override
+  String get aiDestNotifications => 'اطلاعات';
+
+  @override
+  String get aiDestProfile => 'پروفائل';
+
+  @override
+  String get aiGenerateDescAction => 'اے آئی سے تفصیل لکھیں';
+
+  @override
+  String get aiGeneratingDescLabel => 'تفصیل تیار ہو رہی ہے...';
+
+  @override
+  String get aiGenerateDescNeedDetails =>
+      'پہلے مشین کا نام یا قسم درج کریں تاکہ اے آئی تفصیل بنا سکے۔';
+
+  @override
+  String get aiGenerateDescApplied =>
+      'اے آئی نے تفصیل تیار کر دی۔ ضرورت کے مطابق ترمیم کریں۔';
+
+  @override
+  String get aiAgentTrySearch => 'فیصل آباد میں 4000 سے کم ٹریکٹر تلاش کریں';
+
+  @override
+  String get aiAgentTryNavigate => 'میری بکنگز کھولیں';
+
+  @override
+  String get aiAgentTryDraft =>
+      'ساہیوال میں ایم ایف 385 (8000 روپے) کا ڈرافٹ بنائیں';
+
+  @override
+  String get aiDraftEnLabel => 'انگریزی تفصیل';
+
+  @override
+  String get aiDraftUrLabel => 'اردو تفصیل';
+
+  @override
+  String get aiDraftUseAction => 'مشین فارم میں استعمال کریں';
 }

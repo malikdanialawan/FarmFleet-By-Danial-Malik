@@ -29,50 +29,70 @@ class CategoryTile extends StatelessWidget {
     final sizes = context.sizes;
     final textStyles = context.textStyles;
 
-    final (Color bg, Color fg, Color border) = switch (tintIndex % 4) {
-      0 => (colors.primaryContainer, colors.onPrimaryContainer, colors.border),
-      1 => (colors.accentContainer, colors.onAccentContainer, colors.accentBorder),
-      2 => (colors.infoContainer, colors.info, colors.infoBorder),
-      _ => (colors.warningContainer, colors.warning, colors.warningBorder),
-    };
-
-    final effectiveBg = selected ? colors.chipSelectedBg : bg;
-    final effectiveFg = selected ? colors.chipSelectedFg : fg;
-    final effectiveBorder = selected ? colors.chipSelectedBg : border;
+    final effectiveBg = selected ? colors.chipSelectedBg : colors.surface;
+    final effectiveFg = selected ? colors.chipSelectedFg : colors.textPrimary;
+    final effectiveBorder =
+        selected ? colors.chipSelectedBg : colors.borderSubtle;
 
     final shape = RoundedRectangleBorder(
-      borderRadius: sizes.cardBorderRadius,
+      borderRadius: BorderRadius.circular(18),
       side: BorderSide(color: effectiveBorder, width: sizes.borderWidth),
     );
 
     return SizedBox(
       width: size,
-      height: size,
-      child: Material(
-        color: effectiveBg,
-        shape: shape,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          customBorder: shape,
-          child: Padding(
-            padding: EdgeInsetsDirectional.all(spacing.sm),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Icon(icon, size: sizes.iconXl, color: effectiveFg),
-                SizedBox(height: spacing.xs),
-                Text(
-                  label,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: textStyles.labelMedium?.copyWith(
-                    color: effectiveFg,
-                    fontWeight: FontWeight.w700,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: context.cardShadow,
+        ),
+        child: Material(
+          color: effectiveBg,
+          shape: shape,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            customBorder: shape,
+            child: Padding(
+              padding: EdgeInsetsDirectional.symmetric(
+                horizontal: spacing.sm,
+                vertical: spacing.sm,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? colors.onPrimary.withValues(alpha: 0.16)
+                          : context.sageSurface,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: SizedBox(
+                      width: 34,
+                      height: 34,
+                      child: Icon(
+                        icon,
+                        size: sizes.iconMd,
+                        color: selected
+                            ? colors.chipSelectedFg
+                            : colors.primary,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                  SizedBox(height: spacing.xs),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: textStyles.labelSmall?.copyWith(
+                      color: effectiveFg,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

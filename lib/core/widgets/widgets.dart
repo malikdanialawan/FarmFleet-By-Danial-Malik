@@ -1,5 +1,6 @@
 export 'accent_edge.dart';
 export 'action_tile.dart';
+export 'agri_bar_chart.dart';
 export 'app_avatar.dart';
 export 'app_bottom_nav_bar.dart';
 export 'app_button.dart';

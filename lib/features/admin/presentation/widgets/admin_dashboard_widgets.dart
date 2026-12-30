@@ -9,6 +9,7 @@ class AdminBentoFinanceCard extends StatelessWidget {
     required this.value,
     required this.icon,
     this.tone = AccentEdgeTone.featured,
+    this.darkContrast = false,
     this.onTap,
     super.key,
   });
@@ -17,6 +18,7 @@ class AdminBentoFinanceCard extends StatelessWidget {
   final String value;
   final IconData icon;
   final AccentEdgeTone tone;
+  final bool darkContrast;
   final VoidCallback? onTap;
 
   @override
@@ -26,36 +28,42 @@ class AdminBentoFinanceCard extends StatelessWidget {
     final sizes = context.sizes;
     final textStyles = context.textStyles;
 
-    final (Color badgeBg, Color badgeFg) = switch (tone) {
-      AccentEdgeTone.featured => (
-          colors.accentContainer,
-          colors.onAccentContainer,
-        ),
-      AccentEdgeTone.normal => (
-          colors.successContainer,
-          colors.success,
-        ),
-      AccentEdgeTone.alert => (
-          colors.warningContainer,
-          colors.warning,
-        ),
-      AccentEdgeTone.info => (
-          colors.infoContainer,
-          colors.info,
-        ),
-      AccentEdgeTone.neutral => (
-          colors.surfaceSubtle,
-          colors.textMuted,
-        ),
-    };
+    final (Color badgeBg, Color badgeFg) = darkContrast
+        ? (colors.accent.withValues(alpha: 0.2), colors.accent)
+        : switch (tone) {
+            AccentEdgeTone.featured => (
+                colors.accentContainer,
+                colors.onAccentContainer,
+              ),
+            AccentEdgeTone.normal => (
+                colors.successContainer,
+                colors.success,
+              ),
+            AccentEdgeTone.alert => (
+                colors.warningContainer,
+                colors.warning,
+              ),
+            AccentEdgeTone.info => (
+                colors.infoContainer,
+                colors.info,
+              ),
+            AccentEdgeTone.neutral => (
+                colors.surfaceSubtle,
+                colors.textMuted,
+              ),
+          };
 
-    return AccentEdge(
-      tone: tone,
+    final bgColor = darkContrast ? context.capsuleDarkBg : colors.surface;
+    final valueColor = darkContrast ? context.onCapsuleDark : colors.textPrimary;
+    final labelColor = darkContrast
+        ? context.onCapsuleDark.withValues(alpha: 0.72)
+        : colors.textMuted;
+
+    return AppCard(
       onTap: onTap,
-      padding: EdgeInsetsDirectional.symmetric(
-        horizontal: spacing.md,
-        vertical: spacing.md,
-      ),
+      backgroundColor: bgColor,
+      borderColor: darkContrast ? context.capsuleDarkBg : colors.borderSubtle,
+      padding: EdgeInsetsDirectional.all(spacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -65,26 +73,26 @@ class AdminBentoFinanceCard extends StatelessWidget {
               DecoratedBox(
                 decoration: BoxDecoration(
                   color: badgeBg,
-                  borderRadius: BorderRadius.circular(sizes.radius * 0.5),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: SizedBox(
-                  width: sizes.iconLg + spacing.xs,
-                  height: sizes.iconLg + spacing.xs,
+                  width: 34,
+                  height: 34,
                   child: Center(
-                    child: Icon(icon, size: sizes.iconSm, color: badgeFg),
+                    child: Icon(icon, size: sizes.iconSm + 2, color: badgeFg),
                   ),
                 ),
               ),
               const Spacer(),
               if (onTap != null)
                 Icon(
-                  Icons.chevron_right_rounded,
+                  Icons.arrow_outward_rounded,
                   size: sizes.iconSm,
-                  color: colors.textMuted,
+                  color: labelColor,
                 ),
             ],
           ),
-          SizedBox(height: spacing.sm),
+          SizedBox(height: spacing.md),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
@@ -93,7 +101,7 @@ class AdminBentoFinanceCard extends StatelessWidget {
               maxLines: 1,
               style: textStyles.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
-                color: colors.textPrimary,
+                color: valueColor,
               ),
             ),
           ),
@@ -102,8 +110,8 @@ class AdminBentoFinanceCard extends StatelessWidget {
             label,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: textStyles.labelMedium?.copyWith(
-              color: colors.textMuted,
+            style: textStyles.labelSmall?.copyWith(
+              color: labelColor,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -146,6 +154,8 @@ class AdminCompactStatTile extends StatelessWidget {
 
     return AppCard(
       onTap: onTap,
+      backgroundColor: colors.surface,
+      borderColor: colors.borderSubtle,
       padding: EdgeInsetsDirectional.all(spacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,8 +165,8 @@ class AdminCompactStatTile extends StatelessWidget {
             children: <Widget>[
               DecoratedBox(
                 decoration: BoxDecoration(
-                  color: indicatorColor.withValues(alpha: 0.12),
-                  shape: BoxShape.circle,
+                  color: colors.primaryContainer,
+                  borderRadius: BorderRadius.circular(sizes.radius * 0.5),
                 ),
                 child: SizedBox(
                   width: sizes.iconLg + spacing.xs,
@@ -171,13 +181,6 @@ class AdminCompactStatTile extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: indicatorColor,
-                  shape: BoxShape.circle,
-                ),
-                child: const SizedBox(width: 6, height: 6),
-              ),
             ],
           ),
           SizedBox(height: spacing.sm),
@@ -378,7 +381,8 @@ class AdminQuickActionTile extends StatelessWidget {
 
     return AppCard(
       onTap: onTap,
-      borderColor: highlight ? colors.warningBorder : null,
+      backgroundColor: highlight ? colors.warningContainer : colors.surface,
+      borderColor: highlight ? colors.warningBorder : colors.borderSubtle,
       padding: EdgeInsetsDirectional.all(spacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

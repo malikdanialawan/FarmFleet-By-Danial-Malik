@@ -11,14 +11,8 @@ abstract final class AppTypography {
 
   static bool isUrduLocale(Locale locale) => locale.languageCode == 'ur';
 
-  /// Helper for uppercase small-caps labels (disabled for Urdu script).
-  static String formatEyebrow(BuildContext context, String text) {
-    final locale = Localizations.maybeLocaleOf(context);
-    if (locale != null && isUrduLocale(locale)) {
-      return text;
-    }
-    return text.toUpperCase();
-  }
+  /// Returns natural case labels (never forces all-caps eyebrows).
+  static String formatEyebrow(BuildContext context, String text) => text;
 
   /// Builds the Material 3 [TextTheme] with minimum 16sp body text.
   ///
@@ -38,7 +32,7 @@ abstract final class AppTypography {
     final displayMediumSpacing = isUrdu ? 0.0 : -0.8;
     final headlineSpacing = isUrdu ? 0.0 : -0.4;
     final titleSpacing = isUrdu ? 0.0 : -0.2;
-    final eyebrowSpacing = isUrdu ? 0.0 : 0.8;
+    const eyebrowSpacing = 0.0;
 
     return TextTheme(
       displayLarge: TextStyle(

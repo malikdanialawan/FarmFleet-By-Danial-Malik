@@ -1821,7 +1821,7 @@
   "adminConfig": "App config",
   "adminAccessDenied": "Admin access required",
   "adminAccessDeniedSubtitle": "You do not have permission to view this area.",
-  "adminSavedMessage": "Saved.",
+  "adminSavedMessage": "Changes saved",
   "adminNoPendingPayments": "No pending payment requests.",
   "adminUserIdLabel": "User ID",
   "adminEquipmentIdLabel": "Machine ID",
@@ -1906,7 +1906,7 @@
   "reauthTitle": "Confirm your password",
   "reauthSubtitle": "For security, enter your password to finish deleting your account.",
   "changePhotoAction": "Change photo",
-  "profileUpdatedMessage": "Profile updated.",
+  "profileUpdatedMessage": "Profile updated",
   "helpHowItWorksTitle": "How FarmFleet works",
   "helpStep1": "1. Browse machines in your city or search by category and rate.",
   "helpStep2": "2. Send a booking request with dates, rate basis, and optional operator.",
@@ -2033,5 +2033,40 @@
   },
   "adminReviewAction": "Review",
   "adminOperationsSection": "Operations",
-  "adminSystemSection": "Platform & system"
+  "adminSystemSection": "Platform & system",
+  "aiActionBadge": "Agent action",
+  "aiActionSearchLabel": "Open filtered search",
+  "aiActionNavigateLabel": "Open {destination}",
+  "@aiActionNavigateLabel": {
+    "placeholders": {
+      "destination": { "type": "String" }
+    }
+  },
+  "aiActionDraftLabel": "Open machine wizard with draft",
+  "aiActionSearchSummary": "Searching {summary}",
+  "@aiActionSearchSummary": {
+    "placeholders": {
+      "summary": { "type": "String" }
+    }
+  },
+  "aiActionNavDenied": "This area is only available to administrators.",
+  "aiActionAdminHint": "Admin panel",
+  "aiDestBookings": "Bookings",
+  "aiDestPlans": "Plans",
+  "aiDestMyMachines": "My machines",
+  "aiDestDashboard": "Dashboard",
+  "aiDestRequests": "Requests",
+  "aiDestSettings": "Settings",
+  "aiDestNotifications": "Notifications",
+  "aiDestProfile": "Profile",
+  "aiGenerateDescAction": "Generate description with AI",
+  "aiGeneratingDescLabel": "Drafting description...",
+  "aiGenerateDescNeedDetails": "Add a machine title or category first so AI can draft a description.",
+  "aiGenerateDescApplied": "AI drafted a description. Review and edit as needed.",
+  "aiAgentTrySearch": "Find a tractor in Faisalabad under 4000",
+  "aiAgentTryNavigate": "Open my bookings",
+  "aiAgentTryDraft": "Draft listing for MF 385 85HP in Sahiwal Rs 8000",
+  "aiDraftEnLabel": "English draft",
+  "aiDraftUrLabel": "Urdu draft",
+  "aiDraftUseAction": "Use in Add Machine"
 }

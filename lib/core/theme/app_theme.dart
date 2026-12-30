@@ -245,9 +245,175 @@ abstract final class AppTheme {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         elevation: 0,
+        backgroundColor: colors.textPrimary,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(
+          color: colors.background,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: sizes.buttonBorderRadius,
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colors.surface,
-        contentTextStyle: textTheme.bodyMedium,
-        shape: borderShape,
+        surfaceTintColor: colors.transparent,
+        elevation: 0,
+        showDragHandle: true,
+        dragHandleColor: colors.border,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(sizes.sheetTopRadius),
+          ),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: colors.surface,
+        surfaceTintColor: colors.transparent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: sizes.cardBorderRadius,
+          side: BorderSide(color: colors.borderSubtle, width: sizes.borderWidth),
+        ),
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          fontWeight: FontWeight.w800,
+        ),
+        contentTextStyle: textTheme.bodyMedium?.copyWith(
+          color: colors.textMuted,
+        ),
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelColor: colors.primary,
+        unselectedLabelColor: colors.textMuted,
+        labelStyle: textTheme.labelLarge,
+        unselectedLabelStyle: textTheme.labelLarge?.copyWith(
+          fontWeight: FontWeight.w500,
+        ),
+        indicator: UnderlineTabIndicator(
+          borderSide: BorderSide(
+            color: colors.accent,
+            width: 3.0,
+          ),
+          borderRadius: sizes.pillBorderRadius,
+        ),
+        dividerColor: colors.borderSubtle,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return colors.primary;
+            }
+            return colors.surfaceSubtle;
+          }),
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return colors.onPrimary;
+            }
+            return colors.textPrimary;
+          }),
+          side: WidgetStatePropertyAll<BorderSide>(
+            BorderSide(color: colors.borderSubtle, width: sizes.borderWidth),
+          ),
+          shape: WidgetStatePropertyAll<OutlinedBorder>(
+            RoundedRectangleBorder(borderRadius: sizes.buttonBorderRadius),
+          ),
+          minimumSize: WidgetStatePropertyAll<Size>(
+            Size(sizes.minTapTarget, sizes.minTapTarget),
+          ),
+          textStyle: WidgetStatePropertyAll<TextStyle?>(textTheme.labelMedium),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: colors.surface,
+        surfaceTintColor: colors.transparent,
+        indicatorColor: colors.navSelectedPill,
+        elevation: 0,
+        height: sizes.bottomNavHeight,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          return textTheme.labelMedium?.copyWith(
+            color: isSelected ? colors.primary : colors.textMuted,
+            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+          );
+        }),
+      ),
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: colors.surface,
+        selectedItemColor: colors.primary,
+        unselectedItemColor: colors.textMuted,
+        elevation: 0,
+        type: BottomNavigationBarType.fixed,
+      ),
+      listTileTheme: ListTileThemeData(
+        iconColor: colors.primary,
+        titleTextStyle: textTheme.titleSmall,
+        subtitleTextStyle: textTheme.bodySmall,
+        contentPadding: EdgeInsetsDirectional.symmetric(
+          horizontal: spacing.lg,
+          vertical: spacing.xs,
+        ),
+        minVerticalPadding: spacing.sm,
+        shape: RoundedRectangleBorder(borderRadius: sizes.cardBorderRadius),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colors.onPrimary;
+          }
+          return colors.textMuted;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colors.primary;
+          }
+          return colors.surfaceSubtle;
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colors.transparent;
+          }
+          return colors.border;
+        }),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colors.primary;
+          }
+          return colors.transparent;
+        }),
+        checkColor: WidgetStatePropertyAll<Color>(colors.onPrimary),
+        side: BorderSide(color: colors.border, width: 1.5),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      ),
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colors.primary;
+          }
+          return colors.textMuted;
+        }),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: colors.primary,
+        foregroundColor: colors.onPrimary,
+        elevation: 2,
+        highlightElevation: 2,
+        shape: RoundedRectangleBorder(borderRadius: sizes.cardBorderRadius),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: colors.surface,
+        surfaceTintColor: colors.transparent,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: sizes.cardBorderRadius,
+          side: BorderSide(color: colors.borderSubtle, width: sizes.borderWidth),
+        ),
+        textStyle: textTheme.bodyMedium,
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: colors.primary,
+        linearTrackColor: colors.surfaceSubtle,
+        circularTrackColor: colors.surfaceSubtle,
       ),
     );
   }

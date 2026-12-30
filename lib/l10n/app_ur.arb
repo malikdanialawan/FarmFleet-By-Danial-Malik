@@ -617,7 +617,7 @@
   "adminConfig": "ایپ سیٹنگز",
   "adminAccessDenied": "ایڈمن رسائی درکار ہے",
   "adminAccessDeniedSubtitle": "آپ کو یہ حصہ دیکھنے کی اجازت نہیں ہے۔",
-  "adminSavedMessage": "محفوظ ہو گیا۔",
+  "adminSavedMessage": "تبدیلیاں محفوظ ہو گئیں",
   "adminNoPendingPayments": "کوئی زیر جائزہ ادائیگی درخواست نہیں۔",
   "adminUserIdLabel": "صارف آئی ڈی",
   "adminEquipmentIdLabel": "مشین آئی ڈی",
@@ -697,7 +697,7 @@
   "reauthTitle": "اپنا پاس ورڈ درج کریں",
   "reauthSubtitle": "حفاظت کے لیے اکاؤنٹ حذف کرنے سے پہلے اپنا پاس ورڈ دوبارہ درج کریں۔",
   "changePhotoAction": "تصویر تبدیل کریں",
-  "profileUpdatedMessage": "پروفائل اپڈیٹ ہو گئی۔",
+  "profileUpdatedMessage": "پروفائل اپڈیٹ ہو گئی",
   "helpHowItWorksTitle": "فارم فلیٹ کیسے کام کرتا ہے",
   "helpStep1": "1. اپنے شہر میں مشینیں دیکھیں یا قسم اور نرخ کے مطابق تلاش کریں۔",
   "helpStep2": "2. تاریخ، نرخ اور آپریٹر کے ساتھ بکنگ درخواست بھیجیں۔",
@@ -814,5 +814,40 @@
   },
   "adminReviewAction": "جائزہ لیں",
   "adminOperationsSection": "آپریشنز",
-  "adminSystemSection": "پلیٹ فارم اور سسٹم"
+  "adminSystemSection": "پلیٹ فارم اور سسٹم",
+  "aiActionBadge": "ایجنٹ ایکشن",
+  "aiActionSearchLabel": "فلٹر شدہ تلاش کھولیں",
+  "aiActionNavigateLabel": "{destination} کھولیں",
+  "@aiActionNavigateLabel": {
+    "placeholders": {
+      "destination": { "type": "String" }
+    }
+  },
+  "aiActionDraftLabel": "ڈرافٹ کے ساتھ مشین فارم کھولیں",
+  "aiActionSearchSummary": "تلاش: {summary}",
+  "@aiActionSearchSummary": {
+    "placeholders": {
+      "summary": { "type": "String" }
+    }
+  },
+  "aiActionNavDenied": "یہ حصہ صرف ایڈمنسٹریٹرز کے لیے دستیاب ہے۔",
+  "aiActionAdminHint": "ایڈمن پینل",
+  "aiDestBookings": "بکنگز",
+  "aiDestPlans": "پلانز",
+  "aiDestMyMachines": "میری مشینیں",
+  "aiDestDashboard": "ڈیش بورڈ",
+  "aiDestRequests": "درخواستیں",
+  "aiDestSettings": "سیٹنگز",
+  "aiDestNotifications": "اطلاعات",
+  "aiDestProfile": "پروفائل",
+  "aiGenerateDescAction": "اے آئی سے تفصیل لکھیں",
+  "aiGeneratingDescLabel": "تفصیل تیار ہو رہی ہے...",
+  "aiGenerateDescNeedDetails": "پہلے مشین کا نام یا قسم درج کریں تاکہ اے آئی تفصیل بنا سکے۔",
+  "aiGenerateDescApplied": "اے آئی نے تفصیل تیار کر دی۔ ضرورت کے مطابق ترمیم کریں۔",
+  "aiAgentTrySearch": "فیصل آباد میں 4000 سے کم ٹریکٹر تلاش کریں",
+  "aiAgentTryNavigate": "میری بکنگز کھولیں",
+  "aiAgentTryDraft": "ساہیوال میں ایم ایف 385 (8000 روپے) کا ڈرافٹ بنائیں",
+  "aiDraftEnLabel": "انگریزی تفصیل",
+  "aiDraftUrLabel": "اردو تفصیل",
+  "aiDraftUseAction": "مشین فارم میں استعمال کریں"
 }

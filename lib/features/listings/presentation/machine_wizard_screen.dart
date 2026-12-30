@@ -9,6 +9,7 @@ import 'package:farmfleet/core/services/location_service.dart';
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:farmfleet/core/utils/app_formatters.dart';
 import 'package:farmfleet/core/widgets/widgets.dart';
+import 'package:farmfleet/features/ai/data/ai_service.dart';
 import 'package:farmfleet/features/auth/domain/app_user.dart';
 import 'package:farmfleet/features/auth/presentation/auth_providers.dart';
 import 'package:farmfleet/features/auth/presentation/widgets/inline_alert_banner.dart';
@@ -37,10 +38,12 @@ class MachineWizardArgs {
   const MachineWizardArgs({
     this.mode = MachineWizardMode.create,
     this.equipment,
+    this.aiDraft,
   });
 
   final MachineWizardMode mode;
   final Equipment? equipment;
+  final AiListingDraft? aiDraft;
 }
 
 class MachineWizardScreen extends ConsumerStatefulWidget {
@@ -48,6 +51,7 @@ class MachineWizardScreen extends ConsumerStatefulWidget {
     this.mode = MachineWizardMode.create,
     this.editEquipmentId,
     this.initialEquipment,
+    this.aiDraft,
     this.plansRoute = '/plans',
     this.fallbackExitRoute = '/owner',
     super.key,
@@ -56,6 +60,7 @@ class MachineWizardScreen extends ConsumerStatefulWidget {
   final MachineWizardMode mode;
   final String? editEquipmentId;
   final Equipment? initialEquipment;
+  final AiListingDraft? aiDraft;
   final String plansRoute;
   final String fallbackExitRoute;
 
@@ -126,6 +131,7 @@ class _MachineWizardScreenState extends ConsumerState<MachineWizardScreen> {
   String? _submitBannerError;
   bool _isSubmittingPublish = false;
   bool _isSubmittingDraft = false;
+  bool _isGeneratingDesc = false;
 
   bool get _isEditMode => widget.mode == MachineWizardMode.edit;
   bool get _isDuplicateMode => widget.mode == MachineWizardMode.duplicate;
@@ -175,6 +181,38 @@ class _MachineWizardScreenState extends ConsumerState<MachineWizardScreen> {
     if (_isDuplicateMode && widget.initialEquipment != null) {
       // Requirement 18: prefilled from source with photos cleared and viewCount reset.
       _applyEquipmentToForm(widget.initialEquipment!, clearPhotos: true);
+      return;
+    }
+
+    // Create mode: apply AI copilot draft if provided.
+    final aiDraft = widget.aiDraft;
+    if (aiDraft != null) {
+      final locale = ref.read(localeProvider);
+      if (aiDraft.category.isNotEmpty) {
+        _selectedCategory = aiDraft.category;
+      }
+      if (aiDraft.title.isNotEmpty) {
+        _titleController.text = aiDraft.title;
+      }
+      final desc = aiDraft.descriptionForLocale(locale.languageCode);
+      if (desc.isNotEmpty) {
+        _descriptionController.text = desc;
+      }
+      if (aiDraft.ratePerDay != null && aiDraft.ratePerDay! > 0) {
+        _ratePerDayController.text = '${aiDraft.ratePerDay}';
+      }
+      if (aiDraft.hp != null && aiDraft.hp! > 0) {
+        _hpController.text = '${aiDraft.hp}';
+      }
+      if (aiDraft.city.isNotEmpty) {
+        final matchedCity = findSupportedCity(aiDraft.city);
+        if (matchedCity != null) {
+          _selectedCityEn = matchedCity.nameEn;
+          _lat = matchedCity.lat;
+          _lng = matchedCity.lng;
+        }
+      }
+      setState(() {});
       return;
     }
 
@@ -1642,15 +1680,84 @@ class _MachineWizardScreenState extends ConsumerState<MachineWizardScreen> {
           },
         ),
         SizedBox(height: spacing.xs),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: Text(
-            l10n.charCounter(_descriptionController.text.trim().length, 500),
-            style: textStyles.bodySmall?.copyWith(color: colors.textMuted),
-          ),
+        Row(
+          children: <Widget>[
+            TextButton.icon(
+              onPressed: _isGeneratingDesc ? null : _handleGenerateAiDescription,
+              icon: _isGeneratingDesc
+                  ? SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: colors.primary,
+                      ),
+                    )
+                  : Icon(
+                      Icons.auto_awesome_rounded,
+                      size: sizes.iconSm,
+                      color: colors.primary,
+                    ),
+              label: Text(
+                _isGeneratingDesc
+                    ? l10n.aiGeneratingDescLabel
+                    : l10n.aiGenerateDescAction,
+              ),
+            ),
+            const Spacer(),
+            Text(
+              l10n.charCounter(_descriptionController.text.trim().length, 500),
+              style: textStyles.bodySmall?.copyWith(color: colors.textMuted),
+            ),
+          ],
         ),
       ],
     );
+  }
+
+  Future<void> _handleGenerateAiDescription() async {
+    final l10n = AppLocalizations.of(context);
+    final locale = ref.read(localeProvider);
+    final title = _titleController.text.trim();
+    if (title.isEmpty && _selectedCategory.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.aiGenerateDescNeedDetails)),
+      );
+      return;
+    }
+    setState(() => _isGeneratingDesc = true);
+    try {
+      final isOffline = ref.read(isOfflineProvider);
+      final draft = await ref
+          .read(aiServiceProvider)
+          .generateListingDescription(
+            title: title,
+            category: _selectedCategory,
+            city: _selectedCityEn ?? '',
+            ratePerDay: int.tryParse(_ratePerDayController.text.trim()),
+            hp: int.tryParse(_hpController.text.trim()),
+            modelYear: int.tryParse(_modelYearController.text.trim()),
+            isOffline: isOffline,
+          );
+      if (!mounted) return;
+      final generated = draft.descriptionForLocale(locale.languageCode);
+      setState(() {
+        _descriptionController.text = generated;
+        _descriptionError = null;
+        _isGeneratingDesc = false;
+      });
+      await _persistLocalDraftIfNeeded();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.aiGenerateDescApplied)),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isGeneratingDesc = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.actionFailedError)),
+      );
+    }
   }
 
   Widget _buildStep2Pricing(BuildContext context, AppLocalizations l10n) {

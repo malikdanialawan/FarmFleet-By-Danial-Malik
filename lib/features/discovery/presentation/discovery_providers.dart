@@ -353,13 +353,21 @@ class SearchController extends Notifier<SearchState> {
   Future<void> applyQuickJump({
     String? category,
     String? query,
+    String? city,
+    int? minPrice,
+    int? maxPrice,
     bool clearCity = false,
   }) async {
     state = state.copyWith(
       category: category,
       clearCategory: category == null || category.isEmpty,
       query: query ?? '',
-      clearCity: clearCity,
+      city: city,
+      clearCity: clearCity || (city == null && false),
+      minPrice: minPrice,
+      clearMinPrice: minPrice == null,
+      maxPrice: maxPrice,
+      clearMaxPrice: maxPrice == null,
     );
     await fetchFirstPage();
   }

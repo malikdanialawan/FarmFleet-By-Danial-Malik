@@ -2089,7 +2089,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You do not have permission to view this area.';
 
   @override
-  String get adminSavedMessage => 'Saved.';
+  String get adminSavedMessage => 'Changes saved';
 
   @override
   String get adminNoPendingPayments => 'No pending payment requests.';
@@ -2342,7 +2342,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'For security, enter your password to finish deleting your account.';
 
   @override
-  String get profileUpdatedMessage => 'Profile updated.';
+  String get profileUpdatedMessage => 'Profile updated';
 
   @override
   String get helpHowItWorksTitle => 'How FarmFleet works';
@@ -2723,4 +2723,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminSystemSection => 'Platform & system';
+
+  @override
+  String get aiActionBadge => 'Agent action';
+
+  @override
+  String get aiActionSearchLabel => 'Open filtered search';
+
+  @override
+  String aiActionNavigateLabel(String destination) {
+    return 'Open $destination';
+  }
+
+  @override
+  String get aiActionDraftLabel => 'Open machine wizard with draft';
+
+  @override
+  String aiActionSearchSummary(String summary) {
+    return 'Searching $summary';
+  }
+
+  @override
+  String get aiActionNavDenied =>
+      'This area is only available to administrators.';
+
+  @override
+  String get aiActionAdminHint => 'Admin panel';
+
+  @override
+  String get aiDestBookings => 'Bookings';
+
+  @override
+  String get aiDestPlans => 'Plans';
+
+  @override
+  String get aiDestMyMachines => 'My machines';
+
+  @override
+  String get aiDestDashboard => 'Dashboard';
+
+  @override
+  String get aiDestRequests => 'Requests';
+
+  @override
+  String get aiDestSettings => 'Settings';
+
+  @override
+  String get aiDestNotifications => 'Notifications';
+
+  @override
+  String get aiDestProfile => 'Profile';
+
+  @override
+  String get aiGenerateDescAction => 'Generate description with AI';
+
+  @override
+  String get aiGeneratingDescLabel => 'Drafting description...';
+
+  @override
+  String get aiGenerateDescNeedDetails =>
+      'Add a machine title or category first so AI can draft a description.';
+
+  @override
+  String get aiGenerateDescApplied =>
+      'AI drafted a description. Review and edit as needed.';
+
+  @override
+  String get aiAgentTrySearch => 'Find a tractor in Faisalabad under 4000';
+
+  @override
+  String get aiAgentTryNavigate => 'Open my bookings';
+
+  @override
+  String get aiAgentTryDraft =>
+      'Draft listing for MF 385 85HP in Sahiwal Rs 8000';
+
+  @override
+  String get aiDraftEnLabel => 'English draft';
+
+  @override
+  String get aiDraftUrLabel => 'Urdu draft';
+
+  @override
+  String get aiDraftUseAction => 'Use in Add Machine';
 }

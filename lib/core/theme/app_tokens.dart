@@ -498,19 +498,19 @@ class AppSpacingTokens extends ThemeExtension<AppSpacingTokens> {
 @immutable
 class AppSizeTokens extends ThemeExtension<AppSizeTokens> {
   const AppSizeTokens({
-    this.radius = 16.0,
-    this.buttonRadius = 14.0,
-    this.inputRadius = 14.0,
+    this.radius = 24.0,
+    this.buttonRadius = 999.0,
+    this.inputRadius = 20.0,
     this.pillRadius = 999.0,
-    this.heroCurveRadius = 28.0,
-    this.sheetTopRadius = 24.0,
+    this.heroCurveRadius = 32.0,
+    this.sheetTopRadius = 28.0,
     this.borderWidth = 1.0,
     this.focusedBorderWidth = 1.5,
     this.accentEdgeWidth = 4.0,
     this.underlineHeight = 2.0,
     this.underlineWidth = 36.0,
-    this.chipHeight = 36.0,
-    this.actionIconBox = 44.0,
+    this.chipHeight = 40.0,
+    this.actionIconBox = 48.0,
     this.minTapTarget = 48.0,
     this.primaryButtonHeight = 56.0,
     this.bottomNavHeight = 68.0,
@@ -659,4 +659,27 @@ extension AppThemeBuildContext on BuildContext {
       Theme.of(this).extension<AppSpacingTokens>() ?? AppSpacingTokens.standard;
   AppSizeTokens get sizes =>
       Theme.of(this).extension<AppSizeTokens>() ?? AppSizeTokens.standard;
+
+  bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
+
+  /// Soft diffused brand elevation shadow (light mode only).
+  List<BoxShadow> get cardShadow => isDarkMode
+      ? const <BoxShadow>[]
+      : const <BoxShadow>[
+          BoxShadow(
+            color: Color(0x0F101814),
+            blurRadius: 28,
+            offset: Offset(0, 10),
+          ),
+        ];
+
+  /// High-contrast dark capsule surface (RunMate / SAS style).
+  Color get capsuleDarkBg =>
+      isDarkMode ? AppPalette.darkCapsule : AppPalette.ink;
+
+  Color get onCapsuleDark => AppPalette.paper;
+
+  /// Soft sage/mint surface accent (AgriFlow style).
+  Color get sageSurface =>
+      isDarkMode ? AppPalette.darkSurfaceSubtle : AppPalette.sageMint;
 }

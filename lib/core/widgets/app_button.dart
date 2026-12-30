@@ -116,6 +116,8 @@ class _AppButtonState extends State<AppButton> {
     if (widget.variant == AppButtonVariant.primary ||
         widget.variant == AppButtonVariant.accent) {
       HapticFeedback.lightImpact();
+    } else if (widget.variant == AppButtonVariant.secondary) {
+      HapticFeedback.selectionClick();
     }
     widget.onPressed?.call();
   }

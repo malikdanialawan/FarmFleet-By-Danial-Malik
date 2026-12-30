@@ -458,14 +458,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     ),
                     selected: isSelected,
                     selectedColor: colors.chipSelectedBg,
-                    backgroundColor: colors.surface,
+                    backgroundColor: colors.surfaceSubtle,
                     shape: StadiumBorder(
-                      side: BorderSide(
-                        color: isSelected
-                            ? colors.chipSelectedBg
-                            : colors.border,
-                        width: sizes.borderWidth,
-                      ),
+                      side: isSelected
+                          ? BorderSide(
+                              color: colors.chipSelectedBg,
+                              width: sizes.borderWidth,
+                            )
+                          : BorderSide.none,
                     ),
                     showCheckmark: false,
                     onSelected: (_) {

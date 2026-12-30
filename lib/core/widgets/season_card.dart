@@ -78,9 +78,9 @@ class SeasonCard extends ConsumerWidget {
                     begin: AlignmentDirectional.topCenter,
                     end: AlignmentDirectional.bottomCenter,
                     colors: <Color>[
-                      colors.brandGreen.withValues(alpha: lowData ? 0.88 : 0.60),
+                      colors.brandGreen.withValues(alpha: lowData ? 0.90 : 0.42),
                       colors.heroGradientEnd
-                          .withValues(alpha: lowData ? 0.96 : 0.85),
+                          .withValues(alpha: lowData ? 0.98 : 0.88),
                     ],
                   ),
                 ),
@@ -130,37 +130,20 @@ class SeasonCard extends ConsumerWidget {
                           SizedBox(width: spacing.sm),
                           DecoratedBox(
                             decoration: BoxDecoration(
-                              color: colors.brandGreen.withValues(alpha: 0.85),
+                              color: colors.brandGreen.withValues(alpha: 0.82),
                               borderRadius: sizes.pillBorderRadius,
-                              border: Border.all(
-                                color: colors.accent,
-                                width: sizes.borderWidth,
-                              ),
                             ),
                             child: Padding(
                               padding: EdgeInsetsDirectional.symmetric(
                                 horizontal: spacing.sm,
                                 vertical: spacing.xs / 2,
                               ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: <Widget>[
-                                  DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      color: colors.accent,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: const SizedBox(width: 6, height: 6),
-                                  ),
-                                  SizedBox(width: spacing.xs),
-                                  Text(
-                                    nowLabel!,
-                                    style: textStyles.labelSmall?.copyWith(
-                                      color: colors.onBrandGreen,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
+                              child: Text(
+                                nowLabel!,
+                                style: textStyles.labelSmall?.copyWith(
+                                  color: colors.onBrandGreen,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ),

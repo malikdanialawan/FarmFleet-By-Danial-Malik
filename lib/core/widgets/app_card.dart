@@ -1,5 +1,6 @@
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class AppCard extends StatelessWidget {
   const AppCard({
@@ -27,32 +28,41 @@ class AppCard extends StatelessWidget {
     final shape = RoundedRectangleBorder(
       borderRadius: sizes.cardBorderRadius,
       side: BorderSide(
-        color: borderColor ?? colors.border,
+        color: borderColor ?? colors.borderSubtle,
         width: sizes.borderWidth,
       ),
     );
 
-    return Material(
-      color: backgroundColor ?? colors.surface,
-      elevation: 0,
-      shape: shape,
-      clipBehavior: Clip.antiAlias,
-      child: onTap != null
-          ? InkWell(
-              onTap: onTap,
-              customBorder: shape,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: sizes.minTapTarget),
-                child: Padding(
-                  padding: effectivePadding,
-                  child: child,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: sizes.cardBorderRadius,
+        boxShadow: context.cardShadow,
+      ),
+      child: Material(
+        color: backgroundColor ?? colors.surface,
+        elevation: 0,
+        shape: shape,
+        clipBehavior: Clip.antiAlias,
+        child: onTap != null
+            ? InkWell(
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  onTap!();
+                },
+                customBorder: shape,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: sizes.minTapTarget),
+                  child: Padding(
+                    padding: effectivePadding,
+                    child: child,
+                  ),
                 ),
+              )
+            : Padding(
+                padding: effectivePadding,
+                child: child,
               ),
-            )
-          : Padding(
-              padding: effectivePadding,
-              child: child,
-            ),
+      ),
     );
   }
 }

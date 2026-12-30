@@ -3809,7 +3809,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSavedMessage.
   ///
   /// In en, this message translates to:
-  /// **'Saved.'**
+  /// **'Changes saved'**
   String get adminSavedMessage;
 
   /// No description provided for @adminNoPendingPayments.
@@ -4283,7 +4283,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileUpdatedMessage.
   ///
   /// In en, this message translates to:
-  /// **'Profile updated.'**
+  /// **'Profile updated'**
   String get profileUpdatedMessage;
 
   /// No description provided for @helpHowItWorksTitle.
@@ -4945,6 +4945,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Platform & system'**
   String get adminSystemSection;
+
+  /// No description provided for @aiActionBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent action'**
+  String get aiActionBadge;
+
+  /// No description provided for @aiActionSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open filtered search'**
+  String get aiActionSearchLabel;
+
+  /// No description provided for @aiActionNavigateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {destination}'**
+  String aiActionNavigateLabel(String destination);
+
+  /// No description provided for @aiActionDraftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open machine wizard with draft'**
+  String get aiActionDraftLabel;
+
+  /// No description provided for @aiActionSearchSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching {summary}'**
+  String aiActionSearchSummary(String summary);
+
+  /// No description provided for @aiActionNavDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'This area is only available to administrators.'**
+  String get aiActionNavDenied;
+
+  /// No description provided for @aiActionAdminHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin panel'**
+  String get aiActionAdminHint;
+
+  /// No description provided for @aiDestBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get aiDestBookings;
+
+  /// No description provided for @aiDestPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get aiDestPlans;
+
+  /// No description provided for @aiDestMyMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'My machines'**
+  String get aiDestMyMachines;
+
+  /// No description provided for @aiDestDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get aiDestDashboard;
+
+  /// No description provided for @aiDestRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get aiDestRequests;
+
+  /// No description provided for @aiDestSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get aiDestSettings;
+
+  /// No description provided for @aiDestNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get aiDestNotifications;
+
+  /// No description provided for @aiDestProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get aiDestProfile;
+
+  /// No description provided for @aiGenerateDescAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate description with AI'**
+  String get aiGenerateDescAction;
+
+  /// No description provided for @aiGeneratingDescLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafting description...'**
+  String get aiGeneratingDescLabel;
+
+  /// No description provided for @aiGenerateDescNeedDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a machine title or category first so AI can draft a description.'**
+  String get aiGenerateDescNeedDetails;
+
+  /// No description provided for @aiGenerateDescApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'AI drafted a description. Review and edit as needed.'**
+  String get aiGenerateDescApplied;
+
+  /// No description provided for @aiAgentTrySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a tractor in Faisalabad under 4000'**
+  String get aiAgentTrySearch;
+
+  /// No description provided for @aiAgentTryNavigate.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my bookings'**
+  String get aiAgentTryNavigate;
+
+  /// No description provided for @aiAgentTryDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft listing for MF 385 85HP in Sahiwal Rs 8000'**
+  String get aiAgentTryDraft;
+
+  /// No description provided for @aiDraftEnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'English draft'**
+  String get aiDraftEnLabel;
+
+  /// No description provided for @aiDraftUrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Urdu draft'**
+  String get aiDraftUrLabel;
+
+  /// No description provided for @aiDraftUseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Use in Add Machine'**
+  String get aiDraftUseAction;
 }
 
 class _AppLocalizationsDelegate

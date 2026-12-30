@@ -286,6 +286,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           return MachineWizardScreen(
             mode: args?.mode ?? MachineWizardMode.create,
             initialEquipment: args?.equipment,
+            aiDraft: args?.aiDraft,
             plansRoute: AppRoutes.plans,
             fallbackExitRoute: '${AppRoutes.ownerHome}?tab=machines',
           );

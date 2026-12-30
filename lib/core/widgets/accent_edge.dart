@@ -1,5 +1,6 @@
 import 'package:farmfleet/core/theme/app_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 enum AccentEdgeTone {
   featured,
@@ -69,7 +70,7 @@ class AccentEdge extends StatelessWidget {
     final shape = RoundedRectangleBorder(
       borderRadius: sizes.cardBorderRadius,
       side: BorderSide(
-        color: borderColor ?? colors.border,
+        color: borderColor ?? colors.borderSubtle,
         width: sizes.borderWidth,
       ),
     );
@@ -81,7 +82,10 @@ class AccentEdge extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: onTap != null
           ? InkWell(
-              onTap: onTap,
+              onTap: () {
+                HapticFeedback.lightImpact();
+                onTap!();
+              },
               customBorder: shape,
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: sizes.minTapTarget),

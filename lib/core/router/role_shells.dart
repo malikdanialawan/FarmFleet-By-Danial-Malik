@@ -122,6 +122,7 @@ class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
           child: activePage,
         ),
       ),
+      extendBody: true,
       bottomNavigationBar: AppBottomNavBar(
         currentIndex: _currentIndex,
         onTap: (index) {
@@ -280,6 +281,7 @@ class _RenterShellScreenState extends ConsumerState<RenterShellScreen> {
           child: activePage,
         ),
       ),
+      extendBody: true,
       bottomNavigationBar: AppBottomNavBar(
         currentIndex: _currentIndex,
         onTap: (index) {
